@@ -4,1271 +4,884 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Air Mitch Flight Training</title>
-<meta name="description" content="Step-by-step airspace and chart training for the FAA private pilot written: Class B, chart decoding, VFR weather minimums, special use airspace, SIDs and STARs.">
+<meta name="description" content="Learn U.S. airspace for the FAA private pilot written test, one short lesson at a time.">
 <meta name="theme-color" content="#1236d4">
 <meta property="og:title" content="Air Mitch Flight Training">
-<meta property="og:description" content="Six short legs to read FAA airspace charts like a native.">
+<meta property="og:description" content="Learn U.S. airspace for the private pilot written test, one short lesson at a time.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231236d4'/%3E%3Cpolygon points='32,12 52,48 12,48' fill='none' stroke='%23fff' stroke-width='5' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Fraunces:opsz,wght,SOFT@9..144,300..900,0..100&family=JetBrains+Mono:wght@400;500;700&display=swap">
 <style>
-/* base reset */
-html,body{margin:0}img{max-width:100%}[hidden]{display:none!important}
-
-/* Layout: a cloud-sky editorial band (cobalt serif wordmark, quoted industrial labels, caution tape) sits over a dark cockpit "flight plan" board; each leg opens as a one-card-at-a-time instrument sheet. */
+/* Layout: an app with one screen at a time (Lessons, Practice, Cheat sheet, Path) and a bottom dock. Lessons open full screen, one idea per screen, with a Next button. */
 :root{
-  --sky:#d7e9f2; --sky-deep:#a6cde2; --cloud:#ffffff; --paper:#f6f9fb; --paper-2:#eaf2f7;
-  --ink:#0b1222; --ink-soft:#44536b; --line:#bdd3e0;
-  --cobalt:#1236d4; --cobalt-ink:#ffffff; --zip:#ff4f1a;
-  --panel:#0a0d14; --panel-2:#121826; --panel-3:#1a2131; --panel-line:#283247; --panel-ink:#eef2f9; --panel-mute:#8f9bb1; --panel-text:#d4dbe8;
-  --c-y:#ffe066; --c-cy:#5fe1dc; --c-wh:#f1f4f7; --c-pk:#ff7590; --c-sk:#8fc9ff; --c-li:#b9a8ff; --leg-ink:#0b0e15;
-  --b-blue:#3d7dff; --c-mag:#d9409f; --ok:#36c77d; --bad:#ff5d5d; --warn:#ffb020;
-  --cloud-op:.95;
+  --bg:#f4f8fb; --sky:#d6e8f2; --sky-deep:#a8cde2; --surface:#ffffff; --ink:#0c1324; --ink-soft:#4a5870; --line:#d3dfe8;
+  --cobalt:#1236d4; --cobalt-ink:#ffffff; --cobalt-soft:#e2e8ff; --zip:#ff4f1a;
+  --ok:#14965a; --bad:#d63a3a; --warn:#e89a10;
+  --b-blue:#2f6bff; --c-mag:#c42f8f; --g-sand:#a5873a; --fig-cloud:#d5e0ea;
+  --panel:#0a0d14; --panel-2:#121826; --panel-3:#1a2131; --panel-line:#283247; --panel-ink:#eef2f9; --panel-mute:#8f9bb1;
+  --cloud-op:.9;
   --f-display:"Fraunces","Iowan Old Style",Georgia,serif;
   --f-ui:"Archivo","Helvetica Neue",Helvetica,Arial,sans-serif;
   --f-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
-  --r:14px;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
-    --sky:#060a17; --sky-deep:#0d1631; --cloud:#a9bdf0; --paper:#0d1426; --paper-2:#121b33;
-    --ink:#e9eefa; --ink-soft:#9ba9c4; --line:#22304f;
-    --cobalt:#7f97ff; --cobalt-ink:#060a1a; --zip:#ff6a3a;
-    --cloud-op:.13; color-scheme:dark;
+    --bg:#070b16; --sky:#081024; --sky-deep:#0e1834; --surface:#0e1629; --ink:#e9eefa; --ink-soft:#9eabc5; --line:#1f2b46;
+    --cobalt:#8199ff; --cobalt-ink:#060a1a; --cobalt-soft:#16224a; --zip:#ff6a3a;
+    --ok:#3ccf83; --bad:#ff6b6b; --b-blue:#5b8cff; --c-mag:#e157b0; --g-sand:#c9a95a; --fig-cloud:#c3cee0;
+    --cloud-op:.12; color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
-  --sky:#060a17; --sky-deep:#0d1631; --cloud:#a9bdf0; --paper:#0d1426; --paper-2:#121b33;
-  --ink:#e9eefa; --ink-soft:#9ba9c4; --line:#22304f;
-  --cobalt:#7f97ff; --cobalt-ink:#060a1a; --zip:#ff6a3a;
-  --cloud-op:.13; color-scheme:dark;
+  --bg:#070b16; --sky:#081024; --sky-deep:#0e1834; --surface:#0e1629; --ink:#e9eefa; --ink-soft:#9eabc5; --line:#1f2b46;
+  --cobalt:#8199ff; --cobalt-ink:#060a1a; --cobalt-soft:#16224a; --zip:#ff6a3a;
+  --ok:#3ccf83; --bad:#ff6b6b; --b-blue:#5b8cff; --c-mag:#e157b0; --g-sand:#c9a95a; --fig-cloud:#c3cee0;
+  --cloud-op:.12; color-scheme:dark;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
-body{background:var(--sky);color:var(--ink);font-family:var(--f-ui);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+html,body{margin:0}
+img{max-width:100%}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-ui);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden;padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
 body.locked{overflow:hidden}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--sky)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--bg)}
 a{color:var(--cobalt)}
 button{font:inherit;color:inherit}
-:focus-visible{outline:3px solid var(--zip);outline-offset:3px;border-radius:6px}
-.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-.lbl{font-family:var(--f-ui);font-weight:800;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+:focus-visible{outline:3px solid var(--zip);outline-offset:3px;border-radius:8px}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+.wrap{max-width:1100px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.narrow{max-width:640px}
+.lbl{font-weight:800;font-size:11px;letter-spacing:.14em;text-transform:uppercase}
 .mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
 
 /* clouds */
-.sky{position:relative;isolation:isolate;background:
-  radial-gradient(70% 60% at 85% 0%, var(--sky-deep), transparent 70%),
-  radial-gradient(60% 70% at 0% 100%, var(--sky-deep), transparent 70%), var(--sky)}
-.sky::before{content:"";position:absolute;inset:0;z-index:-1;opacity:var(--cloud-op);pointer-events:none;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='700' height='700'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.0055' numOctaves='5' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 2.1 -0.82'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  background-size:700px 700px}
+.sky{position:relative;isolation:isolate;background:radial-gradient(70% 60% at 85% 0%,var(--sky-deep),transparent 70%),radial-gradient(60% 70% at 0% 100%,var(--sky-deep),transparent 70%),var(--sky)}
+.sky::before{content:"";position:absolute;inset:0;z-index:-1;opacity:var(--cloud-op);pointer-events:none;background-size:700px 700px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='700' height='700'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.0055' numOctaves='5' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 2.1 -0.82'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 
 /* top bar */
-.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:color-mix(in srgb,var(--sky) 82%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.top .wrap{display:flex;align-items:center;gap:16px;padding-block:10px}
-.brand{display:flex;align-items:baseline;gap:10px;text-decoration:none;color:var(--cobalt)}
-.brand b{font-family:var(--f-display);font-variation-settings:"SOFT" 100,"opsz" 48;font-weight:700;font-size:22px;letter-spacing:-.01em}
-.brand span{color:var(--ink-soft);font-size:10px}
-.pill{font-family:var(--f-mono);font-size:12px;padding:5px 10px;border-radius:999px;background:var(--cobalt);color:var(--cobalt-ink);white-space:nowrap}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:12px;padding-block:12px}
+.brand{font-family:var(--f-display);font-variation-settings:"SOFT" 100,"opsz" 48;font-weight:700;font-size:22px;color:var(--cobalt);text-decoration:none;white-space:nowrap}
+.pill{margin-left:auto;font-family:var(--f-mono);font-size:12px;padding:5px 11px;border-radius:999px;background:var(--cobalt);color:var(--cobalt-ink);white-space:nowrap}
 
-/* hero */
-.wordmark{font-family:var(--f-display);font-weight:640;font-variation-settings:"SOFT" 100,"opsz" 144;color:var(--cobalt);font-size:clamp(68px,13vw,172px);line-height:.86;letter-spacing:-.025em;margin:0}
-.wordmark sup{font-family:var(--f-ui);font-size:.12em;font-weight:800;letter-spacing:.12em;vertical-align:top;position:relative;top:.55em;margin-left:.15em}
-.hero-quote{font-family:var(--f-ui);font-weight:900;font-size:clamp(18px,2.6vw,28px);letter-spacing:.02em;text-transform:uppercase;margin:16px 0 10px;color:var(--ink)}
-.btn{display:inline-flex;align-items:center;gap:10px;border:0;border-radius:999px;padding:13px 20px;font-weight:800;font-size:13px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;text-decoration:none;transition:transform .15s ease}
+/* screens */
+.screen{min-height:calc(100dvh - 150px);padding-block:clamp(28px,6vw,60px);animation:fade .25s ease}
+@keyframes fade{from{opacity:.3;transform:translateY(6px)}to{opacity:1;transform:none}}
+.kick{color:var(--zip)}
+.h2{font-family:var(--f-display);font-variation-settings:"SOFT" 100,"opsz" 96;font-weight:620;font-size:clamp(32px,6vw,54px);line-height:1.02;letter-spacing:-.02em;margin:6px 0 24px;text-wrap:balance}
+
+/* home */
+.wordmark{font-family:var(--f-display);font-weight:640;font-variation-settings:"SOFT" 100,"opsz" 144;color:var(--cobalt);font-size:clamp(56px,11vw,104px);line-height:.9;letter-spacing:-.025em;margin:10px 0 12px}
+.lead{font-size:clamp(17px,2.4vw,20px);color:var(--ink-soft);margin:0 0 26px;max-width:36ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;border-radius:999px;padding:16px 26px;font-weight:800;font-size:14px;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;text-decoration:none;transition:transform .15s ease}
 .btn:hover{transform:translateY(-1px)}
 .btn.primary{background:var(--cobalt);color:var(--cobalt-ink)}
-.btn .arr{font-family:var(--f-mono)}
+.btn.block{width:100%}
+.tl{list-style:none;margin:34px 0 0;padding:0;position:relative}
+.tl::before{content:"";position:absolute;left:21px;top:22px;bottom:22px;width:2px;background:var(--line)}
+.tl li{position:relative}
+.tl-row{width:100%;display:grid;grid-template-columns:44px 1fr auto;gap:16px;align-items:center;text-align:left;background:none;border:0;padding:12px 0;cursor:pointer}
+.tl-row:disabled{cursor:default}
+.tl-dot{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-family:var(--f-mono);font-weight:700;font-size:16px;background:var(--surface);border:2px solid var(--line);color:var(--ink-soft);position:relative;z-index:1}
+.tl-dot svg{width:18px;height:18px}
+.tl-txt b{display:block;font-size:18px;font-weight:700;line-height:1.25}
+.tl-txt small{display:block;color:var(--ink-soft);font-size:13px;margin-top:2px}
+.tl-go{font-family:var(--f-mono);font-size:18px;color:var(--ink-soft)}
+.tl-row.done .tl-dot{background:var(--ok);border-color:var(--ok);color:#fff}
+.tl-row.now .tl-dot{background:var(--cobalt);border-color:var(--cobalt);color:var(--cobalt-ink);box-shadow:0 0 0 6px var(--cobalt-soft)}
+.tl-row.now .tl-txt b{color:var(--cobalt)}
+.tl-row.now .tl-go{color:var(--cobalt)}
+.tl-row.lock{opacity:.5}
+.tl-row.lock .tl-go{visibility:hidden}
+.fine{font-size:12px;color:var(--ink-soft);margin-top:30px}
 
-/* boarding pass */
-.pass{position:relative;background:var(--panel);color:var(--panel-ink);border-radius:22px;padding:22px 22px 0;box-shadow:0 30px 60px -30px rgba(10,20,50,.55);overflow:hidden}
-.pass .row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding-right:72px}
-.pass .k{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--panel-mute);font-weight:700}
-.pass .v{font-family:var(--f-mono);font-size:14px;font-weight:700}
-.pass .codes{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;margin:18px 0 6px}
-.pass .code{font-family:var(--f-mono);font-weight:700;font-size:clamp(40px,6vw,56px);letter-spacing:-.02em;line-height:1}
-.pass .code.r{text-align:right}
-.pass .path{width:min(130px,26vw);height:2px;background:repeating-linear-gradient(90deg,var(--panel-mute) 0 6px,transparent 6px 11px);position:relative;margin:0 10px}
-.pass .path::after{content:"✈";position:absolute;left:50%;top:50%;transform:translate(-50%,-55%);font-size:18px;color:var(--c-sk)}
-.pass .sub{display:flex;justify-content:space-between;color:var(--panel-mute);font-size:12px}
-.pass .bar{height:6px;border-radius:6px;background:var(--panel-3);overflow:hidden;margin-bottom:6px}
-.pass .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--c-sk),var(--c-cy));transition:width .5s ease}
-.pass .barcode{margin:16px -22px 0;height:46px;background:repeating-linear-gradient(90deg,var(--panel-ink) 0 2px,transparent 2px 4px,var(--panel-ink) 4px 5px,transparent 5px 9px,var(--panel-ink) 9px 12px,transparent 12px 14px);opacity:.9;border-top:10px solid var(--panel)}
-.pass .livery{position:absolute;inset:auto 0 0;height:8px;background:linear-gradient(90deg,var(--c-sk),var(--cobalt))}
-.zip{position:absolute;top:18px;right:-34px;transform:rotate(38deg);background:var(--zip);color:#fff;font-weight:900;font-size:10px;letter-spacing:.2em;padding:6px 40px;text-transform:uppercase}
+/* locked tool */
+.lockbox{max-width:460px;margin:8vh auto 0;text-align:center;padding:0 8px}
+.lockbox .ico{width:64px;height:64px;border-radius:50%;margin:0 auto 18px;display:grid;place-items:center;background:var(--cobalt-soft);color:var(--cobalt)}
+.lockbox .ico svg{width:28px;height:28px}
+.lockbox h2{font-family:var(--f-display);font-variation-settings:"SOFT" 100;font-weight:620;font-size:30px;margin:0 0 8px}
+.lockbox p{color:var(--ink-soft);margin:0 0 22px}
 
-/* tape */
-.tape{background:repeating-linear-gradient(-45deg,var(--ink) 0 14px,var(--sky) 14px 28px);padding-block:10px}
-.tape .wrap{display:flex;justify-content:center}
-.tape span{background:var(--ink);color:var(--sky);padding:6px 14px;font-weight:900;font-size:12px;letter-spacing:.18em;text-transform:uppercase;text-align:center}
+/* dock */
+.dock{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:55;display:flex;gap:4px;padding:6px;border-radius:22px;background:var(--panel);border:1px solid var(--panel-line);box-shadow:0 18px 40px -16px rgba(0,0,0,.55);max-width:calc(100% - 24px)}
+.dock a{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:84px;padding:9px 10px 8px;border-radius:16px;color:var(--panel-mute);text-decoration:none;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.dock a svg{width:20px;height:20px}
+.dock a:hover{color:var(--panel-ink)}
+.dock a[aria-current="page"]{background:var(--panel-3);color:var(--panel-ink)}
+.dock a[aria-current="page"] svg{color:#ffe066}
+.dock a .lk{position:absolute;top:5px;right:18px;width:13px;height:13px;color:var(--panel-mute)}
+@media (max-width:480px){.dock{width:calc(100% - 24px)}.dock a{min-width:0;flex:1;padding:9px 2px 8px;letter-spacing:.02em;font-size:9.5px}.dock a .lk{right:calc(50% - 20px)}}
 
-
-/* flight plan board */
-.board{background:var(--panel);color:var(--panel-ink)}
-.route{display:flex;align-items:center;margin:4px 0 30px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
-.fix{display:flex;flex-direction:column;align-items:center;gap:8px;flex:1 0 auto;min-width:78px;position:relative;background:none;border:0;cursor:pointer;padding:4px 2px}
-.fix::before{content:"";position:absolute;top:17px;left:-50%;right:50%;height:2px;background:repeating-linear-gradient(90deg,var(--panel-line) 0 6px,transparent 6px 10px);z-index:0}
-.fix:first-child::before{display:none}
-.fix .tri{width:26px;height:26px;position:relative;z-index:1;display:grid;place-items:center}
-.fix .tri svg{width:26px;height:26px}
-.fix .nm{font-family:var(--f-mono);font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--panel-mute)}
-.fix.done .nm{color:var(--panel-ink)}
-.fix.next .nm{color:var(--c-y)}
-.legs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-@media (max-width:960px){.legs{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:600px){.legs{grid-template-columns:1fr}}
-.leg{border-radius:20px;padding:20px 20px 18px;color:var(--leg-ink);display:flex;flex-direction:column;gap:10px;min-height:250px;position:relative;overflow:hidden}
-.leg .top-row{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.leg .num{font-family:var(--f-mono);font-size:12px;font-weight:700;opacity:.7}
-.leg .status{font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;padding:4px 9px;border-radius:999px;background:rgba(11,14,21,.12)}
-.leg .status.done{background:var(--leg-ink);color:var(--c-wh)}
-.leg .status.next{background:var(--leg-ink);color:var(--c-y)}
-.leg .code{font-family:var(--f-mono);font-weight:700;font-size:44px;letter-spacing:-.01em;line-height:1;margin-top:6px}
-.leg h3{font-family:var(--f-display);font-variation-settings:"SOFT" 100,"opsz" 36;font-weight:650;font-size:22px;line-height:1.15;margin:0}
-.leg .meta{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:8px;padding-top:12px;border-top:1.5px solid rgba(11,14,21,.18)}
-.leg .meta .mono{font-size:12px;opacity:.8}
-.leg .go{background:var(--leg-ink);color:var(--c-wh);border:0;border-radius:999px;padding:9px 14px;font-weight:800;font-size:11px;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
-.leg.y{background:var(--c-y)} .leg.cy{background:var(--c-cy)} .leg.wh{background:var(--c-wh)} .leg.pk{background:var(--c-pk)} .leg.sk{background:var(--c-sk)} .leg.li{background:var(--c-li)}
-.leg::after{content:attr(data-q);position:absolute;right:16px;top:52px;font-family:var(--f-ui);font-weight:900;font-size:11px;letter-spacing:.14em;opacity:.45}
-.check{margin-top:14px;border-radius:20px;background:var(--cobalt);color:var(--cobalt-ink);padding:22px;display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:center}
-.check .code{font-family:var(--f-mono);font-weight:700;font-size:40px;line-height:1}
-.check h3{margin:0;font-family:var(--f-display);font-variation-settings:"SOFT" 100;font-weight:650;font-size:22px}
-.check p{margin:2px 0 0;opacity:.85;font-size:14px}
-.check .go{background:var(--cobalt-ink);color:var(--cobalt);border:0;border-radius:999px;padding:12px 18px;font-weight:800;font-size:12px;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
-@media (max-width:640px){.check{grid-template-columns:1fr}}
-
-/* chart lab */
+/* practice (chart lab) */
 .lab-grid{display:grid;grid-template-columns:1.55fr 1fr;gap:16px}
 @media (max-width:960px){.lab-grid{grid-template-columns:1fr}}
 .scope{background:var(--panel);color:var(--panel-ink);border-radius:22px;padding:18px;min-width:0}
-.scope-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.scope-top{font-size:12px;color:var(--panel-mute);margin-bottom:6px}
 .scope svg{display:block;width:100%;height:auto}
 .ctrls{display:grid;grid-template-columns:1fr 1fr;gap:12px 18px;margin-top:12px}
 @media (max-width:600px){.ctrls{grid-template-columns:1fr}}
 .ctrl label{display:flex;justify-content:space-between;font-size:12px;color:var(--panel-mute);font-weight:700;letter-spacing:.08em;text-transform:uppercase}
 .ctrl label output{font-family:var(--f-mono);color:var(--panel-ink);letter-spacing:0;text-transform:none;font-size:13px}
-input[type=range]{width:100%;accent-color:var(--c-sk);margin-top:8px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+input[type=range]{width:100%;accent-color:#8fc9ff;margin-top:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center}
 .chip{border:1px solid var(--panel-line);background:var(--panel-2);color:var(--panel-ink);border-radius:999px;padding:7px 12px;font-size:12px;font-weight:600;cursor:pointer}
-.chip:hover,.chip[aria-pressed="true"]{border-color:var(--c-sk);color:var(--c-sk)}
-.toggle{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--panel-mute);font-weight:700;letter-spacing:.08em;text-transform:uppercase}
-.readout{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:20px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.chip:hover,.chip[aria-pressed="true"]{border-color:#8fc9ff;color:#8fc9ff}
+.toggle{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--panel-mute);font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-left:4px}
+.readout{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:20px;display:flex;flex-direction:column;gap:12px;min-width:0}
 .ro-top{display:flex;align-items:center;gap:14px}
 .badge{width:64px;height:64px;border-radius:16px;display:grid;place-items:center;font-family:var(--f-mono);font-weight:700;font-size:30px;color:#fff;flex:none}
 .ro-top h3{margin:0;font-family:var(--f-display);font-variation-settings:"SOFT" 100;font-weight:650;font-size:24px;line-height:1.1}
-.ro-top p{margin:2px 0 0;color:var(--ink-soft);font-size:13px}
-.ro-list{display:grid;gap:0;margin:0}
-.ro-list div{display:grid;grid-template-columns:108px 1fr;gap:12px;padding:9px 0;border-top:1px solid var(--line);font-size:14px}
+.ro-top p{margin:2px 0 0;color:var(--ink-soft);font-size:14px}
+.ro-list{margin:0}
+.ro-list div{display:grid;grid-template-columns:110px 1fr;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:15px}
 .ro-list dt{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft);padding-top:2px}
 .ro-list dd{margin:0}
-.ro-warn{border-radius:12px;padding:10px 12px;font-size:13px;background:color-mix(in srgb,var(--warn) 18%,transparent);border:1px solid color-mix(in srgb,var(--warn) 60%,transparent)}
-
-/* kneeboard */
-.sw{display:inline-block;width:26px;height:4px;border-radius:2px;vertical-align:middle;margin-right:6px}
-
-/* career */
-.career{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;counter-reset:c}
-@media (max-width:960px){.career{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:560px){.career{grid-template-columns:1fr}}
-.cstep{border-top:3px solid var(--ink);padding-top:14px}
-.cstep .lbl{color:var(--ink-soft);font-size:11px}
-.cstep h3{margin:6px 0 4px;font-family:var(--f-display);font-variation-settings:"SOFT" 100;font-weight:650;font-size:24px}
-.cstep .big{font-family:var(--f-mono);font-weight:700;font-size:34px;color:var(--cobalt);line-height:1.1}
-.cstep p{margin:6px 0 0;font-size:14px;color:var(--ink-soft)}
-.cstep.now{border-top-color:var(--zip)}
-.atc{margin-top:22px;padding:16px 18px;border-radius:16px;border:1.5px dashed var(--line);font-size:14px;color:var(--ink-soft)}
-
-/* sources */
-.src{display:grid;grid-template-columns:repeat(2,1fr);gap:8px 32px;margin:0;padding:0;list-style:none}
-@media (max-width:720px){.src{grid-template-columns:1fr}}
-.src li{padding:10px 0;border-top:1px solid var(--line);font-size:14px}
-
-/* ===== lesson sheet ===== */
-.sheet[hidden]{display:none!important}
-.sheet{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;
-  padding:max(12px,env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) max(12px,env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px));
-  background:color-mix(in srgb,var(--sky) 55%,rgba(5,8,18,.7));backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-.sh{width:min(860px,100%);max-height:100%;display:flex;flex-direction:column;background:var(--panel);color:var(--panel-ink);border-radius:24px;overflow:hidden;box-shadow:0 40px 80px -30px rgba(0,0,0,.6);animation:rise .28s ease}
-@keyframes rise{from{transform:translateY(14px);opacity:.4}to{transform:none;opacity:1}}
-.sh-head{padding:16px 18px 12px;background:var(--leg-c,var(--c-sk));color:var(--leg-ink)}
-.sh-head .r1{display:flex;align-items:center;gap:12px}
-.sh-head .code{font-family:var(--f-mono);font-weight:700;font-size:22px}
-.sh-head .t{font-weight:700;font-size:14px;opacity:.8;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.sh-head .x{width:36px;height:36px;border-radius:50%;border:0;background:var(--leg-ink);color:var(--c-wh);cursor:pointer;font-size:18px;line-height:1;flex:none}
-.segs{display:flex;gap:4px;margin-top:12px}
-.segs i{flex:1;height:4px;border-radius:3px;background:rgba(11,14,21,.2)}
-.segs i.on{background:var(--leg-ink)}
-.segs i.q{background:rgba(11,14,21,.2);height:4px;border-radius:50%;flex:0 0 8px}
-.segs i.q.on{background:var(--leg-ink)}
-.sh-body{padding:24px clamp(18px,4vw,36px) 20px;overflow-y:auto;flex:1;min-height:0}
-.sh-foot{display:flex;align-items:center;gap:10px;padding:14px 18px;border-top:1px solid var(--panel-line);background:var(--panel-2)}
-.sh-foot .count{font-family:var(--f-mono);font-size:12px;color:var(--panel-mute);margin-right:auto}
-.sb{border:0;border-radius:999px;padding:11px 18px;font-weight:800;font-size:12px;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
-.sb.back{background:transparent;color:var(--panel-ink);box-shadow:inset 0 0 0 1.5px var(--panel-line)}
-.sb.next{background:var(--panel-ink);color:var(--panel)}
-.sb:disabled{opacity:.35;cursor:not-allowed}
-
-.lc-k{color:var(--leg-c,var(--c-sk));font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
-.lc-h{font-family:var(--f-display);font-variation-settings:"SOFT" 100,"opsz" 72;font-weight:620;font-size:clamp(26px,4vw,38px);line-height:1.08;letter-spacing:-.015em;margin:8px 0 14px;text-wrap:balance}
-.sh-body p{margin:0 0 12px;max-width:66ch;color:var(--panel-text)}
-.sh-body p b,.sh-body li b{color:var(--panel-ink)}
-.sh-body ul,.sh-body ol{margin:0 0 12px;padding-left:20px;color:var(--panel-text);max-width:66ch}
-.sh-body li{margin:4px 0}
-.radio{font-family:var(--f-mono);font-size:15px;background:var(--panel-2);border:1px solid var(--panel-line);border-left:4px solid var(--leg-c,var(--c-sk));border-radius:10px;padding:12px 14px;margin:0 0 14px;color:var(--panel-ink)}
-.facts{display:grid;gap:0;margin:6px 0 14px;border:1px solid var(--panel-line);border-radius:14px;overflow:hidden}
-.facts>div{display:grid;grid-template-columns:minmax(120px,34%) 1fr;gap:12px;padding:11px 14px;border-top:1px solid var(--panel-line);font-size:14px;color:var(--panel-text)}
-.facts>div:first-child{border-top:0}
-.facts>div>span:first-child{font-family:var(--f-mono);font-weight:700;color:var(--panel-ink);font-size:13px}
-@media (max-width:520px){.facts>div{grid-template-columns:1fr;gap:2px}}
-.tip{font-size:13px;color:var(--panel-mute);border-top:1px dashed var(--panel-line);padding-top:10px;margin-top:6px}
-.tip b{color:var(--c-y)}
-.ref{font-family:var(--f-mono);font-size:11px;color:var(--panel-mute);margin-top:8px}
-.fig{background:var(--panel-2);border:1px solid var(--panel-line);border-radius:14px;padding:10px;margin:4px 0 12px;overflow-x:auto}
-.fig svg{display:block;width:100%;min-width:480px;height:auto}
-.fig figcaption{font-size:12px;color:var(--panel-mute);padding:6px 4px 0}
-.frac{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin:8px 0 16px}
-.frac .f{font-family:var(--f-mono);font-weight:700;font-size:54px;line-height:1;display:grid;justify-items:center}
-.frac .f hr{width:100%;border:0;border-top:4px solid var(--b-blue);margin:6px 0}
-.frac .ann{display:grid;gap:22px;font-size:14px;color:var(--panel-text)}
-.dec{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 10px}
-.dec button{font-family:var(--f-mono);font-weight:700;font-size:14px;background:var(--panel-2);color:var(--panel-ink);border:1.5px solid var(--b-blue);border-radius:10px;padding:8px 12px;cursor:pointer}
-.dec button[aria-pressed="true"]{background:var(--b-blue);color:#fff}
-.dec-out{font-family:var(--f-mono);font-size:14px;color:var(--c-sk);min-height:1.5em;margin-bottom:12px}
-.swatches{display:grid;grid-template-columns:repeat(2,1fr);gap:8px 18px;margin:6px 0 14px;font-size:14px;color:var(--panel-text)}
-@media (max-width:560px){.swatches{grid-template-columns:1fr}}
-.swatches div{display:flex;align-items:center;gap:10px}
-.swatches i{flex:none;width:44px;height:14px;border-radius:3px}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:4px 0 14px}
-@media (max-width:600px){.two{grid-template-columns:1fr}}
-.two>div{background:var(--panel-2);border:1px solid var(--panel-line);border-radius:14px;padding:14px;font-size:14px;color:var(--panel-text);min-width:0}
-.two h4{margin:0 0 6px;font-family:var(--f-mono);font-size:18px;color:var(--panel-ink)}
-.steps{counter-reset:s;list-style:none;padding:0!important}
-.steps li{counter-increment:s;display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:start;margin:8px 0}
-.steps li::before{content:counter(s);font-family:var(--f-mono);font-weight:700;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--leg-c,var(--c-sk));color:var(--leg-ink);font-size:13px}
-
-.q-h{font-family:var(--f-display);font-variation-settings:"SOFT" 100,"opsz" 48;font-weight:600;font-size:clamp(21px,3vw,27px);line-height:1.2;margin:8px 0 18px;text-wrap:balance}
-.opts{display:grid;gap:10px}
-.opt{display:grid;grid-template-columns:30px 1fr;gap:12px;align-items:start;text-align:left;background:var(--panel-2);border:1.5px solid var(--panel-line);border-radius:14px;padding:13px 14px;cursor:pointer;font-size:15px;color:var(--panel-ink)}
-.opt:hover:not(:disabled){border-color:var(--leg-c,var(--c-sk))}
-.opt .ltr{font-family:var(--f-mono);font-weight:700;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--panel-3);font-size:13px}
-.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--panel-2))}
-.opt.right .ltr{background:var(--ok);color:#06140c}
-.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--panel-2))}
-.opt.wrong .ltr{background:var(--bad);color:#1a0505}
-.opt:disabled{cursor:default}
-.why{margin-top:14px;border-radius:14px;padding:14px;background:var(--panel-2);border:1px solid var(--panel-line);font-size:14px;color:var(--panel-text)}
-.why b.ok{color:var(--ok)} .why b.no{color:var(--bad)}
-.done-big{font-family:var(--f-mono);font-weight:700;font-size:clamp(64px,12vw,110px);line-height:1;color:var(--leg-c,var(--c-sk))}
-.miss{margin-top:14px;display:grid;gap:8px}
-.miss div{font-size:13px;color:var(--panel-text);background:var(--panel-2);border:1px solid var(--panel-line);border-radius:12px;padding:10px 12px}
-.miss div span{display:block;color:var(--ok);font-weight:700}
-
-/* ===== app shell: one screen at a time ===== */
-body{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
-body[data-screen="legs"]{background:var(--panel)}
-body[data-screen="kneeboard"],body[data-screen="sources"]{background:var(--paper)}
-.top .wrap{gap:12px}
-.top .pill{margin-left:auto}
-.info{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-family:var(--f-display);font-style:italic;font-weight:700;font-size:16px;text-decoration:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
-.screen{min-height:calc(100dvh - 150px);padding-block:clamp(28px,6vw,64px);animation:fade .25s ease}
-.screen.paper{background:var(--paper)}
-@keyframes fade{from{opacity:.3;transform:translateY(6px)}to{opacity:1;transform:none}}
-.kick{color:var(--zip);font-size:11px}
-.h2{font-family:var(--f-display);font-variation-settings:"SOFT" 100,"opsz" 96;font-weight:620;font-size:clamp(34px,6vw,60px);line-height:1;letter-spacing:-.02em;margin:6px 0 24px}
-.board .h2{color:var(--panel-ink)}
-
-.home{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(28px,5vw,64px);align-items:center;min-height:calc(100dvh - 260px)}
-@media (max-width:900px){.home{grid-template-columns:1fr;min-height:0}}
-.home .tag{color:var(--ink-soft);font-size:11px;margin-bottom:16px}
-.home .hero-quote{margin:18px 0 26px}
-.pass .row{padding-right:72px}
-.pass .codes{margin:22px 0 22px}
-.screen .tape{margin-top:clamp(28px,5vw,48px)}
-.tape{display:flex;justify-content:center}
-
-.dock{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:55;display:flex;gap:4px;padding:6px;border-radius:22px;background:var(--panel);border:1px solid var(--panel-line);box-shadow:0 18px 40px -16px rgba(0,0,0,.55);max-width:calc(100% - 24px)}
-.dock a{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:72px;padding:9px 10px 8px;border-radius:16px;color:var(--panel-mute);text-decoration:none;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
-.dock a svg{width:20px;height:20px}
-.dock a:hover{color:var(--panel-ink)}
-.dock a[aria-current="page"]{background:var(--panel-3);color:var(--panel-ink)}
-.dock a[aria-current="page"] svg{color:var(--c-y)}
-@media (max-width:480px){.dock{width:calc(100% - 24px)}.dock a{min-width:0;flex:1;padding:9px 2px 8px;letter-spacing:.02em;font-size:9.5px}}
-
-.leg{min-height:200px}
-.check p{font-size:12px}
-.lab-grid .chips .toggle{margin-left:4px}
+.ro-warn{border-radius:12px;padding:10px 12px;font-size:14px;background:color-mix(in srgb,var(--warn) 18%,transparent);border:1px solid color-mix(in srgb,var(--warn) 60%,transparent)}
 .model{font-size:12px;color:var(--ink-soft)}
 .model summary{cursor:pointer;font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:11px}
 .model p{margin:8px 0 0}
 
-/* kneeboard tabs */
+/* cheat sheet */
 .seg{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
-.seg button{min-width:54px;height:54px;padding:0 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--paper-2);color:var(--ink);font-family:var(--f-mono);font-weight:700;font-size:22px;cursor:pointer}
+.seg button{min-width:54px;height:54px;padding:0 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font-family:var(--f-mono);font-weight:700;font-size:22px;cursor:pointer}
 .seg button.wide{font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-family:var(--f-ui);font-weight:800}
 .seg button[aria-selected="true"]{background:var(--cobalt);border-color:var(--cobalt);color:var(--cobalt-ink)}
 .kbcard{background:var(--panel);color:var(--panel-ink);border-radius:22px;padding:clamp(18px,4vw,28px);max-width:720px;animation:fade .2s ease}
 .kb-hero{display:flex;align-items:center;gap:18px;margin-bottom:18px}
-.kb-hero .L{font-family:var(--f-mono);font-weight:700;font-size:64px;line-height:1;width:84px;height:84px;border-radius:20px;display:grid;place-items:center;color:#fff;flex:none}
-.kb-hero .rng{font-family:var(--f-mono);font-size:15px;font-weight:700}
+.kb-hero .L{font-family:var(--f-mono);font-weight:700;font-size:56px;line-height:1;width:80px;height:80px;border-radius:20px;display:grid;place-items:center;color:#fff;flex:none}
+.kb-hero .rng{font-weight:700;font-size:18px}
 .kb-hero .sym{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--panel-mute);margin-top:6px}
-.kb-rows{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-
+.sw{display:inline-block;width:28px;height:5px;border-radius:2px;flex:none}
+.kb-rows{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0}
 .kb-rows div{background:var(--panel-2);border:1px solid var(--panel-line);border-radius:14px;padding:12px 14px}
 .kb-rows dt{font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--panel-mute);margin-bottom:4px}
 .kb-rows dd{margin:0;font-size:15px;font-weight:600}
-.spd{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-@media (max-width:560px){.spd{grid-template-columns:1fr}}
+.spd{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .spd div{background:var(--panel-2);border:1px solid var(--panel-line);border-radius:14px;padding:14px}
-.spd b{display:block;font-family:var(--f-mono);font-size:30px;color:var(--c-y);line-height:1.1}
-.spd span{font-size:13px;color:var(--panel-text)}
-
-.career p{font-size:13px}
-.atc{border:0;padding:0;margin-top:26px;font-size:12px;color:var(--ink-soft)}
-.src li{font-size:15px}
-.fine{margin-top:24px;font-size:12px;color:var(--ink-soft)}
-
+.spd b{display:block;font-family:var(--f-mono);font-size:28px;color:#ffe066;line-height:1.1}
+.spd span{font-size:13px;color:#d4dbe8}
 @media (max-width:560px){
-  .brand{white-space:nowrap}
-  .brand span{display:none}
   .seg{display:grid;grid-template-columns:repeat(6,1fr) auto;gap:6px}
   .seg button{min-width:0;height:46px;font-size:18px;padding:0 8px}
   .seg button.wide{font-size:11px;letter-spacing:.04em}
-  .kb-rows{grid-template-columns:1fr 1fr}
   .kb-rows dd{font-size:14px}
-  .kb-hero .L{width:68px;height:68px;font-size:50px}
+  .kb-hero .L{width:64px;height:64px;font-size:44px}
 }
+
+/* path */
+.path{list-style:none;margin:0;padding:0;max-width:640px}
+.path li{display:grid;grid-template-columns:44px 1fr;gap:16px;padding-bottom:26px;position:relative}
+.path li:not(:last-child)::before{content:"";position:absolute;left:21px;top:44px;bottom:0;width:2px;background:var(--line)}
+.path .dot{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-family:var(--f-mono);font-weight:700;background:var(--surface);border:2px solid var(--line);color:var(--ink-soft)}
+.path li.here .dot{background:var(--cobalt);border-color:var(--cobalt);color:var(--cobalt-ink);box-shadow:0 0 0 6px var(--cobalt-soft)}
+.path h3{margin:8px 0 4px;font-size:20px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.path .here-tag{font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;background:var(--zip);color:#fff;border-radius:999px;padding:3px 8px}
+.path p{margin:0;color:var(--ink-soft);font-size:15px;max-width:48ch}
+.path .hrs{font-family:var(--f-mono);font-weight:700;color:var(--cobalt)}
+.sources{margin-top:30px;max-width:640px;font-size:14px}
+.sources summary{cursor:pointer;font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:11px;color:var(--ink-soft)}
+.sources ul{padding-left:18px;margin:12px 0 0}
+.sources li{margin:6px 0}
+
+/* ===== full-screen lesson player ===== */
+.player{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;background:var(--bg);
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+.p-top{display:flex;align-items:center;gap:14px;padding:14px max(16px,env(safe-area-inset-right,0px)) 14px max(16px,env(safe-area-inset-left,0px))}
+.p-x{width:40px;height:40px;border-radius:50%;border:0;background:var(--surface);box-shadow:inset 0 0 0 1.5px var(--line);cursor:pointer;font-size:18px;line-height:1;flex:none;color:var(--ink)}
+.p-bar{flex:1;height:8px;border-radius:8px;background:var(--line);overflow:hidden}
+.p-bar i{display:block;height:100%;width:0;background:var(--cobalt);border-radius:8px;transition:width .3s ease}
+.p-count{font-family:var(--f-mono);font-size:13px;color:var(--ink-soft);min-width:44px;text-align:right}
+.p-main{flex:1;min-height:0;overflow-y:auto;display:flex}
+.p-inner{margin:auto;width:100%;max-width:700px;padding:28px max(20px,env(safe-area-inset-right,0px)) 36px max(20px,env(safe-area-inset-left,0px));animation:slide .3s ease}
+@keyframes slide{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+.p-foot{display:flex;align-items:center;gap:12px;padding:14px max(16px,env(safe-area-inset-right,0px)) 18px max(16px,env(safe-area-inset-left,0px));border-top:1px solid var(--line);background:var(--bg)}
+.p-foot .inner{width:100%;max-width:700px;margin:0 auto;display:flex;gap:12px;align-items:center}
+.p-back{border:0;background:none;color:var(--ink-soft);font-weight:700;font-size:15px;padding:14px 10px;cursor:pointer}
+.p-back:disabled{visibility:hidden}
+.p-next{margin-left:auto;min-width:200px;height:58px;border-radius:999px;border:0;background:var(--cobalt);color:var(--cobalt-ink);font-weight:800;font-size:16px;letter-spacing:.04em;cursor:pointer;padding:0 28px}
+.p-next:disabled{opacity:.35;cursor:not-allowed}
+@media (max-width:560px){.p-next{flex:1;min-width:0}}
+
+.s-kick{color:var(--cobalt);font-weight:800;font-size:12px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:14px}
+.s-term{font-family:var(--f-mono);font-weight:700;font-size:clamp(56px,13vw,112px);line-height:1;letter-spacing:-.02em;color:var(--cobalt);margin-bottom:10px}
+.s-big{font-family:var(--f-mono);font-weight:700;font-size:clamp(52px,12vw,104px);line-height:1;letter-spacing:-.03em;color:var(--cobalt);margin-bottom:12px}
+.s-h{font-family:var(--f-display);font-variation-settings:"SOFT" 100,"opsz" 72;font-weight:620;font-size:clamp(30px,5.4vw,50px);line-height:1.08;letter-spacing:-.015em;margin:0 0 18px;text-wrap:balance}
+.s-p{font-size:clamp(18px,2.4vw,21px);line-height:1.55;color:var(--ink-soft);margin:0 0 14px;max-width:34em}
+.s-p b{color:var(--ink)}
+.s-note{font-size:15px;color:var(--ink-soft);border-left:3px solid var(--zip);padding:4px 0 4px 14px;margin:20px 0 0}
+.s-radio{font-family:var(--f-mono);font-size:clamp(16px,2.3vw,19px);color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:6px 0 16px}
+.s-rows{margin:8px 0 16px}
+.s-rows div{display:grid;grid-template-columns:minmax(110px,32%) 1fr;gap:16px;padding:16px 0;border-top:1px solid var(--line);font-size:clamp(17px,2.2vw,19px)}
+.s-rows div:last-child{border-bottom:1px solid var(--line)}
+.s-rows dt{font-weight:800;color:var(--ink)}
+.s-rows dd{margin:0;color:var(--ink-soft)}
+@media (max-width:520px){.s-rows div{grid-template-columns:1fr;gap:4px}}
+.s-steps{list-style:none;padding:0;margin:8px 0 16px;counter-reset:s}
+.s-steps li{counter-increment:s;display:grid;grid-template-columns:40px 1fr;gap:14px;align-items:center;padding:10px 0;font-size:clamp(18px,2.3vw,20px)}
+.s-steps li::before{content:counter(s);width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--cobalt);color:var(--cobalt-ink);font-family:var(--f-mono);font-weight:700;font-size:15px}
+.s-fig{margin:0 0 18px}
+.s-fig svg{display:block;width:100%;height:auto}
+.s-sw{display:grid;gap:14px;margin:8px 0 16px}
+.s-sw div{display:flex;align-items:center;gap:16px;font-size:clamp(17px,2.2vw,19px)}
+.s-sw i{flex:none;width:64px;height:8px;border-radius:3px}
+.frac{display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin:0 0 18px}
+.frac .f{font-family:var(--f-mono);font-weight:700;font-size:clamp(56px,11vw,88px);line-height:1;display:grid;justify-items:center;color:var(--cobalt)}
+.frac .f hr{width:100%;border:0;border-top:5px solid var(--b-blue);margin:6px 0}
+.frac .ann{display:grid;gap:30px;font-size:18px;color:var(--ink-soft)}
+.frac .ann b{color:var(--ink)}
+.dec{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 16px}
+.dec button{font-family:var(--f-mono);font-weight:700;font-size:17px;background:var(--surface);color:var(--ink);border:2px solid var(--b-blue);border-radius:12px;padding:10px 14px;cursor:pointer}
+.dec button[aria-pressed="true"]{background:var(--b-blue);color:#fff}
+.dec-out{font-size:clamp(18px,2.3vw,20px);color:var(--ink);min-height:3em}
+.intro-meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.intro-meta span{font-family:var(--f-mono);font-size:13px;padding:6px 12px;border-radius:999px;background:var(--surface);border:1px solid var(--line);color:var(--ink-soft)}
+
+.q-opts{display:grid;gap:12px;margin-top:6px}
+.q-opt{display:grid;grid-template-columns:36px 1fr;gap:14px;align-items:center;text-align:left;background:var(--surface);border:2px solid var(--line);border-radius:16px;padding:16px;cursor:pointer;font-size:clamp(17px,2.2vw,19px);color:var(--ink)}
+.q-opt:hover:not(:disabled){border-color:var(--cobalt)}
+.q-opt .ltr{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--bg);font-family:var(--f-mono);font-weight:700;font-size:14px}
+.q-opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,var(--surface))}
+.q-opt.right .ltr{background:var(--ok);color:#fff}
+.q-opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,var(--surface))}
+.q-opt.wrong .ltr{background:var(--bad);color:#fff}
+.q-opt:disabled{cursor:default}
+.q-why{margin-top:16px;font-size:17px;color:var(--ink-soft)}
+.q-why b.ok{color:var(--ok)} .q-why b.no{color:var(--bad)}
+.q-ref{font-family:var(--f-mono);font-size:12px;color:var(--ink-soft);margin-top:6px;opacity:.8}
+.done-score{font-family:var(--f-mono);font-weight:700;font-size:clamp(72px,16vw,140px);line-height:1;color:var(--cobalt);margin-bottom:10px}
+.miss{display:grid;gap:10px;margin-top:18px}
+.miss div{font-size:15px;color:var(--ink-soft);border-top:1px solid var(--line);padding-top:10px}
+.miss b{display:block;color:var(--ok);font-weight:700}
+.unlock{display:inline-flex;align-items:center;gap:8px;margin:6px 8px 0 0;font-size:14px;font-weight:700;color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,transparent);border-radius:999px;padding:6px 12px}
 </style>
 </head>
 <body>
+
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="#home"><b>Air Mitch</b><span class="lbl">"Flight Training"</span></a>
-    <span class="pill" id="topProgress">0 / 6 legs</span>
-    <a class="info" href="#sources" aria-label="Sources">i</a>
+    <a class="brand" href="#home">Air Mitch</a>
+    <span class="pill" id="topProgress">0 / 6 lessons</span>
   </div>
 </header>
 
 <main>
   <section class="screen sky" data-screen="home" aria-labelledby="h-title">
-    <div class="wrap home">
-      <div class="home-copy">
-        <div class="lbl tag">"Flight Training" · AM 001</div>
-        <h1 class="wordmark" id="h-title">Air Mitch<sup>FT</sup></h1>
-        <p class="hero-quote">"Read the chart like a native."</p>
-        <button class="btn primary" type="button" id="heroStart">Start LAYRS →</button>
-      </div>
-      <aside class="pass" aria-label="Training progress">
-        <div class="zip">Air Mitch</div>
-        <div class="row">
-          <div><div class="k">Passenger</div><div class="v">MITCH</div></div>
-          <div><div class="k">Flight</div><div class="v">AM 001</div></div>
-        </div>
-        <div class="codes">
-          <div class="code">PPL</div>
-          <div class="path" aria-hidden="true"></div>
-          <div class="code r">ATP</div>
-        </div>
-        <div class="bar"><i id="passBar"></i></div>
-        <div class="sub"><span id="passNext">Next: LAYRS</span><span id="passCount">0 of 6</span></div>
-        <div class="barcode" aria-hidden="true"></div>
-        <div class="livery" aria-hidden="true"></div>
-      </aside>
-    </div>
-    <div class="tape"><span>Study aid · Not for navigation</span></div>
-  </section>
-
-  <section class="screen board" data-screen="legs" aria-labelledby="legs-h" hidden>
-    <div class="wrap">
-      <div class="lbl kick">"Flight plan"</div>
-      <h2 class="h2" id="legs-h">Six legs</h2>
-      <div class="route" id="route" aria-label="Route"></div>
-      <div class="legs" id="legs"></div>
-      <div class="check">
-        <div class="code">CHKRD</div>
-        <div><h3>Checkride</h3><p class="mono">15 Qs · 70% to pass</p></div>
-        <button class="go" type="button" data-open="chkrd">Start →</button>
-      </div>
+    <div class="wrap narrow">
+      <div class="lbl kick">"Flight Training"</div>
+      <h1 class="wordmark" id="h-title">Air Mitch</h1>
+      <p class="lead">Learn U.S. airspace for the private pilot written test. One short lesson at a time.</p>
+      <button class="btn primary block" type="button" id="cta">Start Lesson 1</button>
+      <ol class="tl" id="timeline" aria-label="Lessons"></ol>
     </div>
   </section>
 
-  <section class="screen sky" data-screen="lab" aria-labelledby="lab-h" hidden>
+  <section class="screen" data-screen="practice" aria-labelledby="lab-h" hidden>
     <div class="wrap">
-      <div class="lbl kick">"Chart lab"</div>
-      <h2 class="h2" id="lab-h">Can I be here?</h2>
-      <div class="lab-grid">
-        <div class="scope">
-          <div class="scope-top"><span class="lbl mono" id="labCoords">—</span></div>
-          <svg id="labSvg" viewBox="0 0 720 380" role="img" aria-label="Class B side view with your airplane"></svg>
-          <div class="ctrls">
-            <div class="ctrl"><label for="dist">Distance <output id="distOut">12 NM</output></label><input type="range" id="dist" min="0" max="35" step="0.5" value="12"></div>
-            <div class="ctrl"><label for="alt">Altitude <output id="altOut">2,800 ft MSL</output></label><input type="range" id="alt" min="700" max="12500" step="100" value="2800"></div>
+      <div class="lockbox" data-lock="practice">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>
+        <h2>Practice is locked</h2>
+        <p>Finish Lesson 3 to unlock it. You'll need to know how to read the chart numbers first.</p>
+        <a class="btn primary" href="#home">Go to lessons</a>
+      </div>
+      <div data-tool="practice">
+        <div class="lbl kick">"Practice"</div>
+        <h2 class="h2" id="lab-h">Can I fly here?</h2>
+        <div class="lab-grid">
+          <div class="scope">
+            <div class="scope-top mono" id="labCoords">—</div>
+            <svg id="labSvg" viewBox="0 0 720 380" role="img" aria-label="Side view of Class B with your airplane"></svg>
+            <div class="ctrls">
+              <div class="ctrl"><label for="dist">Distance from airport <output id="distOut">12 NM</output></label><input type="range" id="dist" min="0" max="35" step="0.5" value="12"></div>
+              <div class="ctrl"><label for="alt">Altitude <output id="altOut">2,800 ft MSL</output></label><input type="range" id="alt" min="700" max="12500" step="100" value="2800"></div>
+            </div>
+            <div class="chips" id="presets">
+              <button class="chip" type="button" data-d="3" data-a="1800">Near the airport</button>
+              <button class="chip" type="button" data-d="12" data-a="2800">Under a layer</button>
+              <button class="chip" type="button" data-d="8.5" data-a="1600">Small towered airport</button>
+              <button class="chip" type="button" data-d="18" data-a="10500">Above 10,000 ft</button>
+              <button class="chip" type="button" data-d="32" data-a="4500">30+ miles out</button>
+              <label class="toggle"><input type="checkbox" id="night"> Night</label>
+            </div>
           </div>
-          <div class="chips" id="presets">
-            <button class="chip" type="button" data-d="3" data-a="1800">Core</button>
-            <button class="chip" type="button" data-d="12" data-a="2800">Under the shelf</button>
-            <button class="chip" type="button" data-d="8.5" data-a="1600">Satellite tower</button>
-            <button class="chip" type="button" data-d="18" data-a="10500">Over the top</button>
-            <button class="chip" type="button" data-d="32" data-a="4500">Outside the veil</button>
-            <label class="toggle"><input type="checkbox" id="night"> Night</label>
+          <div class="readout" aria-live="polite">
+            <div class="ro-top"><div class="badge" id="roBadge">B</div><div><h3 id="roTitle">Class B</h3><p id="roSub">—</p></div></div>
+            <dl class="ro-list" id="roList"></dl>
+            <div class="ro-warn" id="roWarn" hidden></div>
+            <details class="model"><summary>About this model</summary><p>Shaped like Detroit's Class B: ground level out to 5 NM, then layers starting at 2,500 / 3,000 / 3,500 / 4,000 / 6,000 ft every 5 NM. A small towered airport sits 7–10 NM out. Ground is 650 ft above sea level. This is not a real chart.</p></details>
           </div>
         </div>
-        <div class="readout" aria-live="polite">
-          <div class="ro-top"><div class="badge" id="roBadge">B</div><div><h3 id="roTitle">Class B</h3><p id="roSub">—</p></div></div>
-          <dl class="ro-list" id="roList"></dl>
-          <div class="ro-warn" id="roWarn" hidden></div>
-          <details class="model"><summary>Training model</summary><p>Shaped on Detroit's floors: surface core to 5 NM, then 2,500 / 3,000 / 3,500 / 4,000 / 6,000 ft every 5 NM. Satellite Class D at 7–10 NM. Field 650 ft. Not a real chart.</p></details>
-        </div>
       </div>
     </div>
   </section>
 
-  <section class="screen paper" data-screen="kneeboard" aria-labelledby="kb-h" hidden>
+  <section class="screen" data-screen="sheet" aria-labelledby="kb-h" hidden>
     <div class="wrap">
-      <div class="lbl kick">"Kneeboard"</div>
-      <h2 class="h2" id="kb-h">Pick a class</h2>
-      <div class="seg" role="tablist" id="kbTabs" aria-label="Airspace class"></div>
-      <div class="kbcard" id="kbCard" role="tabpanel" aria-live="polite"></div>
-    </div>
-  </section>
-
-  <section class="screen sky" data-screen="career" aria-labelledby="career-h" hidden>
-    <div class="wrap">
-      <div class="lbl kick">"Route to the right seat"</div>
-      <h2 class="h2" id="career-h">PPL → ATP</h2>
-      <div class="career">
-        <div class="cstep now"><div class="lbl">Now</div><h3>Private</h3><div class="big">40 hrs</div><p>Written + checkride</p></div>
-        <div class="cstep"><div class="lbl">Next</div><h3>Instrument</h3><div class="big">40 hrs</div><p>Instrument time</p></div>
-        <div class="cstep"><div class="lbl">Then</div><h3>Commercial</h3><div class="big">250 hrs</div><p>Paid to fly</p></div>
-        <div class="cstep"><div class="lbl">Goal</div><h3>Airline</h3><div class="big">1,500 hrs</div><p>Restricted ATP from 750</p></div>
+      <div class="lockbox" data-lock="sheet">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>
+        <h2>Cheat sheet is locked</h2>
+        <p>Finish Lesson 1 to unlock it.</p>
+        <a class="btn primary" href="#home">Go to lessons</a>
       </div>
-      <p class="atc mono">ATC path · apply before 31 · ATSA test · FAA Academy, OKC</p>
+      <div data-tool="sheet">
+        <div class="lbl kick">"Cheat sheet"</div>
+        <h2 class="h2" id="kb-h">Pick a class</h2>
+        <div class="seg" role="tablist" id="kbTabs" aria-label="Airspace class"></div>
+        <div class="kbcard" id="kbCard" role="tabpanel" aria-live="polite"></div>
+      </div>
     </div>
   </section>
 
-  <section class="screen paper" data-screen="sources" aria-labelledby="src-h" hidden>
+  <section class="screen sky" data-screen="path" aria-labelledby="path-h" hidden>
     <div class="wrap">
-      <div class="lbl kick">"Sources"</div>
-      <h2 class="h2" id="src-h">FAA, checked</h2>
-      <ul class="src">
-        <li><a href="https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap3_section_2.html" target="_blank" rel="noopener">AIM 3-2 · Controlled airspace</a></li>
-        <li><a href="https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap3_section_4.html" target="_blank" rel="noopener">AIM 3-4 · Special use airspace</a></li>
-        <li><a href="https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_2.html" target="_blank" rel="noopener">AIM 5-2-9 · Departure procedures</a></li>
-        <li><a href="https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_4.html" target="_blank" rel="noopener">AIM 5-4-1 · STARs</a></li>
-        <li><a href="https://www.law.cornell.edu/cfr/text/14/91.131" target="_blank" rel="noopener">14 CFR 91.131 · Class B</a></li>
-        <li><a href="https://www.law.cornell.edu/cfr/text/14/91.155" target="_blank" rel="noopener">14 CFR 91.155 · VFR weather</a></li>
-        <li><a href="https://www.law.cornell.edu/cfr/text/14/91.117" target="_blank" rel="noopener">14 CFR 91.117 · Speed</a></li>
-        <li><a href="https://www.law.cornell.edu/cfr/text/14/appendix-D_to_part_91" target="_blank" rel="noopener">14 CFR 91 App. D · Airport lists</a></li>
-        <li><a href="https://www.faa.gov/training_testing/testing/acs" target="_blank" rel="noopener">Private Pilot ACS · FAA-S-ACS-6C</a></li>
-        <li><a href="https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/" target="_blank" rel="noopener">FAA d-TPP · DTW procedures</a></li>
-        <li>Mitch's Navigraph charts · Detroit + San Diego Class B</li>
-      </ul>
-      <p class="fine mono">Study aid · Not for navigation</p>
+      <div class="lbl kick">"Your path"</div>
+      <h2 class="h2" id="path-h">From student to airline pilot</h2>
+      <ol class="path">
+        <li class="here"><span class="dot">1</span><div><h3>Private pilot <span class="here-tag">You are here</span></h3><p>Fly in good weather and carry passengers. At least <span class="hrs">40 hours</span> of flying, a written test, and a flight test. These lessons cover the airspace part of the written test.</p></div></li>
+        <li><span class="dot">2</span><div><h3>Instrument rating</h3><p>Fly in clouds using your instruments. <span class="hrs">40 hours</span> of instrument flying.</p></div></li>
+        <li><span class="dot">3</span><div><h3>Commercial pilot</h3><p>Get paid to fly. <span class="hrs">250 hours</span> total.</p></div></li>
+        <li><span class="dot">4</span><div><h3>Airline transport pilot</h3><p>Fly for an airline. <span class="hrs">1,500 hours</span>, or fewer with certain aviation degrees or military flying.</p></div></li>
+      </ol>
+      <details class="sources">
+        <summary>Sources</summary>
+        <ul>
+          <li><a href="https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap3_section_2.html" target="_blank" rel="noopener">FAA AIM 3-2: Controlled airspace</a></li>
+          <li><a href="https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap3_section_4.html" target="_blank" rel="noopener">FAA AIM 3-4: Special use airspace</a></li>
+          <li><a href="https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_2.html" target="_blank" rel="noopener">FAA AIM 5-2: Departures (SIDs)</a></li>
+          <li><a href="https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_4.html" target="_blank" rel="noopener">FAA AIM 5-4: Arrivals (STARs)</a></li>
+          <li><a href="https://www.law.cornell.edu/cfr/text/14/91.131" target="_blank" rel="noopener">14 CFR 91.131: Class B rules</a></li>
+          <li><a href="https://www.law.cornell.edu/cfr/text/14/91.155" target="_blank" rel="noopener">14 CFR 91.155: VFR weather</a></li>
+          <li><a href="https://www.law.cornell.edu/cfr/text/14/91.117" target="_blank" rel="noopener">14 CFR 91.117: Speed limits</a></li>
+          <li><a href="https://www.faa.gov/training_testing/testing/acs" target="_blank" rel="noopener">Private Pilot ACS (FAA-S-ACS-6C)</a></li>
+          <li>Mitch's Navigraph charts: Detroit and San Diego Class B</li>
+        </ul>
+      </details>
+      <p class="fine">Study aid only. Not for navigation.</p>
     </div>
   </section>
 </main>
 
 <nav class="dock" aria-label="Main">
-  <a href="#home" data-tab="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z"/></svg>Home</a>
-  <a href="#legs" data-tab="legs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 9 7l6 10 4-12"/><circle cx="5" cy="19" r="1.6" fill="currentColor"/><circle cx="19" cy="5" r="1.6" fill="currentColor"/></svg>Legs</a>
-  <a href="#lab" data-tab="lab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>Lab</a>
-  <a href="#kneeboard" data-tab="kneeboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2.5h6V4M8.5 10h7M8.5 14h7M8.5 18h4"/></svg>Kneeboard</a>
-  <a href="#career" data-tab="career"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h4v-4h4v-4h4V8h4V4"/></svg>Career</a>
+  <a href="#home" data-tab="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 9 7l6 10 4-12"/><circle cx="5" cy="19" r="1.6" fill="currentColor"/><circle cx="19" cy="5" r="1.6" fill="currentColor"/></svg>Lessons</a>
+  <a href="#practice" data-tab="practice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>Practice<svg class="lk" data-lk="practice" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></a>
+  <a href="#sheet" data-tab="sheet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2.5h6V4M8.5 10h7M8.5 14h7M8.5 18h4"/></svg>Cheat sheet<svg class="lk" data-lk="sheet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></a>
+  <a href="#path" data-tab="path"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h4v-4h4v-4h4V8h4V4"/></svg>Path</a>
 </nav>
 
-<div class="sheet" id="sheet" hidden>
-  <div class="sh" role="dialog" aria-modal="true" aria-labelledby="shTitle">
-    <div class="sh-head">
-      <div class="r1"><span class="code" id="shCode">LAYRS</span><span class="t" id="shTitle">—</span><button class="x" type="button" id="shClose" aria-label="Close lesson">×</button></div>
-      <div class="segs" id="shSegs"></div>
-    </div>
-    <div class="sh-body" id="shBody"></div>
-    <div class="sh-foot">
-      <span class="count" id="shCount">1 / 5</span>
-      <button class="sb back" type="button" id="shBack">Back</button>
-      <button class="sb next" type="button" id="shNext">Next</button>
-    </div>
+<div class="player" id="player" role="dialog" aria-modal="true" aria-labelledby="pTitle" hidden>
+  <div class="p-top">
+    <button class="p-x" type="button" id="pClose" aria-label="Close lesson">✕</button>
+    <div class="p-bar" aria-hidden="true"><i id="pFill"></i></div>
+    <span class="p-count" id="pCount">1/10</span>
   </div>
+  <div class="p-main" id="pMain"><div class="p-inner" id="pBody"></div></div>
+  <div class="p-foot"><div class="inner">
+    <button class="p-back" type="button" id="pBack">← Back</button>
+    <button class="p-next" type="button" id="pNext">Next</button>
+  </div></div>
 </div>
 
 <script>
 (function(){
 "use strict";
-
-/* ---------- figures ---------- */
-const FIG_PROFILE = `<figure class="fig"><svg viewBox="0 0 660 330" role="img" aria-label="Airspace side view: A on top, B C D around airports, E in between, G at the bottom">
-<rect x="0" y="0" width="660" height="330" fill="var(--panel-2)"/>
-<rect x="10" y="14" width="640" height="44" rx="6" fill="#ffffff" fill-opacity=".07" stroke="var(--panel-line)"/>
-<text x="24" y="41" font-family="JetBrains Mono,monospace" font-size="13" font-weight="700" fill="var(--panel-ink)">CLASS A · 18,000 MSL → FL600 · IFR only</text>
-<line x1="10" y1="70" x2="650" y2="70" stroke="var(--panel-mute)" stroke-dasharray="4 4"/>
-<text x="560" y="66" font-family="JetBrains Mono,monospace" font-size="10" fill="var(--panel-mute)">18,000 MSL</text>
-<rect x="10" y="70" width="640" height="195" fill="var(--c-mag)" fill-opacity=".10"/>
-<text x="470" y="100" font-family="JetBrains Mono,monospace" font-size="12" font-weight="700" fill="#f3a6d3">CLASS E</text>
-<text x="470" y="116" font-family="Archivo,sans-serif" font-size="11" fill="var(--panel-mute)">controlled, no call needed VFR</text>
-<line x1="10" y1="130" x2="650" y2="130" stroke="var(--panel-mute)" stroke-dasharray="2 5"/>
-<text x="560" y="126" font-family="JetBrains Mono,monospace" font-size="10" fill="var(--panel-mute)">14,500 MSL</text>
-<path d="M30 140 H230 V180 H200 V230 H170 V300 H90 V230 H60 V180 H30 Z" fill="var(--b-blue)" fill-opacity=".38" stroke="var(--b-blue)" stroke-width="2"/>
-<text x="98" y="164" font-family="JetBrains Mono,monospace" font-size="12" font-weight="700" fill="var(--panel-ink)">CLASS B</text>
-<text x="70" y="214" font-family="Archivo,sans-serif" font-size="10.5" fill="var(--panel-ink)">SFC–10,000 MSL</text>
-<path d="M255 230 H385 V265 H355 V300 H285 V265 H255 Z" fill="var(--c-mag)" fill-opacity=".35" stroke="var(--c-mag)" stroke-width="2"/>
-<text x="287" y="252" font-family="JetBrains Mono,monospace" font-size="12" font-weight="700" fill="var(--panel-ink)">CLASS C</text>
-<text x="265" y="286" font-family="Archivo,sans-serif" font-size="10" fill="var(--panel-ink)">SFC–4,000 AGL</text>
-<rect x="415" y="262" width="66" height="38" fill="var(--b-blue)" fill-opacity=".18" stroke="var(--b-blue)" stroke-width="2" stroke-dasharray="6 4"/>
-<text x="426" y="280" font-family="JetBrains Mono,monospace" font-size="11" font-weight="700" fill="var(--panel-ink)">CLASS D</text>
-<text x="420" y="294" font-family="Archivo,sans-serif" font-size="9.5" fill="var(--panel-ink)">SFC–2,500 AGL</text>
-<rect x="10" y="265" width="640" height="35" fill="#e9d8a6" fill-opacity=".10"/>
-<path d="M505 265 H650" stroke="#8fc9ff" stroke-width="5" stroke-opacity=".7"/>
-<path d="M520 282 H630" stroke="var(--c-mag)" stroke-width="5" stroke-opacity=".7"/>
-<text x="560" y="259" font-family="JetBrains Mono,monospace" font-size="9.5" fill="var(--panel-mute)">1,200 AGL</text>
-<text x="560" y="296" font-family="JetBrains Mono,monospace" font-size="9.5" fill="var(--panel-mute)">700 AGL</text>
-<text x="200" y="292" font-family="JetBrains Mono,monospace" font-size="11" font-weight="700" fill="#e9d8a6">G</text>
-<text x="505" y="296" font-family="JetBrains Mono,monospace" font-size="11" font-weight="700" fill="#e9d8a6">G</text>
-<line x1="10" y1="300" x2="650" y2="300" stroke="var(--panel-ink)" stroke-width="2"/>
-<g fill="var(--panel-ink)"><rect x="118" y="300" width="24" height="5"/><rect x="308" y="300" width="24" height="5"/><rect x="436" y="300" width="24" height="5"/><rect x="568" y="300" width="24" height="5"/></g>
-<text x="92" y="322" font-family="Archivo,sans-serif" font-size="10" fill="var(--panel-mute)">busiest airport</text>
-<text x="280" y="322" font-family="Archivo,sans-serif" font-size="10" fill="var(--panel-mute)">busy, radar approach</text>
-<text x="420" y="322" font-family="Archivo,sans-serif" font-size="10" fill="var(--panel-mute)">towered</text>
-<text x="548" y="322" font-family="Archivo,sans-serif" font-size="10" fill="var(--panel-mute)">non-towered</text>
-</svg><figcaption>Not to scale. Every airspace question on the written is built on this side view.</figcaption></figure>`;
-
-const FIG_ARCS = `<figure class="fig"><svg viewBox="0 0 560 300" role="img" aria-label="Illustration of Class B rings drawn as DME arcs around a VOR">
-<rect width="560" height="300" fill="var(--panel-2)"/>
-<g fill="none" stroke="var(--b-blue)" stroke-width="2.5">
-<circle cx="150" cy="190" r="60"/><circle cx="150" cy="190" r="115"/><circle cx="150" cy="190" r="170"/>
-</g>
-<line x1="150" y1="190" x2="470" y2="30" stroke="var(--b-blue)" stroke-width="2.5"/>
-<g transform="translate(150 190)"><polygon points="-9,0 -4.5,-8 4.5,-8 9,0 4.5,8 -4.5,8" fill="none" stroke="var(--panel-ink)" stroke-width="2"/><circle r="2" fill="var(--panel-ink)"/></g>
-<text x="110" y="226" font-family="JetBrains Mono,monospace" font-size="12" font-weight="700" fill="var(--panel-ink)">DXO</text>
-<text x="100" y="242" font-family="JetBrains Mono,monospace" font-size="11" fill="var(--panel-mute)">113.4</text>
-<text x="128" y="176" font-family="JetBrains Mono,monospace" font-size="13" font-weight="700" fill="#cfe0ff">100</text>
-<line x1="126" y1="180" x2="158" y2="180" stroke="#cfe0ff" stroke-width="1.5"/>
-<text x="126" y="193" font-family="JetBrains Mono,monospace" font-size="13" font-weight="700" fill="#cfe0ff">GND</text>
-<text x="226" y="214" font-family="JetBrains Mono,monospace" font-size="13" font-weight="700" fill="#cfe0ff">100</text>
-<line x1="224" y1="218" x2="254" y2="218" stroke="#cfe0ff" stroke-width="1.5"/>
-<text x="230" y="231" font-family="JetBrains Mono,monospace" font-size="13" font-weight="700" fill="#cfe0ff">30</text>
-<text x="282" y="262" font-family="JetBrains Mono,monospace" font-size="13" font-weight="700" fill="#cfe0ff">100</text>
-<line x1="280" y1="266" x2="310" y2="266" stroke="#cfe0ff" stroke-width="1.5"/>
-<text x="286" y="279" font-family="JetBrains Mono,monospace" font-size="13" font-weight="700" fill="#cfe0ff">40</text>
-<text x="200" y="138" font-family="JetBrains Mono,monospace" font-size="11" font-weight="700" fill="var(--c-sk)" transform="rotate(-40 200 138)">D10/DXO</text>
-<text x="246" y="96" font-family="JetBrains Mono,monospace" font-size="11" font-weight="700" fill="var(--c-sk)" transform="rotate(-38 246 96)">D20/DXO</text>
-<text x="360" y="72" font-family="JetBrains Mono,monospace" font-size="11" font-weight="700" fill="var(--c-sk)" transform="rotate(-26 360 72)">DXO 063°</text>
-<g font-family="Archivo,sans-serif" font-size="12" fill="var(--panel-mute)">
-<text x="372" y="160">Arc = distance (DME)</text>
-<text x="372" y="180">from a VOR.</text>
-<text x="372" y="210">Straight line = a radial</text>
-<text x="372" y="230">(magnetic course from it).</text>
-<text x="372" y="260">Fraction = ceiling over floor</text>
-<text x="372" y="280">in hundreds of feet MSL.</text>
-</g>
-</svg><figcaption>Illustration drawn for this lesson, not a copy of the real chart. Labels follow the style on your Detroit page.</figcaption></figure>`;
-
-const FIG_CLOUD = `<figure class="fig"><svg viewBox="0 0 560 240" role="img" aria-label="Cloud clearance: 1,000 feet above, 500 feet below, 2,000 feet horizontal, 3 statute miles visibility">
-<rect width="560" height="240" fill="var(--panel-2)"/>
-<g fill="var(--panel-ink)" fill-opacity=".92"><ellipse cx="230" cy="122" rx="78" ry="30"/><ellipse cx="190" cy="108" rx="44" ry="30"/><ellipse cx="250" cy="98" rx="52" ry="36"/><ellipse cx="290" cy="118" rx="44" ry="26"/></g>
-<g stroke="var(--c-y)" stroke-width="2" fill="none"><line x1="236" y1="62" x2="236" y2="28"/><line x1="236" y1="152" x2="236" y2="196"/><line x1="336" y1="118" x2="456" y2="118"/></g>
-<g fill="var(--c-y)"><polygon points="236,24 231,33 241,33"/><polygon points="236,62 231,53 241,53"/><polygon points="236,200 231,191 241,191"/><polygon points="236,152 231,161 241,161"/><polygon points="460,118 451,113 451,123"/><polygon points="332,118 341,113 341,123"/></g>
-<text x="246" y="46" font-family="JetBrains Mono,monospace" font-size="14" font-weight="700" fill="var(--c-y)">1,000 ft above</text>
-<text x="246" y="182" font-family="JetBrains Mono,monospace" font-size="14" font-weight="700" fill="var(--c-y)">500 ft below</text>
-<text x="350" y="108" font-family="JetBrains Mono,monospace" font-size="14" font-weight="700" fill="var(--c-y)">2,000 ft horizontal</text>
-<text x="20" y="226" font-family="JetBrains Mono,monospace" font-size="13" fill="var(--panel-mute)">+ 3 statute miles flight visibility  →  "3-152"</text>
-</svg><figcaption>Class C, Class D and Class E below 10,000 MSL all use this box.</figcaption></figure>`;
-
-const FIG_BARS = `<figure class="fig"><svg viewBox="0 0 600 170" role="img" aria-label="Altitude restriction bars: underline at or above, overline at or below, both at, stacked window">
-<rect width="600" height="170" fill="var(--panel-2)"/>
-<g font-family="JetBrains Mono,monospace" font-weight="700" fill="var(--panel-ink)" font-size="22">
-<text x="36" y="72">FL240</text><text x="186" y="72">11000</text><text x="336" y="72">8000</text><text x="468" y="56">13000</text><text x="468" y="100">11000</text></g>
-<g stroke="var(--c-li)" stroke-width="3"><line x1="34" y1="80" x2="108" y2="80"/><line x1="184" y1="48" x2="258" y2="48"/><line x1="334" y1="48" x2="394" y2="48"/><line x1="334" y1="80" x2="394" y2="80"/><line x1="466" y1="32" x2="540" y2="32"/><line x1="466" y1="108" x2="540" y2="108"/></g>
-<g font-family="Archivo,sans-serif" font-size="13" fill="var(--panel-mute)"><text x="36" y="134">At or above</text><text x="186" y="134">At or below</text><text x="336" y="134">At exactly</text><text x="468" y="134">Window:</text><text x="468" y="152">stay between</text></g>
-<g font-family="Archivo,sans-serif" font-size="11" fill="var(--panel-mute)"><text x="36" y="152">bar under</text><text x="186" y="152">bar over</text><text x="336" y="152">bar over + under</text></g>
-</svg><figcaption>The same notation shows up on SIDs, STARs and approach charts.</figcaption></figure>`;
-
-/* ---------- legs ---------- */
-const LEGS = [
-{ id:"layrs", code:"LAYRS", col:"y", tagq:'"AIRSPACE"', title:"The sky has floors", what:"Classes A through G and how they stack.", mins:8,
-  cards:[
-  { k:"Controlled vs uncontrolled", h:"Six classes. Five are controlled.", html:`
-    <p>Classes <b>A, B, C, D and E</b> are controlled airspace: ATC is set up to give IFR service there. <b>Class G</b> is uncontrolled.</p>
-    <p>Controlled does not mean you need permission. As a VFR pilot you only have to talk to someone in B, C and D, and only Class B needs an actual clearance.</p>
-    <div class="facts">
-      <div><span>A</span><span>Not allowed VFR. IFR only.</span></div>
-      <div><span>B</span><span>ATC clearance required.</span></div>
-      <div><span>C</span><span>Two-way radio contact before entering.</span></div>
-      <div><span>D</span><span>Two-way radio contact with the tower before entering.</span></div>
-      <div><span>E</span><span>Nothing required for VFR.</span></div>
-      <div><span>G</span><span>Nothing required.</span></div>
-    </div>
-    <div class="ref">AIM 3-2-1 to 3-2-6</div>` },
-  { k:"The side view", h:"Learn this picture cold.", html: FIG_PROFILE },
-  { k:"MSL vs AGL", h:"The chart always speaks MSL.", html:`
-    <p>The rules define Class C and D in feet <b>above the airport (AGL)</b>. The chart converts that to feet <b>above sea level (MSL)</b>, because MSL is what your altimeter reads.</p>
-    <div class="facts">
-      <div><span>Class D, field 1,000 ft</span><span>Rule: surface to 2,500 AGL. Chart box: <b>[35]</b> = 3,500 ft MSL.</span></div>
-      <div><span>Class C, field 600 ft</span><span>Rule: up to 4,000 AGL. Chart label: <b>46</b> = 4,600 ft MSL.</span></div>
-      <div><span>Class B</span><span>Already MSL. <b>100/40</b> = 10,000 MSL over 4,000 MSL.</span></div>
-    </div>
-    <p class="tip"><b>Exam move:</b> when a question gives an altitude, decide MSL or AGL first. Half the trick questions live right there.</p>` },
-  { k:"Top and bottom", h:"A on the roof, G on the ground.", html:`
-    <div class="facts">
-      <div><span>Class A</span><span>18,000 ft MSL up to and including FL600. IFR only, so it's never drawn on a VFR chart.</span></div>
-      <div><span>Class E</span><span>All the controlled airspace that isn't A, B, C or D. Starts at 14,500 MSL everywhere unless something lower is charted: often <b>1,200 AGL</b> (blue vignette) or <b>700 AGL</b> (magenta vignette) near airports with instrument approaches. Above FL600 is Class E again.</span></div>
-      <div><span>Class G</span><span>Whatever is left underneath Class E. Usually the first 700 or 1,200 ft above the ground.</span></div>
-    </div>
-    <p>Federal airways (the V-routes on your chart, like V170 near Salem) are Class E from 1,200 AGL up to, but not including, 18,000 MSL.</p>
-    <div class="ref">AIM 3-2-2, 3-2-6</div>` },
-  { k:"Memory hook", h:"Read it like a building.", html:`
-    <div class="facts">
-      <div><span>A · Penthouse</span><span>18,000 and up. Airline cruise. IFR only.</span></div>
-      <div><span>B · Busiest</span><span>Major hubs like DTW. Clearance in.</span></div>
-      <div><span>C · Charlie</span><span>Busy airports with radar approach. Call first.</span></div>
-      <div><span>D · Delta</span><span>Any airport with a working tower. Call first.</span></div>
-      <div><span>E · Everywhere else</span><span>The controlled hallway between them.</span></div>
-      <div><span>G · Ground</span><span>The uncontrolled basement.</span></div>
-    </div>` }
-  ],
-  quiz:[
-  { q:"Class A airspace begins at:", o:["14,500 ft MSL","18,000 ft MSL","10,000 ft MSL","FL600"], a:1, why:"Class A runs from 18,000 ft MSL up to and including FL600, and all flight there is IFR.", ref:"AIM 3-2-2" },
-  { q:"Which airspace needs an actual ATC clearance before a VFR pilot enters?", o:["Class B","Class C","Class D","Class E"], a:0, why:"Only Class B. For C and D, two-way radio contact is enough. E needs nothing.", ref:"AIM 3-2-3 · 14 CFR 91.131(a)(1)" },
-  { q:"Class D airspace normally extends from the surface to:", o:["1,200 ft AGL","2,500 ft AGL","4,000 ft AGL","10,000 ft MSL"], a:1, why:"Generally surface to 2,500 ft above the airport, charted in MSL inside a dashed blue box.", ref:"AIM 3-2-5" },
-  { q:"A typical Class C area is:", o:["A 5 NM core from the surface and a 10 NM shelf from 1,200 ft AGL, both up to 4,000 ft AGL","A 10 NM core and a 20 NM shelf up to 10,000 MSL","A 4 NM ring up to 2,500 ft AGL","A 30 NM ring up to 10,000 MSL"], a:0, why:"5 NM core, 10 NM shelf starting no lower than 1,200 AGL, ceiling 4,000 AGL. The 20 NM outer area exists but isn't charted.", ref:"AIM 3-2-4" },
-  { q:"A fuzzy blue band (blue vignette) on a sectional shows Class E beginning at:", o:["700 ft AGL","1,200 ft AGL","The surface","14,500 ft MSL"], a:1, why:"Blue vignette = Class E from 1,200 AGL. Magenta vignette = 700 AGL. Dashed magenta line = Class E down to the surface.", ref:"AIM 3-2-6" }
-  ]},
-
-{ id:"bravo", code:"BRAVO", col:"cy", tagq:'"CLASS B"', title:"The upside-down wedding cake", what:"Clearances, certificates, equipment and speed in Class B.", mins:10,
-  cards:[
-  { k:"What it is", h:"The busiest airports get Bravo.", html:`
-    <p>Class B surrounds the nation's busiest airports, like <b>Detroit Metro (DTW)</b>. It usually runs from the surface to <b>10,000 ft MSL</b>, built from a surface core and two or more shelves that get wider as they go up. That's why everyone calls it an upside-down wedding cake.</p>
-    <p>Each one is custom-shaped to contain every published instrument procedure into the airport. That's why the shelves look lumpy and odd on your chart.</p>
-    <div class="facts">
-      <div><span>DTW ceiling</span><span>10,000 ft MSL across the whole area</span></div>
-      <div><span>Floors on your chart</span><span>GND, 2,500, 3,000, 3,500, 4,000 and 6,000 ft MSL</span></div>
-      <div><span>Separation</span><span>Once cleared in, ATC separates you from other traffic, VFR included</span></div>
-    </div>
-    <div class="ref">AIM 3-2-3</div>` },
-  { k:"Getting in", h:"Listen for the magic words.", html:`
-    <p>VFR or IFR, good weather or bad, you need an <b>ATC clearance</b> to enter. The words to listen for:</p>
-    <div class="radio">"Cessna 4-5-Mike, cleared into the Class Bravo airspace, maintain VFR at or below 4,500."</div>
-    <p>These are <b>not</b> clearances: "radar contact", a squawk code, or "standby". "Remain clear of the Class Bravo airspace" means stay out. If you didn't hear the word <b>cleared</b>, you're not cleared.</p>
-    <p class="tip"><b>On the chart:</b> your Detroit page tells VFR arrivals to call Detroit Approach on the listed frequency, and that you can call while still beneath the floor.</p>
-    <div class="ref">14 CFR 91.131(a)(1) · AIM 3-2-3</div>` },
-  { k:"Who can fly in it", h:"A private pilot, or an endorsed student.", html:`
-    <p>The pilot in command needs at least a <b>private pilot certificate</b>. A student pilot can go in only after ground and flight training on <b>that specific Class B</b>, plus an instructor's logbook endorsement from the last 90 days.</p>
-    <p>Twelve primary airports allow <b>no</b> student, sport or recreational takeoffs or landings at all:</p>
-    <p class="mono" style="color:var(--c-cy)">ATL · BOS · ORD · DFW · LAX · MIA · EWR · JFK · LGA · DCA · SFO · Joint Base Andrews</p>
-    <p><b>Detroit Metro is not on that list.</b> An endorsed student can land there.</p>
-    <div class="ref">14 CFR 91.131(b) · 61.95 · Part 91 App. D, Sec. 4</div>` },
-  { k:"Equipment", h:"Radio, transponder, ADS-B.", html:`
-    <div class="facts">
-      <div><span>Radio</span><span>Two-way radio on the right ATC frequencies.</span></div>
-      <div><span>Transponder</span><span>With altitude reporting (Mode C).</span></div>
-      <div><span>ADS-B Out</span><span>Required since January 1, 2020.</span></div>
-      <div><span>IFR only</span><span>A VOR or TACAN receiver, or a suitable RNAV system (GPS).</span></div>
-    </div>
-    <p><b>The Mode C veil:</b> within <b>30 NM</b> of the primary airport, from the surface to <b>10,000 ft MSL</b>, you need the transponder and ADS-B Out even if you never enter the Bravo. On the chart it's a thin magenta circle labeled MODE C 30 NM. DTW is on the list.</p>
-    <div class="ref">14 CFR 91.131(c)-(d) · 91.215 · 91.225 · App. D, Sec. 1</div>` },
-  { k:"Weather and speed", h:"Easy weather, strict speed.", html:`
-    <div class="facts">
-      <div><span>VFR weather</span><span><b>3 SM, clear of clouds.</b> The only controlled airspace where clear of clouds is enough.</span></div>
-      <div><span>Inside Class B</span><span>250 knots, because the whole thing is below 10,000 MSL.</span></div>
-      <div><span>Under a shelf</span><span><b>200 knots</b> beneath the lateral limits of Class B, or in a VFR corridor.</span></div>
-      <div><span>Special VFR</span><span>Not available for airplanes at DTW and 32 other major airports.</span></div>
-    </div>
-    <div class="ref">14 CFR 91.155 · 91.117(c) · App. D, Sec. 3</div>` },
-  { k:"Going around it", h:"Four ways to skip the clearance.", html:`
-    <ol class="steps">
-      <li><span><b>Under:</b> stay below the floor of the ring you're in.</span></li>
-      <li><span><b>Over:</b> fly above the 10,000 ft ceiling, where you need a transponder and ADS-B anyway.</span></li>
-      <li><span><b>Around:</b> route outside the outer ring.</span></li>
-      <li><span><b>Through:</b> a charted VFR corridor, flyway or transition route where one exists. Corridors use 122.750 for position reports.</span></li>
-    </ol>
-    <p class="tip"><b>Planning habit:</b> leave a buffer under a shelf. Altimeter error and a bump of turbulence can push you in. Many instructors teach 500 ft.</p>` }
-  ],
-  quiz:[
-  { q:"Which call lets you enter Class B?", o:['"N123AB, radar contact, 5 miles southwest of Detroit Metro."','"N123AB, squawk 4521."','"N123AB, cleared into the Class Bravo airspace, maintain VFR at or below 4,500."','"N123AB, standby."'], a:2, why:"Only an explicit clearance into the Class B counts. Radar contact, a squawk code and standby are not clearances.", ref:"14 CFR 91.131(a)(1)" },
-  { q:"The Mode C veil around a Class B primary airport covers:", o:["10 NM, surface to 4,000 MSL","20 NM, surface to the Class B ceiling","30 NM, surface to 10,000 MSL","30 NM, 1,200 AGL to 18,000 MSL"], a:2, why:"Within 30 NM of an Appendix D airport, from the surface up to 10,000 MSL, you need a Mode C transponder and ADS-B Out.", ref:"AIM 3-2-3 · 14 CFR 91.215(b)" },
-  { q:"Minimum VFR weather in Class B:", o:["3 SM, clear of clouds","3 SM, 500 below, 1,000 above, 2,000 horizontal","1 SM, clear of clouds","5 SM, 1,000 below, 1,000 above, 1 SM horizontal"], a:0, why:"Class B is 3 statute miles and clear of clouds.", ref:"14 CFR 91.155(a)" },
-  { q:"Maximum indicated airspeed flying VFR underneath a Class B shelf:", o:["250 knots","230 knots","200 knots","156 knots"], a:2, why:"In airspace underlying a Class B area, or in a VFR corridor through it, the limit is 200 knots.", ref:"14 CFR 91.117(c)" },
-  { q:"A solo student with a current 61.95 endorsement for the Detroit Class B wants to land at DTW. That's:", o:["Allowed. DTW isn't on the Appendix D, Section 4 list","Not allowed at any Class B primary airport","Allowed only under Special VFR","Not allowed without an instrument rating"], a:0, why:"Only 12 primaries ban student landings (ATL, BOS, ORD, DFW, LAX, MIA, EWR, JFK, LGA, DCA, SFO, Andrews). DTW isn't one.", ref:"14 CFR 91.131(b) · App. D, Sec. 4" }
-  ]},
-
-{ id:"dcode", code:"DCODE", col:"wh", tagq:'"THE CHART"', title:"Decode the Bravo chart", what:"Fractions, arcs, radials and frequencies on your Detroit page.", mins:10,
-  cards:[
-  { k:"Which chart", h:"Sectional for the trip. TAC for the detail.", html:`
-    <p>Class B shows on the VFR <b>sectional</b> (1:500,000) and in twice the detail on the VFR <b>Terminal Area Chart</b>, or TAC (1:250,000). Your Navigraph Class B pages are the same idea, drawn by Jeppesen.</p>
-    <div class="swatches">
-      <div><i style="background:var(--b-blue)"></i>Class B: solid blue</div>
-      <div><i style="background:var(--c-mag)"></i>Class C: solid magenta</div>
-      <div><i style="background:repeating-linear-gradient(90deg,var(--b-blue) 0 8px,transparent 8px 13px)"></i>Class D: dashed blue</div>
-      <div><i style="background:repeating-linear-gradient(90deg,var(--c-mag) 0 8px,transparent 8px 13px)"></i>Class E to surface: dashed magenta</div>
-      <div><i style="background:linear-gradient(90deg,var(--c-mag),transparent)"></i>Class E from 700 AGL: magenta vignette</div>
-      <div><i style="background:linear-gradient(90deg,var(--b-blue),transparent)"></i>Class E from 1,200 AGL: blue vignette</div>
-    </div>
-    <div class="ref">AIM 3-2-3 to 3-2-6 · FAA Aeronautical Chart User's Guide</div>` },
-  { k:"The fraction", h:"Top over bottom, in hundreds of feet MSL.", html:`
-    <div class="frac"><div class="f"><span>100</span><hr><span>40</span></div><div class="ann"><span>Ceiling: <b>10,000 ft MSL</b></span><span>Floor: <b>4,000 ft MSL</b></span></div></div>
-    <p>GND or SFC means the floor is the ground. Tap the fractions from your Detroit chart:</p>
-    <div class="dec" id="decoder">
-      <button type="button" data-v="100/GND">100/GND</button><button type="button" data-v="100/25">100/25</button><button type="button" data-v="100/30">100/30</button><button type="button" data-v="100/35">100/35</button><button type="button" data-v="100/40">100/40</button><button type="button" data-v="100/60">100/60</button>
-    </div>
-    <div class="dec-out" id="decOut">Pick one.</div>` },
-  { k:"Arcs and radials", h:"Where one shelf ends and the next begins.", html: FIG_ARCS + `
-    <p><b>D15/DXO</b> means 15 nautical miles from the DXO VOR. A line labeled <b>SVM 217°</b> is the 217 radial from Salem VOR. Use DME or GPS distance to know which ring you're under.</p>
-    <div class="facts">
-      <div><span>DXO 113.4</span><span>Detroit VOR, the center of most arcs on your chart</span></div>
-      <div><span>SVM 114.3</span><span>Salem VOR, northwest side</span></div>
-      <div><span>CRL 115.7</span><span>Carleton VOR, south side</span></div>
-    </div>` },
-  { k:"Who to call", h:"The communications box tells you.", html:`
-    <p>Your Detroit chart lists Detroit Approach by sector. Call before you reach the boundary, and say where you are relative to something on the chart (a town, a VFR checkpoint, a radial and distance).</p>
-    <div class="facts">
-      <div><span>NW / NE</span><span>Detroit Approach <b class="mono">132.35</b></span></div>
-      <div><span>SE</span><span>Detroit Approach <b class="mono">134.3</b></span></div>
-      <div><span>SW</span><span>Detroit Approach <b class="mono">118.95</b></span></div>
-    </div>
-    <div class="radio">"Detroit Approach, Cessna 4-5-Mike, over Ann Arbor at 3,500, landing Grosse Ile, request Bravo transition."</div>
-    <p class="tip"><b>Don't mix them up:</b> 113.4 / 114.3 / 115.7 are VOR navigation frequencies. You can't talk to anyone on them.</p>` },
-  { k:"The small print", h:"Minus signs and T's.", html:`
-    <div class="facts">
-      <div><span>[-25]</span><span>In a dashed blue Class D box: up to <b>but not including</b> 2,500 MSL. The Bravo floor starts there, so the Delta stops just under it.</span></div>
-      <div><span>T</span><span>In a Class C label: the Class C goes up to, but not including, the floor of the Class B above it.</span></div>
-      <div><span>Satellites</span><span>Towered airports under a Bravo shelf, like Willow Run on your Detroit chart, keep their own Class D underneath.</span></div>
-    </div>` },
-  { k:"The routine", h:"Four steps for every chart question.", html:`
-    <ol class="steps">
-      <li><span><b>Find yourself.</b> Radial and DME, GPS distance, or a landmark.</span></li>
-      <li><span><b>Find your ring or sector.</b> Which arcs and radials box you in?</span></li>
-      <li><span><b>Read the fraction.</b> The bottom number is your floor.</span></li>
-      <li><span><b>Decide.</b> Under it, over it, around it, or get a clearance.</span></li>
-    </ol>
-    <p class="tip"><b>Homework:</b> open your San Diego Class B page. Pick three spots along the coast and run the four steps on each. Then do the same in the Chart Lab below the flight plan.</p>` }
-  ],
-  quiz:[
-  { q:'"100/35" in a Class B sector means:', o:["Floor 3,500 MSL, ceiling 10,000 MSL","Floor 10,000, ceiling 3,500","Floor 3,500 AGL, ceiling 10,000 AGL","35 NM from the VOR, 100 knot limit"], a:0, why:"Ceiling over floor, in hundreds of feet MSL.", ref:"AIM 3-2-3" },
-  { q:'On the Detroit chart, "D20/DXO" marks:', o:["The 020 radial from DXO","A 20 NM DME arc from the DXO VOR","A 2,000 ft floor near DXO","Detroit Approach sector 20"], a:1, why:"D = DME distance. 20 NM from the DXO VOR (113.4).", ref:"Your Detroit Class B chart" },
-  { q:"Arriving VFR from southwest of DTW, which Detroit Approach frequency does your chart list?", o:["132.35","134.3","118.95","113.4"], a:2, why:"SW sector is 118.95. 113.4 is the DXO VOR, a navigation frequency you can't talk on.", ref:"Your Detroit Class B chart" },
-  { q:"A Class D ceiling shown as [-25] means:", o:["Up to and including 2,500 MSL","Up to but not including 2,500 MSL","2,500 ft AGL","The Class D floor is 2,500"], a:1, why:"The minus sign means up to but not including that altitude, usually because Class B or C starts there.", ref:"FAA Aeronautical Chart User's Guide" },
-  { q:"Which chart shows a Class B area in the most detail for VFR pilots?", o:["Sectional chart","VFR Terminal Area Chart (TAC)","IFR En Route Low chart","Chart Supplement"], a:1, why:"The TAC is 1:250,000, twice the scale of a sectional.", ref:"AIM 3-2-3" }
-  ]},
-
-{ id:"vsble", code:"VSBLE", col:"pk", tagq:'"WEATHER"', title:"See and be seen", what:"VFR weather minimums and speed limits by airspace.", mins:10,
-  cards:[
-  { k:"The magic number", h:"3-152.", html: FIG_CLOUD + `
-    <p>Most of the time below 10,000 ft you need <b>3 statute miles</b> of visibility and these cloud distances: <b>1,000 ft above, 500 ft below, 2,000 ft horizontal</b>. Say it as three, one-five-two.</p>
-    <div class="ref">14 CFR 91.155(a)</div>` },
-  { k:"The exceptions", h:"Bravo is easier. Up high is harder.", html:`
-    <div class="facts">
-      <div><span>Class B</span><span>3 SM, clear of clouds</span></div>
-      <div><span>C, D, E below 10,000</span><span>3 SM · 500 below · 1,000 above · 2,000 horizontal</span></div>
-      <div><span>At or above 10,000 MSL</span><span>5 SM · 1,000 below · 1,000 above · 1 SM horizontal. Applies in Class E, and Class G more than 1,200 AGL.</span></div>
-    </div>
-    <p class="tip"><b>Why:</b> above 10,000 there's no 250 knot speed limit, so traffic closes faster and you need more room.</p>` },
-  { k:"Class G", h:"The basement has its own rules.", html:`
-    <div class="facts">
-      <div><span>≤1,200 AGL, day</span><span>1 SM, clear of clouds</span></div>
-      <div><span>≤1,200 AGL, night</span><span>3 SM · 500 · 1,000 · 2,000</span></div>
-      <div><span>&gt;1,200 AGL, &lt;10,000 MSL, day</span><span>1 SM · 500 · 1,000 · 2,000</span></div>
-      <div><span>&gt;1,200 AGL, &lt;10,000 MSL, night</span><span>3 SM · 500 · 1,000 · 2,000</span></div>
-      <div><span>&gt;1,200 AGL, ≥10,000 MSL</span><span>5 SM · 1,000 · 1,000 · 1 SM</span></div>
-    </div>
-    <p>Night exception: in the traffic pattern within half a mile of the runway, 1 SM and clear of clouds is allowed.</p>
-    <div class="ref">14 CFR 91.155(a)-(b)</div>` },
-  { k:"Airport surface areas", h:"1,000 and 3.", html:`
-    <p>To take off, land, or enter the traffic pattern inside a <b>B, C, D or E surface area</b> under VFR, you need a <b>ceiling of at least 1,000 ft</b> and <b>ground visibility of at least 3 SM</b>.</p>
-    <p>Below that, ask for <b>Special VFR</b>: an ATC clearance with 1 SM visibility and clear of clouds. At night it also needs an instrument rating and an IFR-equipped airplane. Airplanes can't get Special VFR at DTW.</p>
-    <div class="ref">14 CFR 91.155(c)-(d) · 91.157 · App. D, Sec. 3</div>` },
-  { k:"Speed limits", h:"250, 200, 200.", html:`
-    <div class="facts">
-      <div><span>250 KIAS</span><span>Anywhere below 10,000 ft MSL</span></div>
-      <div><span>200 KIAS</span><span>At or below 2,500 ft AGL within 4 NM of the primary airport of a Class C or D</span></div>
-      <div><span>200 KIAS</span><span>Under the lateral limits of Class B, or in a VFR corridor through it</span></div>
-    </div>
-    <p class="tip"><b>For the airline career:</b> this is why STARs into DTW have speed restrictions printed at fixes. Your jet still has to be at 250 or less passing 10,000.</p>
-    <div class="ref">14 CFR 91.117</div>` }
-  ],
-  quiz:[
-  { q:"VFR minimums in Class C:", o:["3 SM, clear of clouds","3 SM, 500 below, 1,000 above, 2,000 horizontal","1 SM, clear of clouds","5 SM, 1,000 below, 1,000 above, 1 SM horizontal"], a:1, why:"Class C uses 3-152.", ref:"14 CFR 91.155(a)" },
-  { q:"You're in Class E at 11,500 ft MSL. VFR minimums:", o:["3 SM, 500 below, 1,000 above, 2,000 horizontal","5 SM, 1,000 below, 1,000 above, 1 SM horizontal","3 SM, clear of clouds","1 SM, clear of clouds"], a:1, why:"At or above 10,000 MSL the numbers jump to 5 SM and 1,000 / 1,000 / 1 SM.", ref:"14 CFR 91.155(a)" },
-  { q:"Class G, 900 ft AGL, daytime:", o:["1 SM, clear of clouds","3 SM, clear of clouds","1 SM, 500 below, 1,000 above, 2,000 horizontal","3 SM, 500 below, 1,000 above, 2,000 horizontal"], a:0, why:"Low Class G in daylight is the most relaxed minimum in the table.", ref:"14 CFR 91.155(a)" },
-  { q:"A Class D airport reports overcast at 900 ft, visibility 10 SM. Can you depart VFR?", o:["Yes, visibility is fine","No. You need a 1,000 ft ceiling, or a Special VFR clearance","Yes, if you stay clear of clouds","No, Class D never allows Special VFR"], a:1, why:"Overcast at 900 is a ceiling below 1,000 ft. Basic VFR in a surface area needs 1,000 and 3. You could ask for Special VFR.", ref:"14 CFR 91.155(c) · 91.157" },
-  { q:"Maximum speed at 2,000 ft AGL, 3 NM from a Class D primary airport:", o:["250 KIAS","230 KIAS","200 KIAS","180 KIAS"], a:2, why:"At or below 2,500 AGL within 4 NM of a Class C or D primary: 200 knots.", ref:"14 CFR 91.117(b)" }
-  ]},
-
-{ id:"nofly", code:"NOFLY", col:"sk", tagq:'"SPECIAL USE"', title:"Special use airspace", what:"Prohibited, restricted, MOAs, TFRs and military routes.", mins:8,
-  cards:[
-  { k:"The hatched shapes", h:"Blue hatching is serious. Magenta is a heads-up.", html:`
-    <div class="facts">
-      <div><span>P-56 · Prohibited</span><span>No flight, ever. P-56 covers the White House and the National Mall. Blue hatching.</span></div>
-      <div><span>R- · Restricted</span><span>Invisible hazards like artillery and missiles. Stay out while active unless ATC or the controlling agency approves. Blue hatching.</span></div>
-      <div><span>W- · Warning</span><span>Same kinds of hazards over international water, 3 NM or more offshore. You may enter; be careful. Blue hatching.</span></div>
-      <div><span>MOA</span><span>Military training. VFR may fly through without permission, with extreme caution. Call ATC or FSS for status. Magenta hatching.</span></div>
-      <div><span>A- · Alert</span><span>Heavy pilot training or unusual activity. No permission needed. Magenta hatching.</span></div>
-    </div>
-    <p>Active times and altitudes for restricted areas and MOAs are printed in the chart margin.</p>
-    <div class="ref">AIM 3-4</div>` },
-  { k:"Not on the chart", h:"TFRs live in NOTAMs.", html:`
-    <p><b>Temporary Flight Restrictions</b> pop up for VIP movement, wildfires, disasters and big stadium events. They aren't printed on the sectional, so check NOTAMs or a TFR map before every flight.</p>
-    <div class="facts">
-      <div><span>Stadium TFR</span><span>3 NM radius, up to 3,000 ft AGL, for qualifying events</span></div>
-      <div><span>Controlled firing areas</span><span>Not charted. The activity stops when an aircraft approaches.</span></div>
-      <div><span>National Security Areas</span><span>Avoid voluntarily. Can become mandatory by NOTAM.</span></div>
-    </div>
-    <div class="ref">14 CFR 91.137–91.145 · AIM 3-4, 3-5</div>` },
-  { k:"Other lines", h:"Routes, corridors and special rules.", html:`
-    <div class="facts">
-      <div><span>MTR: IR / VR</span><span>Military training routes, flown IFR (IR) or VFR (VR), often fast and low. <b>4 digits</b> = entirely at or below 1,500 ft AGL. <b>3 digits</b> = some segments above 1,500 AGL.</span></div>
-      <div><span>DC SFRA</span><span>A 30 NM ring around Washington National with a Flight Restricted Zone inside. VFR pilots within 60 NM of the DCA VOR need the FAA's special awareness training.</span></div>
-      <div><span>TRSA</span><span>Terminal Radar Service Area. Radar service is offered, and taking it is voluntary.</span></div>
-    </div>
-    <div class="ref">AIM 3-5 · 14 CFR 91.161</div>` },
-  { k:"Build the habit", h:"Preflight like it's on the test.", html:`
-    <p>14 CFR 91.103 makes you responsible for <b>all available information</b> before a flight. For airspace that means:</p>
-    <ol class="steps">
-      <li><span>A current chart (sectionals and TACs update every 56 days).</span></li>
-      <li><span>NOTAMs and TFRs along the whole route.</span></li>
-      <li><span>Active times for restricted areas and MOAs from the chart margin.</span></li>
-      <li><span>The frequency to call for status along the way.</span></li>
-    </ol>` }
-  ],
-  quiz:[
-  { q:"Can you fly VFR through an active MOA without a clearance?", o:["No, never","Yes, with extreme caution. Check its status with ATC or FSS","Only above 18,000 ft","Only with a transponder"], a:1, why:"MOAs separate military training from IFR traffic. VFR flight is allowed, but be careful.", ref:"AIM 3-4" },
-  { q:"A restricted area is active. You may enter:", o:["Any time under VFR","With permission from ATC or the controlling agency","Only below 1,200 AGL","Never, even when inactive"], a:1, why:"Active restricted areas need authorization. When inactive, ATC may let you through.", ref:"AIM 3-4 · 14 CFR 91.133" },
-  { q:'"VR1207" on a sectional is:', o:["A VFR military training route flown at or below 1,500 ft AGL","A VOR radial","An IFR route above 1,500 ft AGL","A restricted area number"], a:0, why:"VR = flown VFR. Four digits = entirely at or below 1,500 ft AGL.", ref:"AIM 3-5" },
-  { q:"Where do you find TFRs?", o:["On the sectional","In NOTAMs","Only in the Chart Supplement","On the back panel of the TAC"], a:1, why:"TFRs are temporary, so they're issued by NOTAM, not printed.", ref:"14 CFR 91.137" },
-  { q:"P-56 in Washington, DC is:", o:["A prohibited area: no flight allowed","A practice area","A parachute jump area","A MOA"], a:0, why:"P = prohibited. No flight without permission, which basically means never.", ref:"AIM 3-4" }
-  ]},
-
-{ id:"dsndv", code:"DSNDV", col:"li", tagq:'"IFR"', title:"Descend via", what:"SIDs and STARs, the airline way in and out.", mins:12,
-  cards:[
-  { k:"Departures", h:"Two kinds of departure procedure.", html:`
-    <div class="two">
-      <div><h4>ODP</h4>Obstacle Departure Procedure. Its only job is <b>obstacle clearance</b>. Text or graphic (the title says OBSTACLE). You can fly it without ATC assigning it.</div>
-      <div><h4>SID</h4>Standard Instrument Departure. An <b>ATC procedure</b>, always graphic. It gives obstacle clearance <b>and</b> a path from the runway into the en route system, with less radio talk. You must be cleared for it.</div>
-    </div>
-    <div class="ref">AIM 5-2-9</div>` },
-  { k:"Arrivals", h:"STAR: the technical definition.", html:`
-    <p>A <b>Standard Terminal Arrival</b> is an ATC-coded IFR arrival route for arriving IFR aircraft at certain airports. It <b>simplifies clearance delivery</b> and connects the <b>en route structure to the instrument approach</b>.</p>
-    <p>On the chart: <b>en route transitions</b> feed in from different directions, join a <b>common route</b>, then <b>runway transitions</b> lead toward the approach.</p>
-    <div class="facts">
-      <div><span>Published restrictions</span><span>Mandatory. Speed restrictions apply on their own, separate from altitude ones.</span></div>
-      <div><span>"Expect" values</span><span>Planning information only. They become restrictions only if ATC issues them. Don't use them for lost comms unless ATC told you to expect them.</span></div>
-    </div>
-    <div class="ref">AIM 5-4-1</div>` },
-  { k:"Reading restrictions", h:"The bars tell you the rule.", html: FIG_BARS + `
-    <p>A speed like <b>250K</b> at a fix means cross it at that speed, and don't go faster after the fix unless ATC or a chart note says you can.</p>` },
-  { k:"The clearance", h:"Cleared vs. descend via.", html:`
-    <div class="facts">
-      <div><span>"Cleared BONZZ arrival."</span><span>Fly the lateral path and the published speeds. <b>No descent.</b> Keep your altitude.</span></div>
-      <div><span>"Descend via the BONZZ arrival."</span><span>Fly the path and descend at your discretion to meet <b>every</b> published altitude and speed restriction.</span></div>
-      <div><span>"...except cross [fix] at or above one two thousand."</span><span>Same, with ATC's change at that fix.</span></div>
-      <div><span>Vectored off</span><span>The STAR and its restrictions are <b>canceled</b>. ATC gives you an altitude, and a speed if needed.</span></div>
-    </div>
-    <p>Checking in on a new frequency while descending via, say your altitude, the procedure and the transition:</p>
-    <div class="radio">"Detroit Approach, Delta 1-2-1, leaving flight level one niner zero, descending via the BONZZ arrival."</div>
-    <p>Add the runway transition or landing direction if ATC assigned one, and any restriction ATC gave you that isn't on the chart.</p>
-    <div class="ref">AIM 5-4-1</div>` },
-  { k:"Climb via", h:"SIDs work the same way, going up.", html:`
-    <div class="facts">
-      <div><span>"Climb via SID."</span><span>Follow the lateral path and every published speed and altitude restriction, climbing to the SID's <b>top altitude</b>.</span></div>
-      <div><span>"...except maintain flight level one eight zero."</span><span>Same, but stop climbing at FL180.</span></div>
-      <div><span>No crossing restrictions</span><span>SIDs without them, and radar vector SIDs, get "maintain (altitude)" instead.</span></div>
-      <div><span>Vectored off</span><span>The SID is canceled unless ATC adds "expect to resume".</span></div>
-    </div>
-    <div class="ref">AIM 5-2-9</div>` },
-  { k:"Detroit, for real", h:"Pull one up in Navigraph.", html:`
-    <p>Detroit Metro has a family of RNAV STARs. FAA charts from 2025 include <b class="mono">BONZZ, KLYNK, GRAYT, VCTRZ, HANBL, KKISS</b> and <b class="mono">LAYKS</b>. Names and revision numbers change, so open the current one.</p>
-    <ol class="steps">
-      <li><span>Find the en route transitions. Where do they come from?</span></li>
-      <li><span>Find every altitude and speed restriction. Say what each bar means.</span></li>
-      <li><span>Find the runway transitions and the last fix before the approach.</span></li>
-      <li><span>Say the check-in call out loud.</span></li>
-    </ol>
-    <p class="tip"><b>Equipment note:</b> RNAV STARs need RNAV 1 (GPS, or DME/DME/IRU), meaning total error within 1 NM 95% of the time. The PBN box on the chart lists it.</p>` }
-  ],
-  quiz:[
-  { q:"A STAR's job is to:", o:["Provide obstacle clearance on takeoff","Move IFR arrivals from the en route structure toward the approach and simplify clearances","Replace the instrument approach","Keep VFR traffic out of Class B"], a:1, why:"STARs simplify clearance delivery and connect en route to the approach.", ref:"AIM 5-4-1" },
-  { q:'ATC says "Cleared BONZZ arrival" with no descent instruction. You:', o:["Descend at your discretion to meet all restrictions","Fly the lateral path and published speeds, and keep your altitude","Descend right away to the lowest altitude on the chart","Ignore the published speeds"], a:1, why:"A routing clearance alone is lateral only. Published speeds still apply. Descent needs \"descend via\" or an assigned altitude.", ref:"AIM 5-4-1" },
-  { q:'On a STAR, "11000" with a bar underneath means:', o:["At or below 11,000","At or above 11,000","Exactly 11,000","Expect 11,000"], a:1, why:"Bar under = at or above. Bar over = at or below. Both = at.", ref:"Instrument Procedures Handbook" },
-  { q:"Which departure procedure can you fly without ATC assigning it?", o:["SID","ODP","Radar vector SID","STAR"], a:1, why:"ODPs are for obstacle clearance and can be flown without a clearance for them. SIDs require one.", ref:"AIM 5-2-9" },
-  { q:"You get vectored off a STAR. Its published altitude and speed restrictions:", o:["Still apply","Are canceled, and ATC assigns an altitude","Apply only below 10,000","Become expect values"], a:1, why:"Vectored off means the STAR is canceled, restrictions included. ATC gives you an altitude, and a speed if needed.", ref:"AIM 5-4-1" },
-  { q:'"Expect" altitudes printed on a STAR are:', o:["Mandatory","Planning information unless ATC issues them","Minimum altitudes","For turboprops only"], a:1, why:"Expect values are for planning. They aren't restrictions unless ATC says them.", ref:"AIM 5-4-1" }
-  ]}
-];
-
-const COLORS = { y:"var(--c-y)", cy:"var(--c-cy)", wh:"var(--c-wh)", pk:"var(--c-pk)", sk:"var(--c-sk)", li:"var(--c-li)" };
-
-/* ---------- storage ---------- */
-const KEY = "airmitch.v1";
-function load(){ try { const v = JSON.parse(localStorage.getItem(KEY)); return v && typeof v === "object" ? v : {}; } catch(e){ return {}; } }
-function save(){ try { localStorage.setItem(KEY, JSON.stringify(prog)); } catch(e){} }
-const prog = load(); prog.legs = prog.legs || {};
-
 const $ = (s, r) => (r || document).querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c]));
 
-function nextLeg(){ return LEGS.find(l => !prog.legs[l.id]) || null; }
+/* ---------- figures (theme colors, no boxes) ---------- */
+const T = 'font-family="Archivo,Helvetica,sans-serif"';
+const M = 'font-family="JetBrains Mono,monospace"';
 
-/* ---------- board ---------- */
-function triSvg(state){
-  const fill = state === "done" ? "var(--c-cy)" : state === "next" ? "var(--c-y)" : "none";
-  const stroke = state === "todo" ? "var(--panel-mute)" : fill;
-  return `<svg viewBox="0 0 26 26" aria-hidden="true"><polygon points="13,3 23,21 3,21" fill="${fill}" stroke="${stroke}" stroke-width="2"/></svg>`;
+const FIG_PROFILE = `<svg viewBox="0 0 640 300" role="img" aria-label="Side view of the airspace classes">
+<rect x="0" y="0" width="640" height="42" fill="var(--ink)" fill-opacity=".07"/>
+<text x="16" y="27" ${T} font-size="15" font-weight="700" fill="var(--ink)">Class A · 18,000 ft MSL and up</text>
+<rect x="0" y="42" width="640" height="194" fill="var(--c-mag)" fill-opacity=".07"/>
+<text x="470" y="84" ${T} font-size="15" font-weight="700" fill="var(--c-mag)">Class E</text>
+<path d="M20 92 H240 V150 H210 V200 H175 V260 H85 V200 H50 V150 H20 Z" fill="var(--b-blue)" fill-opacity=".22" stroke="var(--b-blue)" stroke-width="2.5"/>
+<text x="130" y="128" text-anchor="middle" ${T} font-size="15" font-weight="700" fill="var(--ink)">Class B</text>
+<path d="M270 180 H390 V215 H360 V260 H300 V215 H270 Z" fill="var(--c-mag)" fill-opacity=".2" stroke="var(--c-mag)" stroke-width="2.5"/>
+<text x="330" y="203" text-anchor="middle" ${T} font-size="15" font-weight="700" fill="var(--ink)">Class C</text>
+<rect x="432" y="222" width="76" height="38" fill="var(--b-blue)" fill-opacity=".1" stroke="var(--b-blue)" stroke-width="2.5" stroke-dasharray="7 5"/>
+<text x="470" y="214" text-anchor="middle" ${T} font-size="15" font-weight="700" fill="var(--ink)">Class D</text>
+<rect x="0" y="236" width="640" height="24" fill="var(--g-sand)" fill-opacity=".16"/>
+<text x="585" y="253" text-anchor="middle" ${T} font-size="15" font-weight="700" fill="var(--g-sand)">Class G</text>
+<line x1="0" y1="260" x2="640" y2="260" stroke="var(--ink)" stroke-width="2"/>
+<g fill="var(--ink)"><rect x="118" y="260" width="24" height="5"/><rect x="318" y="260" width="24" height="5"/><rect x="458" y="260" width="24" height="5"/><rect x="573" y="260" width="24" height="5"/></g>
+<g ${T} font-size="13" fill="var(--ink-soft)" text-anchor="middle"><text x="130" y="286">Busiest airports</text><text x="330" y="286">Busy airports</text><text x="470" y="286">Tower</text><text x="585" y="286">No tower</text></g>
+</svg>`;
+
+const FIG_B = `<svg viewBox="0 0 640 290" role="img" aria-label="Class B side view: layers that start higher farther from the airport">
+<path d="M90 40 H550 V120 H460 V180 H380 V240 H260 V180 H180 V120 H90 Z" fill="var(--b-blue)" fill-opacity=".2" stroke="var(--b-blue)" stroke-width="2.5"/>
+<text x="320" y="32" text-anchor="middle" ${M} font-size="14" font-weight="700" fill="var(--ink)">Top: 10,000 ft MSL</text>
+<text x="320" y="214" text-anchor="middle" ${T} font-size="14" font-weight="700" fill="var(--ink)">Starts at</text>
+<text x="320" y="232" text-anchor="middle" ${T} font-size="14" font-weight="700" fill="var(--ink)">the ground</text>
+<text x="220" y="160" text-anchor="middle" ${M} font-size="13" font-weight="700" fill="var(--ink)">3,000 ft</text>
+<text x="420" y="160" text-anchor="middle" ${M} font-size="13" font-weight="700" fill="var(--ink)">3,000 ft</text>
+<text x="135" y="100" text-anchor="middle" ${M} font-size="13" font-weight="700" fill="var(--ink)">6,000 ft</text>
+<text x="505" y="100" text-anchor="middle" ${M} font-size="13" font-weight="700" fill="var(--ink)">6,000 ft</text>
+<g transform="translate(118 190)"><path d="M-14 0 H12 M-3 -9 L4 0 L-3 9 M-12 -4 L-9 0 L-12 4" stroke="var(--zip)" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="40" y="222" ${T} font-size="13" fill="var(--ink-soft)">Under a layer:</text>
+<text x="40" y="238" ${T} font-size="13" fill="var(--ink-soft)">no clearance needed</text>
+<line x1="20" y1="240" x2="620" y2="240" stroke="var(--ink)" stroke-width="2"/>
+<rect x="308" y="240" width="24" height="5" fill="var(--ink)"/>
+<text x="320" y="268" text-anchor="middle" ${T} font-size="13" fill="var(--ink-soft)">Airport</text>
+</svg>`;
+
+const FIG_CLOUD = `<svg viewBox="0 0 560 240" role="img" aria-label="Stay 1,000 feet above, 500 feet below, and 2,000 feet to the side of clouds">
+<g fill="var(--fig-cloud)"><ellipse cx="200" cy="124" rx="80" ry="32"/><ellipse cx="160" cy="110" rx="46" ry="32"/><ellipse cx="222" cy="98" rx="54" ry="38"/><ellipse cx="262" cy="120" rx="46" ry="28"/></g>
+<g stroke="var(--cobalt)" stroke-width="2.5" fill="none"><line x1="206" y1="58" x2="206" y2="26"/><line x1="206" y1="158" x2="206" y2="196"/><line x1="312" y1="118" x2="452" y2="118"/></g>
+<g fill="var(--cobalt)"><polygon points="206,20 200,30 212,30"/><polygon points="206,60 200,50 212,50"/><polygon points="206,202 200,192 212,192"/><polygon points="206,156 200,166 212,166"/><polygon points="458,118 448,112 448,124"/><polygon points="306,118 316,112 316,124"/></g>
+<text x="220" y="44" ${M} font-size="16" font-weight="700" fill="var(--ink)">1,000 ft above</text>
+<text x="220" y="184" ${M} font-size="16" font-weight="700" fill="var(--ink)">500 ft below</text>
+<text x="322" y="106" ${M} font-size="16" font-weight="700" fill="var(--ink)">2,000 ft to the side</text>
+<text x="20" y="232" ${T} font-size="15" fill="var(--ink-soft)">Plus 3 miles of visibility</text>
+</svg>`;
+
+const FIG_ARCS = `<svg viewBox="0 0 560 312" role="img" aria-label="Rings at set distances from a VOR radio beacon">
+<g fill="none" stroke="var(--b-blue)" stroke-width="2.5"><circle cx="170" cy="160" r="52"/><circle cx="170" cy="160" r="98"/><circle cx="170" cy="160" r="144"/></g>
+<g transform="translate(170 160)"><polygon points="-10,0 -5,-9 5,-9 10,0 5,9 -5,9" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/><circle r="2" fill="var(--ink)"/></g>
+<text x="170" y="190" text-anchor="middle" ${M} font-size="14" font-weight="700" fill="var(--ink)">DXO</text>
+<g ${M} font-size="13" font-weight="700" fill="var(--b-blue)" text-anchor="middle" stroke="var(--bg)" stroke-width="6" paint-order="stroke"><text x="170" y="112">D5</text><text x="170" y="66">D10</text><text x="170" y="20">D15</text></g>
+<g ${T} font-size="16" fill="var(--ink-soft)"><text x="350" y="150">D10 = 10 nautical</text><text x="350" y="172">miles from the</text><text x="350" y="194">DXO beacon.</text></g>
+</svg>`;
+
+const FIG_BARS = `<svg viewBox="0 0 600 170" role="img" aria-label="A line under means at or above, a line over means at or below, both means exactly">
+<g ${M} font-weight="700" fill="var(--ink)" font-size="26"><text x="20" y="70">11000</text><text x="220" y="70">11000</text><text x="420" y="70">11000</text></g>
+<g stroke="var(--cobalt)" stroke-width="3.5"><line x1="18" y1="80" x2="110" y2="80"/><line x1="218" y1="42" x2="310" y2="42"/><line x1="418" y1="42" x2="510" y2="42"/><line x1="418" y1="80" x2="510" y2="80"/></g>
+<g ${T} font-size="16" font-weight="700" fill="var(--ink)"><text x="20" y="126">At or above</text><text x="220" y="126">At or below</text><text x="420" y="126">Exactly</text></g>
+<g ${T} font-size="14" fill="var(--ink-soft)"><text x="20" y="148">line under</text><text x="220" y="148">line over</text><text x="420" y="148">lines on both</text></g>
+</svg>`;
+
+/* ---------- lessons ---------- */
+const LESSONS = [
+{ id:"l1", title:"What airspace is", mins:6,
+  screens:[
+  { intro:true, h:"What airspace is", p:["The sky over the U.S. is split into areas with different rules. Each area is called airspace.","In this lesson you'll learn the six types and which ones you can fly into."] },
+  { term:"Airspace", p:["A section of sky with its own rules.","The FAA uses six classes: A, B, C, D, E and G. There is no Class F in the U.S."] },
+  { term:"VFR", h:"Visual Flight Rules", p:["You fly by looking outside the window.","As a new private pilot, this is how you'll fly."] },
+  { term:"IFR", h:"Instrument Flight Rules", p:["You fly by your instruments while air traffic control guides you. You can fly through clouds.","Airline pilots fly IFR."] },
+  { term:"ATC", h:"Air Traffic Control", p:["The people on the radio who keep airplanes safely apart."] },
+  { h:"Controlled and uncontrolled", p:["Classes A, B, C, D and E are controlled. ATC works there.","Class G is uncontrolled.","Controlled doesn't always mean you have to talk to ATC. The next screens show when you do."] },
+  { h:"How they fit together", fig:FIG_PROFILE, p:["A side view of the sky. It isn't to scale, but this picture is behind most airspace questions on the test."] },
+  { h:"What you need to go in, flying VFR", rows:[["Class A","Not allowed. IFR only."],["Class B","Permission from ATC, called a clearance."],["Class C and D","Talk to ATC on the radio first."],["Class E and G","Nothing."]] },
+  { h:"Two ways to measure altitude", rows:[["MSL","Feet above sea level. Your altimeter shows this."],["AGL","Feet above the ground below you."]], p:["Charts print altitudes in MSL."], note:"Example: an airport sits 1,000 ft above sea level. Flying 2,500 ft above that ground (AGL) puts you at 3,500 ft MSL." },
+  { big:"18,000 ft", h:"Class A starts at 18,000 ft MSL", p:["It's where airliners cruise. Only IFR flights are allowed, so you won't fly there as a private pilot."] },
+  { h:"Class E and Class G", rows:[["Class E","Controlled airspace that isn't A, B, C or D. It often starts 1,200 ft above the ground, or 700 ft near some airports."],["Class G","Everything below Class E. Uncontrolled."]] }
+  ],
+  quiz:[
+  { q:"Where does Class A airspace start?", o:["10,000 ft MSL","14,500 ft MSL","18,000 ft MSL","60,000 ft MSL"], a:2, why:"Class A starts at 18,000 ft MSL. Only IFR flights are allowed there.", ref:"FAA AIM 3-2-2" },
+  { q:"Flying VFR, which airspace needs permission from ATC (a clearance) before you go in?", o:["Class B","Class C","Class D","Class E"], a:0, why:"Only Class B needs a clearance. For C and D you just need to be talking with ATC.", ref:"14 CFR 91.131" },
+  { q:"What does MSL mean?", o:["Feet above sea level","Feet above the ground","Miles of visibility","Minimum safe level"], a:0, why:"MSL is mean sea level. Your altimeter and the charts use it.", ref:"FAA AIM 3-2" },
+  { q:"Which airspace is uncontrolled?", o:["Class A","Class B","Class E","Class G"], a:3, why:"Class G is the only uncontrolled airspace.", ref:"FAA AIM 3-3" }
+  ]},
+
+{ id:"l2", title:"Class B: the busiest airports", mins:7,
+  screens:[
+  { intro:true, h:"Class B", p:["Class B is the airspace around the busiest airports, like Detroit Metro (DTW).","It has the strictest rules for VFR pilots."] },
+  { h:"The shape", fig:FIG_B, p:["It goes from the ground up to 10,000 ft MSL, in layers.","Close to the airport it starts at the ground. Farther out, each layer starts higher, so you can fly underneath it."] },
+  { term:"Clearance", p:["Permission from ATC. You need it before you enter Class B."], radio:"“Cessna 4-5-Mike, cleared into the Class Bravo airspace.”", note:"Bravo is how pilots say the letter B on the radio." },
+  { h:"These are not a clearance", rows:[["“Radar contact”","ATC can see you. That's all."],["“Squawk 4521”","A code to set in your transponder."],["“Standby”","Wait."]], p:["If you don't hear the word cleared, stay out."] },
+  { h:"Who can fly in Class B", p:["You need at least a private pilot certificate.","A student pilot can go in only after training for that specific Class B area and a recent sign-off from an instructor."] },
+  { term:"Transponder", p:["A radio box in the airplane that tells ATC's radar where you are and how high you are."] },
+  { term:"ADS-B Out", p:["Equipment that broadcasts your GPS position to ATC and other aircraft.","Class B requires both a transponder and ADS-B Out."] },
+  { big:"30 NM", h:"The 30-mile ring", p:["Within 30 nautical miles of a Class B airport, below 10,000 ft MSL, you need a transponder and ADS-B Out. That's true even if you stay outside Class B.","On charts it's a thin magenta circle labeled MODE C 30 NM."], note:"A nautical mile (NM) is about 1.15 regular miles." },
+  { big:"3 miles", h:"Weather in Class B", p:["You need 3 miles of visibility, and you must stay out of clouds."] },
+  { big:"200 knots", h:"Speed under Class B", p:["Flying underneath a Class B layer, stay at or below 200 knots."], note:"A knot is one nautical mile per hour." },
+  { h:"Three ways to avoid Class B", steps:["Fly under the layer above you.","Fly over the top, above 10,000 ft.","Fly around it."], p:["Any of these means you don't need a clearance."] }
+  ],
+  quiz:[
+  { q:"Which radio call lets you enter Class B?", o:["“Radar contact.”","“Squawk 4521.”","“Cleared into the Class Bravo airspace.”","“Standby.”"], a:2, why:"You need to hear the word cleared. The others are not permission.", ref:"14 CFR 91.131(a)" },
+  { q:"How close to a Class B airport do you need a transponder and ADS-B Out, below 10,000 ft?", o:["Within 10 NM","Within 20 NM","Within 30 NM","Within 50 NM"], a:2, why:"Within 30 nautical miles, from the ground up to 10,000 ft MSL.", ref:"14 CFR 91.215 · FAA AIM 3-2-3" },
+  { q:"What weather do you need to fly VFR in Class B?", o:["3 miles of visibility, and stay out of clouds","1 mile of visibility, and stay out of clouds","5 miles of visibility","No minimum"], a:0, why:"Class B: 3 miles, and stay out of clouds.", ref:"14 CFR 91.155" },
+  { q:"Flying under a Class B layer, what's your speed limit?", o:["250 knots","230 knots","200 knots","156 knots"], a:2, why:"Under Class B, the limit is 200 knots.", ref:"14 CFR 91.117(c)" }
+  ]},
+
+{ id:"l3", title:"Reading a Class B chart", mins:7, unlocks:"Practice",
+  screens:[
+  { intro:true, h:"Reading a Class B chart", p:["Charts draw Class B with blue lines and numbers.","You'll learn to read them using your Detroit chart."] },
+  { h:"Two charts show Class B", rows:[["Sectional","The standard map for VFR flying."],["TAC","Terminal Area Chart. A zoomed-in map of a busy airport."]], p:["Your Navigraph Class B pages are a similar zoomed-in view."] },
+  { h:"Colors on the chart", sw:[["background:var(--b-blue)","Class B: solid blue line"],["background:var(--c-mag)","Class C: solid magenta line"],["background:repeating-linear-gradient(90deg,var(--b-blue) 0 10px,transparent 10px 16px)","Class D: dashed blue line"],["background:repeating-linear-gradient(90deg,var(--c-mag) 0 10px,transparent 10px 16px)","Class E to the ground: dashed magenta line"]] },
+  { h:"Faded bands", sw:[["background:linear-gradient(90deg,var(--c-mag),transparent)","Faded magenta: Class E starts 700 ft above the ground"],["background:linear-gradient(90deg,var(--b-blue),transparent)","Faded blue: Class E starts 1,200 ft above the ground"]] },
+  { frac:true, h:"The numbers", p:["Each layer has two numbers. The top one is where Class B ends. The bottom one is where it starts.","Add two zeros to read them in feet."] },
+  { decoder:true, h:"Tap the numbers from your Detroit chart" },
+  { big:"GND", h:"Starts at the ground", p:["GND (or SFC, for surface) as the bottom number means Class B starts at the ground.","Near the airport, you're in Class B as soon as you take off."] },
+  { h:"Where each layer ends", fig:FIG_ARCS, p:["Each ring is a set distance from a radio beacon called a VOR. On your chart, D15/DXO means 15 nautical miles from the Detroit VOR, named DXO."] },
+  { h:"Who to call in Detroit", rows:[["Northwest / Northeast","132.35"],["Southeast","134.3"],["Southwest","118.95"]], p:["Call Detroit Approach on the frequency for your side, before you reach the blue line."] },
+  { h:"Every chart question, four steps", steps:["Find where you are.","Find which ring you're in.","Read the bottom number.","Stay under it, go around it, or call for a clearance."] }
+  ],
+  quiz:[
+  { q:"A Class B layer shows 100 over 35. What does that mean?", o:["Class B from 3,500 ft MSL up to 10,000 ft MSL","Class B from 100 ft up to 3,500 ft","35 miles wide, 100 knot limit","Class B from 10,000 ft down to 3,500 ft above the ground"], a:0, why:"Top over bottom, with two zeros added: 10,000 ft top, 3,500 ft bottom, both MSL.", ref:"FAA AIM 3-2-3" },
+  { q:"On your Detroit chart, what does D20/DXO mean?", o:["20 nautical miles from the Detroit VOR (DXO)","A 2,000 ft floor","Detroit Approach sector 20","The 20 degree line from DXO"], a:0, why:"D means distance. 20 nautical miles from the DXO VOR.", ref:"Detroit Class B chart" },
+  { q:"You're southwest of Detroit Metro. Which frequency do you call?", o:["132.35","134.3","118.95","113.4"], a:2, why:"Southwest is 118.95. (113.4 is the VOR beacon. You can't talk to anyone on it.)", ref:"Detroit Class B chart" },
+  { q:"GND as the bottom number means:", o:["Class B starts at the ground","Call ground control","There's no Class B there","Fly at ground level"], a:0, why:"GND means the layer goes all the way to the ground.", ref:"FAA AIM 3-2-3" }
+  ]},
+
+{ id:"l4", title:"Weather you need to fly", mins:6,
+  screens:[
+  { intro:true, h:"Weather you need to fly", p:["Flying VFR, you have to see where you're going.","Each type of airspace sets how far you must be able to see, and how far to stay from clouds."] },
+  { term:"Visibility", p:["How far ahead you can see. Measured in statute miles, the same miles as on a car."] },
+  { h:"The most common rule", fig:FIG_CLOUD, p:["This applies in Class C, Class D, and Class E below 10,000 ft MSL."] },
+  { big:"3-152", h:"An easy way to remember it", p:["3 miles of visibility. 1,000 ft above clouds. 500 ft below. 2,000 ft to the side."] },
+  { h:"Two different rules", rows:[["Class B","3 miles. Stay out of clouds."],["10,000 ft MSL and up","5 miles. 1,000 ft above and below clouds, 1 mile to the side."]] },
+  { h:"Class G, close to the ground", rows:[["Daytime","1 mile. Stay out of clouds."],["Night","3 miles, and the 3-152 rule."]], p:["This is for flying 1,200 ft or less above the ground."] },
+  { term:"Ceiling", p:["The height of the lowest layer of clouds that covers more than half the sky."] },
+  { big:"1,000 & 3", h:"Taking off and landing", p:["At an airport where controlled airspace goes down to the ground, VFR needs a ceiling of at least 1,000 ft and 3 miles of visibility."], note:"Below that, you can ask ATC for Special VFR. Airplanes can't get it at Detroit Metro." },
+  { h:"Speed limits", rows:[["250 knots","Anywhere below 10,000 ft MSL."],["200 knots","Near a Class C or D airport: within 4 NM, at or below 2,500 ft above the ground."],["200 knots","Under a Class B layer."]] }
+  ],
+  quiz:[
+  { q:"Flying VFR in Class C or D, how far below a cloud must you stay?", o:["500 ft","1,000 ft","2,000 ft","Just stay out of it"], a:0, why:"500 below, 1,000 above, 2,000 to the side (3-152).", ref:"14 CFR 91.155" },
+  { q:"At 11,500 ft MSL in Class E, how much visibility do you need?", o:["1 mile","3 miles","5 miles","10 miles"], a:2, why:"At 10,000 ft MSL and above, you need 5 miles.", ref:"14 CFR 91.155" },
+  { q:"Daytime, Class G, 900 ft above the ground. What do you need?", o:["1 mile, and stay out of clouds","3 miles, and stay out of clouds","5 miles","3 miles and the 3-152 rule"], a:0, why:"Low Class G in daylight: 1 mile and stay out of clouds.", ref:"14 CFR 91.155" },
+  { q:"Clouds cover the whole sky at 900 ft. Can you take off VFR from a towered airport?", o:["Yes","No. The ceiling must be at least 1,000 ft, unless ATC gives you Special VFR","Yes, if you stay out of the clouds","Only at night"], a:1, why:"A 900 ft ceiling is below the 1,000 ft minimum.", ref:"14 CFR 91.155(c) · 91.157" }
+  ]},
+
+{ id:"l5", title:"Areas to avoid", mins:5,
+  screens:[
+  { intro:true, h:"Areas to avoid", p:["Some areas on the chart are off-limits or risky, usually because of military activity.","They're drawn with striped borders."] },
+  { term:"P", h:"Prohibited area", p:["Never fly here.","Example: P-56, over the White House."] },
+  { term:"R", h:"Restricted area", p:["Dangerous activity, like artillery firing. While it's active, you need permission to go in.","The active times are printed on the chart."] },
+  { term:"MOA", h:"Military Operations Area", p:["Military jets train here. Flying VFR, you're allowed to go through without permission.","Be very careful, and ask ATC if it's active."] },
+  { h:"Two more you'll see", rows:[["W · Warning","Same kind of danger as a restricted area, but over the ocean."],["A · Alert","Lots of training flights. No permission needed. Stay alert."]] },
+  { term:"TFR", h:"Temporary Flight Restriction", p:["A short-term no-fly zone. For example: the President's travel, wildfires, big stadium events.","TFRs are not on the chart. Check for them before every flight."] },
+  { h:"Military training routes", p:["Lines labeled VR or IR are routes for fast, low-flying military jets.","A 4-digit number, like VR1207, means the route stays at or below 1,500 ft above the ground."] },
+  { h:"Before every flight", steps:["Use a current chart. They're updated every 56 days.","Check for TFRs.","Check when restricted areas and MOAs on your route are active."] }
+  ],
+  quiz:[
+  { q:"Can you fly VFR through an active MOA without permission?", o:["No, never","Yes, but be very careful","Only above 18,000 ft","Only at night"], a:1, why:"VFR flights may go through a MOA. Use extreme caution and ask ATC if it's active.", ref:"FAA AIM 3-4" },
+  { q:"A restricted area is active. What do you need to go in?", o:["Nothing","Permission","A transponder","You can never go in, even when inactive"], a:1, why:"While it's active, you need permission from ATC or the agency in charge.", ref:"14 CFR 91.133" },
+  { q:"Where do you find TFRs?", o:["On the sectional chart","In your preflight briefing (NOTAMs)","On the back of the chart","Nowhere, they're secret"], a:1, why:"TFRs are temporary, so they aren't printed. They're issued as NOTAMs.", ref:"14 CFR 91.137" },
+  { q:"A chart shows VR1207. What is it?", o:["A military route flown below 1,500 ft above the ground","A radio frequency","A restricted area","A VOR beacon"], a:0, why:"VR = military training route. 4 digits = at or below 1,500 ft above the ground.", ref:"FAA AIM 3-5" }
+  ]},
+
+{ id:"l6", title:"How airliners arrive and depart", mins:7,
+  screens:[
+  { intro:true, h:"How airliners arrive and depart", p:["At busy airports, airline pilots fly published routes in and out.","You'll learn exactly what SIDs and STARs are."] },
+  { term:"SID", h:"Standard Instrument Departure", p:["A published route from the runway up to the airways.","ATC has to clear you to fly it."] },
+  { term:"ODP", h:"Obstacle Departure Procedure", p:["A departure route with one job: keeping you clear of terrain and obstacles.","You can fly it without ATC assigning it."] },
+  { term:"STAR", h:"Standard Terminal Arrival", p:["A published route from the airways down toward the airport.","ATC can say one route name instead of reading out every turn and altitude."] },
+  { h:"Altitudes on the route", fig:FIG_BARS, p:["Each point on the route can have an altitude rule. The lines tell you which rule."] },
+  { h:"Two different clearances", rows:[["“Cleared BONZZ arrival”","Fly the route. Keep your current altitude."],["“Descend via the BONZZ arrival”","Fly the route and descend, meeting every altitude and speed printed on it."]], note:"BONZZ is one of Detroit Metro's arrival routes." },
+  { h:"Departures work the same way", radio:"“Climb via SID”", p:["Fly the route and climb, meeting every altitude and speed printed on it."] },
+  { h:"Two more rules", rows:[["Sent off the route","If ATC sends you off it, the route is canceled. ATC gives you an altitude to hold."],["“Expect” altitudes","Printed for planning only. Not a rule unless ATC says it."]] },
+  { h:"Try it on a real chart", p:["Open a Detroit Metro arrival in Navigraph. 2025 FAA charts include BONZZ, KLYNK, GRAYT, VCTRZ and HANBL.","Find each altitude and say what its lines mean."] }
+  ],
+  quiz:[
+  { q:"What is a STAR?", o:["A published arrival route toward an airport","A departure route","A VFR shortcut","A radio frequency"], a:0, why:"A STAR takes IFR flights from the airways down toward the airport.", ref:"FAA AIM 5-4-1" },
+  { q:"ATC says “Cleared BONZZ arrival” and nothing about descending. What do you do?", o:["Fly the route and keep your altitude","Descend and meet every altitude on the chart","Descend right away","Turn around"], a:0, why:"Cleared means fly the route only. To descend you need “descend via” or a new altitude.", ref:"FAA AIM 5-4-1" },
+  { q:"On a route chart, 11000 with a line under it means:", o:["At or above 11,000 ft","At or below 11,000 ft","Exactly 11,000 ft","Expect 11,000 ft"], a:0, why:"Line under = at or above. Line over = at or below. Both = exactly.", ref:"FAA Instrument Procedures Handbook" },
+  { q:"Which departure can you fly without ATC assigning it?", o:["SID","ODP","STAR","None"], a:1, why:"An ODP exists only for obstacle clearance, so you can fly it without being assigned. A SID needs a clearance.", ref:"FAA AIM 5-2-9" },
+  { q:"ATC sends you off a STAR. What happens to its altitudes?", o:["They still apply","They're canceled, and ATC gives you an altitude","They become expect altitudes","Nothing changes"], a:1, why:"Off the route, the STAR is canceled. ATC assigns your altitude.", ref:"FAA AIM 5-4-1" }
+  ]}
+];
+const UNLOCK = { sheet:"l1", practice:"l3" };
+
+/* ---------- progress ---------- */
+const KEY = "airmitch.v2";
+function load(){ try { const v = JSON.parse(localStorage.getItem(KEY)); return v && typeof v === "object" ? v : {}; } catch(e){ return {}; } }
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(prog)); } catch(e){} }
+const prog = load(); prog.done = prog.done || {};
+const isDone = id => !!prog.done[id];
+const idx = id => LESSONS.findIndex(l => l.id === id);
+const lessonOpen = id => { const i = idx(id); return i === 0 || (i > 0 && isDone(LESSONS[i - 1].id)); };
+const finalOpen = () => LESSONS.every(l => isDone(l.id));
+const toolOpen = t => isDone(UNLOCK[t]);
+const nextLesson = () => LESSONS.find(l => !isDone(l.id)) || null;
+const doneCount = () => LESSONS.filter(l => isDone(l.id)).length;
+
+const ICON_LOCK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+const ICON_CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17 19 7"/></svg>';
+
+function renderHome(){
+  const nx = nextLesson();
+  const rows = LESSONS.map((l, i) => {
+    const done = isDone(l.id), open = lessonOpen(l.id), now = nx && nx.id === l.id;
+    const cls = done ? "done" : now ? "now" : open ? "" : "lock";
+    const dot = done ? ICON_CHECK : open ? (i + 1) : ICON_LOCK;
+    const sub = done ? `Done · ${prog.done[l.id].score} of ${prog.done[l.id].total} right` : open ? `Lesson ${i + 1} · ${l.mins} min` : `Lesson ${i + 1} · Locked`;
+    return `<li><button type="button" class="tl-row ${cls}" data-lesson="${l.id}" ${open ? "" : "disabled"}><span class="tl-dot">${dot}</span><span class="tl-txt"><b>${esc(l.title)}</b><small>${sub}</small></span><span class="tl-go">→</span></button></li>`;
+  });
+  const fo = finalOpen(), fd = !!prog.final;
+  rows.push(`<li><button type="button" class="tl-row ${fd ? "done" : fo ? "now" : "lock"}" data-lesson="final" ${fo ? "" : "disabled"}><span class="tl-dot">${fd ? ICON_CHECK : fo ? "★" : ICON_LOCK}</span><span class="tl-txt"><b>Final quiz</b><small>${fd ? `Passed · ${prog.final.score} of ${prog.final.total}` : fo ? "12 questions · 70% to pass" : "Finish all 6 lessons to unlock"}</small></span><span class="tl-go">→</span></button></li>`);
+  $("#timeline").innerHTML = rows.join("");
+  const cta = $("#cta");
+  if (nx){ const n = idx(nx.id) + 1; cta.textContent = n === 1 && !doneCount() ? "Start Lesson 1" : `Continue: Lesson ${n}`; cta.dataset.go = nx.id; }
+  else if (!fd){ cta.textContent = "Take the final quiz"; cta.dataset.go = "final"; }
+  else { cta.textContent = "Review Lesson 1"; cta.dataset.go = "l1"; }
+  $("#topProgress").textContent = `${doneCount()} / 6 lessons`;
+  ["practice","sheet"].forEach(t => {
+    const open = toolOpen(t);
+    document.querySelectorAll(`[data-lock="${t}"]`).forEach(e => e.hidden = open);
+    document.querySelectorAll(`[data-tool="${t}"]`).forEach(e => e.hidden = !open);
+    document.querySelectorAll(`[data-lk="${t}"]`).forEach(e => e.style.display = open ? "none" : "");
+  });
 }
-function renderBoard(){
-  const nx = nextLeg();
-  const route = $("#route");
-  route.innerHTML = LEGS.map(l => {
-    const st = prog.legs[l.id] ? "done" : (nx && nx.id === l.id ? "next" : "todo");
-    return `<button class="fix ${st}" type="button" data-open="${l.id}" aria-label="${l.code}: ${esc(l.title)}"><span class="tri">${triSvg(st)}</span><span class="nm">${l.code}</span></button>`;
-  }).join("") + `<button class="fix ${prog.chk ? "done" : "todo"}" type="button" data-open="chkrd" aria-label="Checkride"><span class="tri">${triSvg(prog.chk ? "done" : "todo")}</span><span class="nm">CHKRD</span></button>`;
 
-  $("#legs").innerHTML = LEGS.map((l, i) => {
-    const done = prog.legs[l.id];
-    const isNext = nx && nx.id === l.id;
-    const status = done ? `<span class="status done">Done · ${done.score}/${done.total}</span>` : isNext ? `<span class="status next">Up next</span>` : `<span class="status">Ready</span>`;
-    return `<article class="leg ${l.col}" data-q='${l.tagq}'>
-      <div class="top-row"><span class="num">LEG 0${i+1}</span>${status}</div>
-      <div class="code">${l.code}</div>
-      <h3>${esc(l.title)}</h3>
-      <div class="meta"><span class="mono">~${l.mins} min</span><button class="go" type="button" data-open="${l.id}">${done ? "Review" : "Start"} →</button></div>
-    </article>`;
-  }).join("");
-
-  const n = Object.keys(prog.legs).filter(k => LEGS.some(l => l.id === k)).length;
-  $("#topProgress").textContent = `${n} / 6 legs`;
-  $("#passBar").style.width = `${Math.round(n / 6 * 100)}%`;
-  $("#passCount").textContent = `${n} of 6`;
-  $("#passNext").textContent = nx ? `Next: ${nx.code}` : (prog.chk ? "Checkride passed" : "Next: CHKRD");
-  $("#heroStart").textContent = nx ? `Start ${nx.code} →` : "Take the checkride →";
-}
-
-/* ---------- lesson player ---------- */
-let P = null;
-const sheet = $("#sheet");
-let lastFocus = null;
+/* ---------- full-screen player ---------- */
+const player = $("#player");
+let P = null, lastFocus = null;
 
 function shuffle(a){ const b = a.slice(); for (let i = b.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; }
 
-function makeCheckride(){
+function finalLesson(){
   const all = [];
-  LEGS.forEach(l => l.quiz.forEach(q => all.push(Object.assign({ from:l.code }, q))));
-  return { id:"chkrd", code:"CHKRD", col:"sk", title:"Checkride · 15 questions", isCheck:true,
-    cards:[{ k:"Final check", h:"15 questions from every leg.", html:`
-      <p>No cards this time, just questions, pulled at random from all six legs. You need <b>11 of 15 (70%)</b> to pass. That's the same passing score as the FAA private pilot knowledge test, which is 60 questions in 2.5 hours.</p>
-      <p>Every answer shows the rule behind it. Miss one, and it'll be listed at the end so you know which leg to fly again.</p>
-      <p class="tip"><b>Heads up on the real test:</b> the FAA has been moving test figures (charts and diagrams) onto the screen inside each question. Practice reading charts on a screen, not just on paper.</p>` }],
-    quiz: shuffle(all).slice(0, 15) };
+  LESSONS.forEach((l, i) => l.quiz.forEach(q => all.push(Object.assign({ from:`Lesson ${i + 1}` }, q))));
+  return { id:"final", title:"Final quiz", isFinal:true,
+    screens:[{ intro:true, h:"Final quiz", p:["12 questions from all six lessons. Get 9 right (70%) to pass.","That's the same passing score as the FAA written test."] }],
+    quiz: shuffle(all).slice(0, 12) };
 }
 
-function openLeg(id){
-  const leg = id === "chkrd" ? makeCheckride() : LEGS.find(l => l.id === id);
-  if (!leg) return;
-  lastFocus = document.activeElement;
-  const steps = leg.cards.map(c => ({ t:"card", c })).concat(leg.quiz.map(q => ({ t:"q", q }))).concat([{ t:"done" }]);
-  P = { leg, steps, i:0, ans:{} };
-  sheet.style.setProperty("--leg-c", COLORS[leg.col]);
-  $("#shCode").textContent = leg.code;
-  $("#shTitle").textContent = leg.title;
-  sheet.hidden = false;
-  document.body.classList.add("locked");
+function openLesson(id){
+  let L;
+  if (id === "final"){ if (!finalOpen()) return; L = finalLesson(); }
+  else { L = LESSONS.find(l => l.id === id); if (!L || !lessonOpen(id)) return; }
+  if (!player.contains(document.activeElement)) lastFocus = document.activeElement;
+  const steps = L.screens.map(s => ({ t:"s", s })).concat(L.quiz.map(q => ({ t:"q", q }))).concat([{ t:"done" }]);
+  P = { L, steps, i:0, ans:{}, label: L.isFinal ? "Final quiz" : `Lesson ${idx(L.id) + 1}` };
+  player.hidden = false; document.body.classList.add("locked");
   render();
-  $("#shClose").focus();
+  $("#pNext").focus();
 }
-function closeLeg(){
-  sheet.hidden = true; document.body.classList.remove("locked"); P = null;
-  renderBoard();
+function closeLesson(){
+  player.hidden = true; document.body.classList.remove("locked"); P = null;
+  if (location.hash && location.hash !== "#home") history.replaceState(null, "", "#home");
+  show("home"); renderHome();
   if (lastFocus && lastFocus.focus) lastFocus.focus();
 }
 
-function render(){
-  const { leg, steps, i } = P;
-  const s = steps[i];
-  const nCards = leg.cards.length, nQ = leg.quiz.length;
-  $("#shSegs").innerHTML = steps.slice(0, -1).map((st, k) => `<i class="${st.t === "q" ? "q" : ""} ${k <= i ? "on" : ""}"></i>`).join("");
-  const body = $("#shBody");
-  const back = $("#shBack"), next = $("#shNext");
-  back.disabled = i === 0 || s.t === "done";
-  back.hidden = s.t === "done";
-
-  if (s.t === "card"){
-    body.innerHTML = `<div class="lc-k">${esc(s.c.k)}</div><h2 class="lc-h">${esc(s.c.h)}</h2>${s.c.html}`;
-    $("#shCount").textContent = `Card ${i + 1} / ${nCards}`;
-    next.disabled = false;
-    next.textContent = i === nCards - 1 ? (leg.isCheck ? "Begin" : "Start the check") : "Next";
-  } else if (s.t === "q"){
-    const qi = i - nCards, q = s.q, picked = P.ans[i];
-    const answered = picked !== undefined;
-    body.innerHTML = `<div class="lc-k">Question ${qi + 1} of ${nQ}${q.from ? " · from " + q.from : ""}</div>
-      <h2 class="q-h">${esc(q.q)}</h2>
-      <div class="opts">${q.o.map((o, k) => {
-        let cls = "";
-        if (answered){ if (k === q.a) cls = "right"; else if (k === picked) cls = "wrong"; }
-        return `<button type="button" class="opt ${cls}" data-pick="${k}" ${answered ? "disabled" : ""}><span class="ltr">${"ABCD"[k]}</span><span>${esc(o)}</span></button>`;
-      }).join("")}</div>
-      ${answered ? `<div class="why">${picked === q.a ? '<b class="ok">Correct.</b>' : '<b class="no">Not quite.</b> The answer is ' + "ABCD"[q.a] + "."} ${esc(q.why)}<div class="ref">${esc(q.ref)}</div></div>` : ""}`;
-    $("#shCount").textContent = `Q ${qi + 1} / ${nQ}`;
-    next.disabled = !answered;
-    next.textContent = !answered ? "Pick an answer" : (qi === nQ - 1 ? "See results" : "Next question");
-  } else {
-    const qIdx = steps.map((st, k) => st.t === "q" ? k : -1).filter(k => k >= 0);
-    const score = qIdx.filter(k => P.ans[k] === steps[k].q.a).length;
-    const total = qIdx.length;
-    const pct = Math.round(score / total * 100);
-    const missed = qIdx.filter(k => P.ans[k] !== steps[k].q.a).map(k => steps[k].q);
-    if (leg.isCheck){
-      if (pct >= 70) prog.chk = { score, total };
-    } else {
-      const prev = prog.legs[leg.id];
-      if (!prev || score >= prev.score) prog.legs[leg.id] = { score, total };
-    }
-    save();
-    const nx = nextLeg();
-    const pass = pct >= 70;
-    body.innerHTML = `<div class="lc-k">${leg.isCheck ? (pass ? "Checkride passed" : "Not yet") : "Leg complete"}</div>
-      <div class="done-big">${score}/${total}</div>
-      <h2 class="lc-h">${leg.isCheck ? (pass ? "That's a pass. Book the real one." : "Under 70%. Fly the legs below again.") : (score === total ? "Clean leg. Nothing missed." : pass ? "Solid. Review the miss" + (missed.length > 1 ? "es" : "") + " below." : "Worth flying this leg again tomorrow.")}</h2>
-      ${missed.length ? `<div class="miss">${missed.map(q => `<div>${esc(q.q)}<span>${esc(q.o[q.a])}</span><span class="ref" style="color:var(--panel-mute);font-weight:400">${esc(q.ref)}${q.from ? " · " + q.from : ""}</span></div>`).join("")}</div>` : ""}`;
-    $("#shCount").textContent = `${pct}%`;
-    next.disabled = false;
-    next.textContent = leg.isCheck ? "Back to plan" : (nx ? `Next leg: ${nx.code}` : "Take the checkride");
-    next.dataset.go = leg.isCheck ? "" : (nx ? nx.id : "chkrd");
-  }
-  body.scrollTop = 0;
+function screenHtml(s, label){
+  let h = `<div class="s-kick">${esc(label)}</div>`;
+  if (s.term) h += `<div class="s-term">${esc(s.term)}</div>`;
+  if (s.big) h += `<div class="s-big">${esc(s.big)}</div>`;
+  if (s.h) h += `<h2 class="s-h" id="pTitle">${esc(s.h)}</h2>`;
+  if (s.frac) h += `<div class="frac"><div class="f"><span>100</span><hr><span>40</span></div><div class="ann"><span>Top: <b>10,000 ft MSL</b></span><span>Bottom: <b>4,000 ft MSL</b></span></div></div>`;
+  if (s.fig) h += `<figure class="s-fig">${s.fig}</figure>`;
+  (s.p || []).forEach(t => { h += `<p class="s-p">${esc(t)}</p>`; });
+  if (s.radio) h += `<div class="s-radio">${esc(s.radio)}</div>`;
+  if (s.rows) h += `<dl class="s-rows">${s.rows.map(r => `<div><dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd></div>`).join("")}</dl>`;
+  if (s.sw) h += `<div class="s-sw">${s.sw.map(r => `<div><i style="${r[0]}"></i><span>${esc(r[1])}</span></div>`).join("")}</div>`;
+  if (s.steps) h += `<ol class="s-steps">${s.steps.map(t => `<li><span>${esc(t)}</span></li>`).join("")}</ol>`;
+  if (s.decoder) h += `<div class="dec" id="decoder">${["100/GND","100/25","100/30","100/35","100/40","100/60"].map(v => `<button type="button" data-v="${v}" aria-pressed="false">${v}</button>`).join("")}</div><div class="dec-out" id="decOut">Tap one.</div>`;
+  if (s.intro && P && !P.L.isFinal) h += `<div class="intro-meta"><span>${P.L.screens.length} screens</span><span>${P.L.quiz.length} questions</span><span>~${P.L.mins} min</span></div>`;
+  if (s.note) h += `<p class="s-note">${esc(s.note)}</p>`;
+  return h;
 }
 
-$("#shNext").addEventListener("click", () => {
+function render(){
+  const { L, steps, i, label } = P;
+  const st = steps[i];
+  const nS = L.screens.length, nQ = L.quiz.length;
+  $("#pFill").style.width = `${Math.round((i + 1) / steps.length * 100)}%`;
+  const body = $("#pBody"), next = $("#pNext"), back = $("#pBack");
+  back.disabled = i === 0 || st.t === "done";
+  next.dataset.go = "";
+
+  if (st.t === "s"){
+    body.innerHTML = screenHtml(st.s, label);
+    $("#pCount").textContent = `${i + 1}/${nS}`;
+    next.disabled = false;
+    next.textContent = i === nS - 1 ? (L.isFinal ? "Start" : "Quick check →") : "Next";
+  } else if (st.t === "q"){
+    const qi = i - nS, q = st.q, picked = P.ans[i], answered = picked !== undefined;
+    body.innerHTML = `<div class="s-kick">Question ${qi + 1} of ${nQ}</div><h2 class="s-h" id="pTitle">${esc(q.q)}</h2>
+      <div class="q-opts">${q.o.map((o, k) => {
+        let c = ""; if (answered){ if (k === q.a) c = "right"; else if (k === picked) c = "wrong"; }
+        return `<button type="button" class="q-opt ${c}" data-pick="${k}" ${answered ? "disabled" : ""}><span class="ltr">${"ABCD"[k]}</span><span>${esc(o)}</span></button>`;
+      }).join("")}</div>
+      ${answered ? `<p class="q-why">${picked === q.a ? '<b class="ok">Correct.</b>' : '<b class="no">Not quite.</b>'} ${esc(q.why)}</p><div class="q-ref">${esc(q.ref)}${q.from ? " · " + q.from : ""}</div>` : ""}`;
+    $("#pCount").textContent = `Q${qi + 1}/${nQ}`;
+    next.disabled = !answered;
+    next.textContent = !answered ? "Pick an answer" : (qi === nQ - 1 ? "See results" : "Next");
+  } else {
+    const qs = steps.map((s, k) => s.t === "q" ? k : -1).filter(k => k >= 0);
+    const score = qs.filter(k => P.ans[k] === steps[k].q.a).length, total = qs.length;
+    const pass = score / total >= 0.7;
+    const missed = qs.filter(k => P.ans[k] !== steps[k].q.a).map(k => steps[k].q);
+    const ni0 = L.isFinal ? -1 : idx(L.id) + 1;
+    const before = { sheet: toolOpen("sheet"), practice: toolOpen("practice"), next: ni0 < 0 ? true : ni0 < LESSONS.length ? lessonOpen(LESSONS[ni0].id) : finalOpen() };
+    if (L.isFinal){ if (pass) prog.final = { score, total }; }
+    else { const prev = prog.done[L.id]; if (!prev || score >= prev.score) prog.done[L.id] = { score, total }; }
+    save();
+    const unlocks = [];
+    if (!L.isFinal){
+      if (!before.next && ni0 < LESSONS.length) unlocks.push(`Lesson ${ni0 + 1} unlocked`);
+      if (!before.next && ni0 === LESSONS.length) unlocks.push("Final quiz unlocked");
+      if (!before.sheet && toolOpen("sheet")) unlocks.push("Cheat sheet unlocked");
+      if (!before.practice && toolOpen("practice")) unlocks.push("Practice unlocked");
+    }
+    let head;
+    if (L.isFinal) head = pass ? "You passed." : "Not yet. Review the lessons below and try again.";
+    else head = score === total ? `${label} done. Nothing missed.` : `${label} done.`;
+    body.innerHTML = `<div class="s-kick">${esc(label)}</div><div class="done-score">${score}/${total}</div><h2 class="s-h" id="pTitle">${esc(head)}</h2>
+      ${unlocks.map(u => `<span class="unlock">${ICON_CHECK.replace("<svg", '<svg width="16" height="16"')} ${esc(u)}</span>`).join("")}
+      ${missed.length ? `<div class="miss">${missed.map(q => `<div>${esc(q.q)}<b>${esc(q.o[q.a])}</b></div>`).join("")}</div>` : ""}`;
+    $("#pCount").textContent = `${Math.round(score / total * 100)}%`;
+    next.disabled = false;
+    const nx = nextLesson();
+    if (L.isFinal || (!nx && prog.final)){ next.textContent = "Back to lessons"; }
+    else if (nx){ next.textContent = `Start Lesson ${idx(nx.id) + 1} →`; next.dataset.go = nx.id; }
+    else { next.textContent = "Take the final quiz →"; next.dataset.go = "final"; }
+  }
+  $("#pMain").scrollTop = 0;
+}
+
+$("#pNext").addEventListener("click", () => {
   if (!P) return;
-  const s = P.steps[P.i];
-  if (s.t === "done"){
-    const go = $("#shNext").dataset.go;
-    if (go){ const lf = lastFocus; closeLeg(); lastFocus = lf; openLeg(go); } else closeLeg();
+  if (P.steps[P.i].t === "done"){
+    const go = $("#pNext").dataset.go;
+    if (go){ P = null; openLesson(go); } else closeLesson();
     return;
   }
   P.i = Math.min(P.i + 1, P.steps.length - 1); render();
 });
-$("#shBack").addEventListener("click", () => { if (P && P.i > 0){ P.i--; render(); } });
-$("#shClose").addEventListener("click", closeLeg);
-sheet.addEventListener("click", e => {
-  if (e.target === sheet){ closeLeg(); return; }
+$("#pBack").addEventListener("click", () => { if (P && P.i > 0){ P.i--; render(); } });
+$("#pClose").addEventListener("click", closeLesson);
+player.addEventListener("click", e => {
   const pick = e.target.closest("[data-pick]");
-  if (pick && P && P.ans[P.i] === undefined){ P.ans[P.i] = +pick.dataset.pick; render(); $("#shNext").focus(); return; }
+  if (pick && P && P.ans[P.i] === undefined){ P.ans[P.i] = +pick.dataset.pick; render(); $("#pNext").focus(); return; }
   const d = e.target.closest("#decoder button");
   if (d){
     document.querySelectorAll("#decoder button").forEach(b => b.setAttribute("aria-pressed", b === d ? "true" : "false"));
     const [top, bot] = d.dataset.v.split("/");
-    const fl = bot === "GND" ? "the ground (surface)" : (+bot * 100).toLocaleString() + " ft MSL";
-    $("#decOut").textContent = `${d.dataset.v} → Class B from ${fl} up to ${(+top * 100).toLocaleString()} ft MSL.` + (bot === "GND" ? " This is the core: you need a clearance from the ground up." : ` Below ${(+bot * 100).toLocaleString()} you're under the shelf (200 knot limit).`);
+    const t = (+top * 100).toLocaleString("en-US");
+    $("#decOut").textContent = bot === "GND"
+      ? `Class B from the ground up to ${t} ft MSL.`
+      : `Class B from ${(+bot * 100).toLocaleString("en-US")} ft MSL up to ${t} ft MSL. Below ${(+bot * 100).toLocaleString("en-US")} ft, you're under it.`;
   }
 });
 document.addEventListener("keydown", e => {
   if (!P) return;
-  if (e.key === "Escape"){ closeLeg(); return; }
-  if (e.target.closest && e.target.closest("input")) return;
-  const s = P.steps[P.i];
-  if (e.key === "ArrowRight" && !$("#shNext").disabled && s.t !== "done"){ $("#shNext").click(); }
-  if (e.key === "ArrowLeft" && !$("#shBack").disabled){ $("#shBack").click(); }
-  if (s.t === "q" && P.ans[P.i] === undefined && /^[a-dA-D1-4]$/.test(e.key)){
+  if (e.key === "Escape"){ closeLesson(); return; }
+  const st = P.steps[P.i];
+  if ((e.key === "ArrowRight" || e.key === "Enter") && !$("#pNext").disabled && document.activeElement && !document.activeElement.closest("#decoder, .q-opts")){ if (e.key === "Enter" && document.activeElement.tagName === "BUTTON" && document.activeElement !== $("#pNext")) return; e.preventDefault(); $("#pNext").click(); return; }
+  if (e.key === "ArrowLeft" && !$("#pBack").disabled){ $("#pBack").click(); return; }
+  if (st.t === "q" && P.ans[P.i] === undefined && /^[a-dA-D1-4]$/.test(e.key)){
     const k = /[1-4]/.test(e.key) ? +e.key - 1 : "abcd".indexOf(e.key.toLowerCase());
-    if (k < s.q.o.length){ P.ans[P.i] = k; render(); }
+    if (k < st.q.o.length){ P.ans[P.i] = k; render(); }
   }
   if (e.key === "Tab"){
-    const f = sheet.querySelectorAll("button:not([disabled]):not([hidden]), [href]");
+    const f = [...player.querySelectorAll("button:not([disabled])")].filter(b => b.offsetParent !== null);
     if (!f.length) return;
-    const first = f[0], last = f[f.length - 1];
-    if (e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
-    else if (!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+    if (e.shiftKey && document.activeElement === f[0]){ e.preventDefault(); f[f.length - 1].focus(); }
+    else if (!e.shiftKey && document.activeElement === f[f.length - 1]){ e.preventDefault(); f[0].focus(); }
   }
 });
-document.addEventListener("click", e => {
-  const o = e.target.closest("[data-open]");
-  if (o && !sheet.contains(o)) openLeg(o.dataset.open);
-});
-$("#heroStart").addEventListener("click", () => { const nx = nextLeg(); openLeg(nx ? nx.id : "chkrd"); });
+$("#timeline").addEventListener("click", e => { const b = e.target.closest("[data-lesson]"); if (b && !b.disabled) openLesson(b.dataset.lesson); });
+$("#cta").addEventListener("click", () => openLesson($("#cta").dataset.go || "l1"));
 
-/* ---------- chart lab ---------- */
+/* ---------- practice (chart lab) ---------- */
 const FIELD = 650, CEIL = 10000, VEIL = 30;
 const SHELVES = [ [0,5,0], [5,10,2500], [10,15,3000], [15,20,3500], [20,25,4000], [25,30,6000] ];
 const DZ = { from:7, to:10, top:2500 };
-const W = 720, H = 380, L = 56, R = 16, T = 14, B = 34, MAXD = 35, MAXA = 12500;
-const X = d => L + d * (W - L - R) / MAXD;
-const Y = a => H - B - a * (H - T - B) / MAXA;
-
-function floorAt(d){ const s = SHELVES.find(s => d >= s[0] && d < s[1]); return s ? (s[2] || FIELD) : null; }
+const W = 720, H = 380, Lm = 56, Rm = 16, Tm = 14, Bm = 34, MAXD = 35, MAXA = 12500;
+const X = d => Lm + d * (W - Lm - Rm) / MAXD;
+const Y = a => H - Bm - a * (H - Tm - Bm) / MAXA;
+const floorAt = d => { const s = SHELVES.find(s => d >= s[0] && d < s[1]); return s ? (s[2] || FIELD) : null; };
+const fmt = n => Math.round(n).toLocaleString("en-US");
 
 function drawLab(){
-  const svg = $("#labSvg");
-  let g = "";
-  g += `<rect x="0" y="0" width="${W}" height="${H}" fill="var(--panel)"/>`;
+  let g = `<rect x="0" y="0" width="${W}" height="${H}" fill="var(--panel)"/>`;
   for (let a = 0; a <= 12000; a += 2000){
-    g += `<line x1="${L}" x2="${W - R}" y1="${Y(a)}" y2="${Y(a)}" stroke="var(--panel-line)" stroke-width="1"/>`;
-    g += `<text x="${L - 8}" y="${Y(a) + 4}" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="10" fill="var(--panel-mute)">${a === 0 ? "0" : (a / 1000) + "k"}</text>`;
+    g += `<line x1="${Lm}" x2="${W - Rm}" y1="${Y(a)}" y2="${Y(a)}" stroke="var(--panel-line)"/>`;
+    g += `<text x="${Lm - 8}" y="${Y(a) + 4}" text-anchor="end" ${M} font-size="10" fill="var(--panel-mute)">${a === 0 ? "0" : (a / 1000) + "k"}</text>`;
   }
-  for (let d = 0; d <= 35; d += 5){
-    g += `<text x="${X(d)}" y="${H - B + 16}" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="var(--panel-mute)">${d}</text>`;
-  }
-  g += `<text x="${W - R}" y="${H - 4}" text-anchor="end" font-family="Archivo,sans-serif" font-size="10" fill="var(--panel-mute)">NM from the primary airport</text>`;
-  g += `<text x="${L}" y="${T + 2}" font-family="Archivo,sans-serif" font-size="10" fill="var(--panel-mute)" dy="8" dx="6">ft MSL</text>`;
-  /* Class E above 10k band */
-  g += `<rect x="${L}" y="${Y(MAXA)}" width="${W - L - R}" height="${Y(CEIL) - Y(MAXA)}" fill="var(--c-mag)" fill-opacity=".07"/>`;
-  /* shelves */
+  for (let d = 0; d <= 35; d += 5) g += `<text x="${X(d)}" y="${H - Bm + 16}" text-anchor="middle" ${M} font-size="10" fill="var(--panel-mute)">${d}</text>`;
+  g += `<text x="${W - Rm}" y="${H - 4}" text-anchor="end" ${T} font-size="11" fill="var(--panel-mute)">Nautical miles from the airport</text>`;
+  g += `<text x="${Lm + 6}" y="${Tm + 10}" ${T} font-size="11" fill="var(--panel-mute)">Feet MSL</text>`;
+  g += `<rect x="${Lm}" y="${Y(MAXA)}" width="${W - Lm - Rm}" height="${Y(CEIL) - Y(MAXA)}" fill="#e157b0" fill-opacity=".07"/>`;
   let path = `M ${X(0)} ${Y(FIELD)}`;
   SHELVES.forEach(s => { const f = s[2] || FIELD; path += ` L ${X(s[0])} ${Y(f)} L ${X(s[1])} ${Y(f)}`; });
   path += ` L ${X(VEIL)} ${Y(CEIL)} L ${X(0)} ${Y(CEIL)} Z`;
-  g += `<path d="${path}" fill="var(--b-blue)" fill-opacity=".30" stroke="var(--b-blue)" stroke-width="2"/>`;
+  g += `<path d="${path}" fill="#3d7dff" fill-opacity=".30" stroke="#3d7dff" stroke-width="2"/>`;
   SHELVES.forEach(s => {
-    const f = s[2]; const cx = X((s[0] + s[1]) / 2);
-    g += `<text x="${cx}" y="${Y(CEIL) + 18}" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" font-weight="700" fill="#cfe0ff">100</text>`;
-    g += `<line x1="${cx - 14}" x2="${cx + 14}" y1="${Y(CEIL) + 22}" y2="${Y(CEIL) + 22}" stroke="#cfe0ff"/>`;
-    g += `<text x="${cx}" y="${Y(CEIL) + 35}" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" font-weight="700" fill="#cfe0ff">${f ? f / 100 : "GND"}</text>`;
+    const cx = X((s[0] + s[1]) / 2);
+    g += `<text x="${cx}" y="${Y(CEIL) + 18}" text-anchor="middle" ${M} font-size="11" font-weight="700" fill="#cfe0ff">100</text><line x1="${cx - 14}" x2="${cx + 14}" y1="${Y(CEIL) + 22}" y2="${Y(CEIL) + 22}" stroke="#cfe0ff"/><text x="${cx}" y="${Y(CEIL) + 35}" text-anchor="middle" ${M} font-size="11" font-weight="700" fill="#cfe0ff">${s[2] ? s[2] / 100 : "GND"}</text>`;
   });
-  /* class D */
-  g += `<rect x="${X(DZ.from)}" y="${Y(DZ.top)}" width="${X(DZ.to) - X(DZ.from)}" height="${Y(FIELD) - Y(DZ.top)}" fill="var(--b-blue)" fill-opacity=".12" stroke="var(--c-sk)" stroke-width="1.5" stroke-dasharray="5 4"/>`;
-  g += `<text x="${X((DZ.from + DZ.to) / 2)}" y="${Y(1500)}" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" font-weight="700" fill="var(--c-sk)">D [-25]</text>`;
-  /* veil */
-  g += `<line x1="${X(VEIL)}" x2="${X(VEIL)}" y1="${Y(CEIL)}" y2="${Y(FIELD)}" stroke="var(--c-mag)" stroke-width="1.5" stroke-dasharray="3 4"/>`;
-  g += `<text x="${X(VEIL) + 6}" y="${Y(5200)}" font-family="JetBrains Mono,monospace" font-size="10" fill="#f3a6d3">MODE C</text><text x="${X(VEIL) + 6}" y="${Y(5200) + 13}" font-family="JetBrains Mono,monospace" font-size="10" fill="#f3a6d3">30 NM</text>`;
-  g += `<text x="${X(33)}" y="${Y(11300)}" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="#f3a6d3">CLASS E</text>`;
-  /* ground */
-  g += `<rect x="${L}" y="${Y(FIELD)}" width="${W - L - R}" height="${Y(0) - Y(FIELD)}" fill="#5b4a2e" fill-opacity=".55"/>`;
-  g += `<rect x="${X(0)}" y="${Y(FIELD) - 3}" width="${X(1.2) - X(0)}" height="4" fill="var(--panel-ink)"/>`;
-  g += `<rect x="${X(8.2)}" y="${Y(FIELD) - 3}" width="${X(9) - X(8.2)}" height="4" fill="var(--panel-ink)"/>`;
-  /* plane + guides */
-  g += `<g id="labPlane"><line id="lpV" stroke="var(--c-y)" stroke-dasharray="2 3" stroke-width="1"/><line id="lpH" stroke="var(--c-y)" stroke-dasharray="2 3" stroke-width="1"/><g id="lpG"><circle r="13" fill="var(--c-y)" fill-opacity=".18"/><path d="M-10 0 L8 0 M-2 -7 L3 0 L-2 7 M-9 -3 L-7 0 L-9 3" stroke="var(--c-y)" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g></g>`;
-  svg.innerHTML = g;
-}
-
-function fmt(n){ return Math.round(n).toLocaleString("en-US"); }
-
-function classify(d, a, night){
-  const agl = a - FIELD;
-  const fl = floorAt(d);
-  const out = { d, a, agl, floor: fl };
-  if (d < VEIL && a <= CEIL && fl !== null && a >= fl){ out.cls = "B"; return out; }
-  if (d >= DZ.from && d < DZ.to && a < DZ.top){ out.cls = "D"; return out; }
-  out.cls = agl < 700 ? "G" : "E";
-  return out;
+  g += `<rect x="${X(DZ.from)}" y="${Y(DZ.top)}" width="${X(DZ.to) - X(DZ.from)}" height="${Y(FIELD) - Y(DZ.top)}" fill="#3d7dff" fill-opacity=".12" stroke="#8fc9ff" stroke-width="1.5" stroke-dasharray="5 4"/>`;
+  g += `<text x="${X((DZ.from + DZ.to) / 2)}" y="${Y(1500)}" text-anchor="middle" ${M} font-size="10" font-weight="700" fill="#8fc9ff">Class D</text>`;
+  g += `<line x1="${X(VEIL)}" x2="${X(VEIL)}" y1="${Y(CEIL)}" y2="${Y(FIELD)}" stroke="#e157b0" stroke-width="1.5" stroke-dasharray="3 4"/>`;
+  g += `<text x="${X(VEIL) + 6}" y="${Y(5200)}" ${M} font-size="10" fill="#f3a6d3">30 NM</text><text x="${X(VEIL) + 6}" y="${Y(5200) + 13}" ${M} font-size="10" fill="#f3a6d3">ring</text>`;
+  g += `<text x="${X(33)}" y="${Y(11300)}" text-anchor="middle" ${M} font-size="10" fill="#f3a6d3">Class E</text>`;
+  g += `<rect x="${Lm}" y="${Y(FIELD)}" width="${W - Lm - Rm}" height="${Y(0) - Y(FIELD)}" fill="#5b4a2e" fill-opacity=".55"/>`;
+  g += `<rect x="${X(0)}" y="${Y(FIELD) - 3}" width="${X(1.2) - X(0)}" height="4" fill="var(--panel-ink)"/><rect x="${X(8.2)}" y="${Y(FIELD) - 3}" width="${X(9) - X(8.2)}" height="4" fill="var(--panel-ink)"/>`;
+  g += `<line id="lpV" stroke="#ffe066" stroke-dasharray="2 3"/><line id="lpH" stroke="#ffe066" stroke-dasharray="2 3"/><g id="lpG"><circle r="13" fill="#ffe066" fill-opacity=".18"/><path d="M-10 0 L8 0 M-2 -7 L3 0 L-2 7 M-9 -3 L-7 0 L-9 3" stroke="#ffe066" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>`;
+  $("#labSvg").innerHTML = g;
 }
 
 function updateLab(){
   const d = +$("#dist").value, a = +$("#alt").value, night = $("#night").checked;
-  $("#distOut").textContent = `${d} NM`;
-  $("#altOut").textContent = `${fmt(a)} ft MSL`;
-  const c = classify(d, a, night);
+  $("#distOut").textContent = `${d} NM`; $("#altOut").textContent = `${fmt(a)} ft MSL`;
+  const agl = a - FIELD, fl = floorAt(d);
+  let cls;
+  if (d < VEIL && a <= CEIL && fl !== null && a >= fl) cls = "B";
+  else if (d >= DZ.from && d < DZ.to && a < DZ.top) cls = "D";
+  else cls = agl < 700 ? "G" : "E";
   const px = X(d), py = Y(a);
   $("#lpG").setAttribute("transform", `translate(${px} ${py})`);
   const v = $("#lpV"); v.setAttribute("x1", px); v.setAttribute("x2", px); v.setAttribute("y1", py); v.setAttribute("y2", Y(FIELD));
-  const h = $("#lpH"); h.setAttribute("x1", L); h.setAttribute("x2", px); h.setAttribute("y1", py); h.setAttribute("y2", py);
-  $("#labCoords").textContent = `${d} NM · ${fmt(a)} MSL · ${fmt(c.agl)} AGL`;
+  const h = $("#lpH"); h.setAttribute("x1", Lm); h.setAttribute("x2", px); h.setAttribute("y1", py); h.setAttribute("y2", py);
+  $("#labCoords").textContent = `${d} NM out · ${fmt(a)} ft MSL · ${fmt(agl)} ft above the ground`;
 
-  const inVeil = d < VEIL && a <= CEIL;
-  const under = d < VEIL && a < (c.floor || 0) && c.cls !== "B";
-  const hi = a >= 10000;
-  const rows = [];
-  let title, sub, color, warn = "";
-
-  const xpdr = (inVeil || (hi && c.agl > 2500)) ? "Transponder with altitude reporting + ADS-B Out" + (inVeil ? " (inside the 30 NM veil)" : " (at or above 10,000 MSL)") : "None required by airspace here";
-  let wx;
-  if (c.cls === "B") wx = "3 SM, clear of clouds";
-  else if (hi) wx = "5 SM · 1,000 below · 1,000 above · 1 SM horizontal";
-  else if (c.cls === "G") wx = night ? "3 SM · 500 below · 1,000 above · 2,000 horizontal" : "1 SM, clear of clouds";
-  else wx = "3 SM · 500 below · 1,000 above · 2,000 horizontal";
-
-  let speed;
-  if (hi) speed = "No 250 knot limit above 10,000 MSL";
-  else if (c.cls === "B") speed = "250 KIAS";
-  else if (under || c.cls === "D") speed = "200 KIAS" + (c.cls === "D" ? " (under the shelf, and within 4 NM of the Delta)" : " (beneath the Class B)");
-  else speed = "250 KIAS";
-
-  if (c.cls === "B"){
-    color = "var(--b-blue)"; title = "Class B";
-    sub = c.floor === FIELD ? "Surface core. Bravo from the ground up." : `Shelf ${fmt(c.floor)}–10,000 MSL. You're inside it.`;
-    rows.push(["To be here", "<b>ATC clearance.</b> \"Cleared into the Class Bravo airspace.\""]);
-    rows.push(["Pilot", "Private certificate, or a student with a 61.95 endorsement"]);
-  } else if (c.cls === "D"){
-    color = "var(--c-sk)"; title = "Class D";
-    sub = "Satellite tower under the shelf. Up to, not including, 2,500.";
-    rows.push(["To be here", "Two-way radio contact with the tower before entering"]);
-    rows.push(["Pilot", "No specific certificate"]);
-  } else if (c.cls === "E"){
-    color = "var(--c-mag)"; title = "Class E";
-    sub = hi ? "Above the Bravo ceiling." : under ? `Under the ${fmt(c.floor)} ft shelf. Outside Bravo.` : (d >= VEIL ? "Outside the Bravo and the veil." : "Controlled, no call needed.");
-    rows.push(["To be here", "Nothing for VFR"]);
-    rows.push(["Pilot", "No specific certificate"]);
-  } else {
-    color = "#8a7a52"; title = "Class G";
-    sub = "Below 700 ft AGL, under the Class E.";
-    rows.push(["To be here", "Nothing"]);
-    rows.push(["Pilot", "No specific certificate"]);
-  }
-  rows.push(["Equipment", xpdr]);
-  rows.push(["VFR weather", wx + (night ? " (night)" : "")]);
-  rows.push(["Speed", speed]);
-
-  if (c.cls !== "B" && d < VEIL && a <= CEIL && c.floor !== null && c.floor - a < 500 && c.floor > a){
-    warn = `<b>${fmt(c.floor - a)} ft below the floor.</b> Legal, but tight. Leave a buffer: many instructors teach 500 ft.`;
-  } else if (c.cls === "B" && c.floor !== FIELD && a - c.floor < 300){
-    warn = `<b>Just inside the ${fmt(c.floor)} ft floor.</b> Without a clearance, this is a Class B bust. Descend.`;
-  } else if (c.cls === "D"){
-    warn = `Climb past 2,400 here and you're in the Bravo. Call approach first.`;
-  } else if (hi && a < 10500){
-    warn = `Above 3,000 AGL, VFR cruising altitudes are odd thousands +500 eastbound (000°–179°) and even thousands +500 westbound. 10,500 works westbound.`;
-  }
-
-  const badge = $("#roBadge"); badge.textContent = c.cls; badge.style.background = color;
+  const inRing = d < VEIL && a <= CEIL, hi = a >= 10000, under = d < VEIL && fl !== null && a < fl && cls !== "B";
+  const gear = inRing ? "Transponder + ADS-B Out (inside the 30 NM ring)" : (hi && agl > 2500) ? "Transponder + ADS-B Out (10,000 ft and up)" : "None required here";
+  const wx = cls === "B" ? "3 miles. Stay out of clouds." : hi ? "5 miles. 1,000 ft above and below clouds, 1 mile to the side." : (cls === "G" && !night) ? "1 mile. Stay out of clouds." : "3 miles. 1,000 ft above clouds, 500 below, 2,000 to the side.";
+  const speed = hi ? "No 250-knot limit above 10,000 ft" : cls === "B" ? "250 knots" : (under || cls === "D") ? "200 knots" : "250 knots";
+  let color, title, sub, permit, pilot;
+  if (cls === "B"){ color = "#3d7dff"; title = "Class B"; sub = fl === FIELD ? "Near the airport, Class B starts at the ground." : `You're inside the layer that starts at ${fmt(fl)} ft.`; permit = "<b>Clearance from ATC</b>"; pilot = "Private pilot, or a student with a sign-off"; }
+  else if (cls === "D"){ color = "#2f8fd8"; title = "Class D"; sub = "Around the small towered airport, under the Class B layer."; permit = "Talk to the tower first"; pilot = "Any"; }
+  else if (cls === "E"){ color = "#c42f8f"; title = "Class E"; sub = hi ? "Above the top of Class B." : under ? `Under the layer that starts at ${fmt(fl)} ft. Outside Class B.` : d >= VEIL ? "Outside Class B and the 30 NM ring." : "Controlled, but no call needed."; permit = "None needed"; pilot = "Any"; }
+  else { color = "#a5873a"; title = "Class G"; sub = "Less than 700 ft above the ground."; permit = "None needed"; pilot = "Any"; }
+  const rows = [["Permission", permit], ["Pilot", pilot], ["Equipment", gear], ["Weather", wx + (night ? " (night)" : "")], ["Speed", speed]];
+  let warn = "";
+  if (cls !== "B" && under && fl - a < 500) warn = `<b>Only ${fmt(fl - a)} ft below Class B.</b> That's legal, but leave more room. Many instructors teach 500 ft.`;
+  else if (cls === "B" && fl !== FIELD && a - fl < 300) warn = `<b>Just inside Class B.</b> Without a clearance, descend below ${fmt(fl)} ft.`;
+  else if (cls === "D") warn = "Climb above 2,400 ft here and you enter Class B. Call Approach first.";
+  const b = $("#roBadge"); b.textContent = cls; b.style.background = color;
   $("#roTitle").textContent = title; $("#roSub").textContent = sub;
   $("#roList").innerHTML = rows.map(r => `<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join("");
   const w = $("#roWarn"); w.hidden = !warn; w.innerHTML = warn;
-  document.querySelectorAll("#presets .chip").forEach(b => b.setAttribute("aria-pressed", (+b.dataset.d === d && +b.dataset.a === a) ? "true" : "false"));
+  document.querySelectorAll("#presets .chip").forEach(c => c.setAttribute("aria-pressed", (+c.dataset.d === d && +c.dataset.a === a) ? "true" : "false"));
 }
-
 drawLab();
 ["dist","alt","night"].forEach(id => $("#" + id).addEventListener("input", updateLab));
-$("#presets").addEventListener("click", e => {
-  const b = e.target.closest(".chip"); if (!b) return;
-  $("#dist").value = b.dataset.d; $("#alt").value = b.dataset.a; updateLab();
-});
+$("#presets").addEventListener("click", e => { const c = e.target.closest(".chip"); if (!c) return; $("#dist").value = c.dataset.d; $("#alt").value = c.dataset.a; updateLab(); });
 updateLab();
 
-/* ---------- boot ---------- */
-renderBoard();
-/* ---------- kneeboard ---------- */
+/* ---------- cheat sheet ---------- */
 const KB = {
-  A:{ c:"#6b7790", rng:"18,000 MSL → FL600", sym:"Not on VFR charts", sw:"", enter:"IFR only", pilot:"Instrument rating", gear:"Transponder + ADS-B Out", wx:"IFR only" },
-  B:{ c:"var(--b-blue)", rng:"SFC → 10,000 MSL", sym:"Solid blue · 100/40", sw:"background:var(--b-blue)", enter:"ATC clearance", pilot:"Private, or endorsed student", gear:"Radio · Mode C · ADS-B Out", wx:"3 SM · clear of clouds" },
-  C:{ c:"var(--c-mag)", rng:"SFC → 4,000 AGL", sym:"Solid magenta · 5 + 10 NM", sw:"background:var(--c-mag)", enter:"Radio contact", pilot:"Any", gear:"Radio · Mode C · ADS-B Out", wx:"3 SM · 500 / 1,000 / 2,000" },
-  D:{ c:"#2f8fd8", rng:"SFC → 2,500 AGL", sym:"Dashed blue · [25]", sw:"background:repeating-linear-gradient(90deg,var(--b-blue) 0 7px,transparent 7px 11px)", enter:"Radio contact with tower", pilot:"Any", gear:"Two-way radio", wx:"3 SM · 500 / 1,000 / 2,000" },
-  E:{ c:"#a8458a", rng:"700 / 1,200 AGL → 17,999 MSL", sym:"Magenta or blue vignette", sw:"background:linear-gradient(90deg,var(--c-mag),transparent)", enter:"Nothing", pilot:"Any", gear:"Mode C + ADS-B at 10,000+", wx:"3-152 · 5 SM above 10k" },
-  G:{ c:"#8a7a52", rng:"SFC → 700 / 1,200 AGL", sym:"Under Class E", sw:"", enter:"Nothing", pilot:"Any", gear:"None", wx:"Day: 1 SM · clear of clouds" }
+  A:{ c:"#6b7790", rng:"18,000 ft MSL and up", sym:"Not drawn on VFR charts", sw:"", enter:"Not allowed VFR", pilot:"Instrument rating", gear:"Transponder + ADS-B Out", wx:"IFR only" },
+  B:{ c:"#3d7dff", rng:"Ground to 10,000 ft MSL", sym:"Solid blue line", sw:"background:#3d7dff", enter:"Clearance from ATC", pilot:"Private pilot, or student with sign-off", gear:"Radio, transponder, ADS-B Out", wx:"3 miles, out of clouds" },
+  C:{ c:"#c42f8f", rng:"Ground to 4,000 ft above the airport", sym:"Solid magenta line", sw:"background:#e157b0", enter:"Talk to ATC first", pilot:"Any", gear:"Radio, transponder, ADS-B Out", wx:"3 miles · 1,000 above · 500 below · 2,000 side" },
+  D:{ c:"#2f8fd8", rng:"Ground to 2,500 ft above the airport", sym:"Dashed blue line", sw:"background:repeating-linear-gradient(90deg,#5b8cff 0 7px,transparent 7px 11px)", enter:"Talk to the tower first", pilot:"Any", gear:"Radio", wx:"3 miles · 1,000 above · 500 below · 2,000 side" },
+  E:{ c:"#a8458a", rng:"Usually from 700 or 1,200 ft above the ground", sym:"Faded magenta or blue band", sw:"background:linear-gradient(90deg,#e157b0,transparent)", enter:"Nothing", pilot:"Any", gear:"Transponder + ADS-B at 10,000 ft and up", wx:"3-152 below 10,000 ft · 5 miles above" },
+  G:{ c:"#a5873a", rng:"Ground up to where Class E starts", sym:"Uncontrolled", sw:"", enter:"Nothing", pilot:"Any", gear:"None", wx:"Day: 1 mile, out of clouds" }
 };
 const kbTabs = $("#kbTabs");
 kbTabs.innerHTML = Object.keys(KB).map(k => `<button type="button" role="tab" data-kb="${k}" aria-selected="false">${k}</button>`).join("") + `<button type="button" role="tab" class="wide" data-kb="SPD" aria-selected="false">Speed</button>`;
 function showKb(k){
   kbTabs.querySelectorAll("button").forEach(b => b.setAttribute("aria-selected", b.dataset.kb === k ? "true" : "false"));
   const card = $("#kbCard");
-  if (k === "SPD"){
-    card.innerHTML = `<div class="spd"><div><b>250 kt</b><span>Below 10,000 MSL</span></div><div><b>200 kt</b><span>≤2,500 AGL within 4 NM of a C or D airport</span></div><div><b>200 kt</b><span>Under a Class B shelf</span></div><div><b>1,000 &amp; 3</b><span>Ceiling + visibility to use a surface area</span></div></div>`;
-    return;
-  }
+  if (k === "SPD"){ card.innerHTML = `<div class="spd"><div><b>250 kt</b><span>Below 10,000 ft MSL</span></div><div><b>200 kt</b><span>Near a Class C or D airport (within 4 NM, at or below 2,500 ft above ground)</span></div><div><b>200 kt</b><span>Under a Class B layer</span></div><div><b>1,000 &amp; 3</b><span>Ceiling and visibility to take off or land VFR at a controlled airport</span></div></div>`; return; }
   const d = KB[k];
   card.innerHTML = `<div class="kb-hero"><div class="L" style="background:${d.c}">${k}</div><div><div class="rng">${d.rng}</div><div class="sym">${d.sw ? `<span class="sw" style="${d.sw}"></span>` : ""}${d.sym}</div></div></div>
-    <dl class="kb-rows"><div><dt>To enter</dt><dd>${d.enter}</dd></div><div><dt>Pilot</dt><dd>${d.pilot}</dd></div><div><dt>Equipment</dt><dd>${d.gear}</dd></div><div><dt>VFR weather</dt><dd>${d.wx}</dd></div></dl>`;
+    <dl class="kb-rows"><div><dt>To enter</dt><dd>${d.enter}</dd></div><div><dt>Pilot</dt><dd>${d.pilot}</dd></div><div><dt>Equipment</dt><dd>${d.gear}</dd></div><div><dt>Weather</dt><dd>${d.wx}</dd></div></dl>`;
 }
 kbTabs.addEventListener("click", e => { const b = e.target.closest("[data-kb]"); if (b) showKb(b.dataset.kb); });
 showKb("B");
 
 /* ---------- screens ---------- */
-const SCREENS = ["home","legs","lab","kneeboard","career","sources"];
+const SCREENS = ["home","practice","sheet","path"];
 function show(name){
   document.querySelectorAll("section[data-screen]").forEach(s => { s.hidden = s.dataset.screen !== name; });
-  document.body.dataset.screen = name;
   document.querySelectorAll(".dock a").forEach(a => { if (a.dataset.tab === name) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
   window.scrollTo(0, 0);
 }
 function route(){
   const h = (location.hash || "").slice(1);
-  if (h === "chkrd" || LEGS.some(l => l.id === h)){ show("legs"); if (!P) openLeg(h); return; }
+  if ((h === "final" && finalOpen()) || (LESSONS.some(l => l.id === h) && lessonOpen(h))){ show("home"); if (!P) openLesson(h); return; }
   show(SCREENS.includes(h) ? h : "home");
 }
 window.addEventListener("hashchange", route);
+renderHome();
 route();
 })();
 </script>

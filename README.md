@@ -6,17 +6,17 @@ It's a single static page (`index.html`) with no build step. Deployed on Vercel 
 
 ## What's inside
 
-- **Six legs plus a checkride.** Each leg is a few one-idea cards followed by a short quiz. Every answer cites the rule behind it.
-  1. **LAYRS**: airspace classes A through G
-  2. **BRAVO**: Class B rules (clearance, certificate, equipment, Mode C veil, speed)
-  3. **DCODE**: reading a Class B chart (fractions, DME arcs, radials, frequencies), using the Detroit chart
-  4. **VSBLE**: VFR weather minimums and speed limits
-  5. **NOFLY**: special use airspace, TFRs, military training routes
-  6. **DSNDV**: SIDs and STARs, "climb via" and "descend via"
-  7. **CHKRD**: 15 random questions from all legs, 70% to pass
-- **Chart lab**: drag an airplane around a Class B side view and see which airspace you're in and what it requires.
-- **Kneeboard**: every airspace class on one table.
-- **Career route**: FAA hour minimums from private pilot to ATP.
+- **Lessons** (home): six short lessons that unlock in order, then a final quiz. Each lesson is full screen, one idea per screen, in plain beginner language, with a quick check at the end.
+  1. What airspace is
+  2. Class B: the busiest airports
+  3. Reading a Class B chart (uses the Detroit chart)
+  4. Weather you need to fly
+  5. Areas to avoid
+  6. How airliners arrive and depart (SIDs and STARs)
+  7. Final quiz: 12 random questions, 70% to pass
+- **Practice**: drag an airplane around a Class B side view and see which airspace you're in. Unlocks after Lesson 3.
+- **Cheat sheet**: one airspace class at a time. Unlocks after Lesson 1.
+- **Path**: the steps from student to airline pilot.
 
 Progress is saved in the browser's local storage on each device.
 

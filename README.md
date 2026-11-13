@@ -6,7 +6,8 @@ It's a single static page (`index.html`) with no build step. Deployed on Vercel 
 
 ## What's inside
 
-- **Lessons** (home): six short lessons that unlock in order, then a final quiz. Each lesson is full screen, one idea per screen, in plain beginner language, with a quick check at the end.
+- **Home**: a landing page on a live, animated blue sky (drifting clouds, a plane with a contrail) with a glass dashboard showing progress and the next lesson.
+- **Lessons**: six short lessons that unlock in order, then a final quiz. Each lesson is full screen, one idea per screen, in plain beginner language, with a quick check at the end.
   1. What airspace is
   2. Class B: the busiest airports
   3. Reading a Class B chart (uses the Detroit chart)

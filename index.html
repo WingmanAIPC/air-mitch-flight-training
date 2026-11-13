@@ -15,31 +15,17 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Fraunces:opsz,wght,SOFT@9..144,300..900,0..100&family=JetBrains+Mono:wght@400;500;700&display=swap">
 <style>
-/* Layout: an app with one screen at a time (Lessons, Practice, Cheat sheet, Path) and a bottom dock. Lessons open full screen, one idea per screen, with a Next button. */
+/* Layout: a landing page on a live, animated blue sky (clouds, a plane, a glass dashboard), then one screen at a time (Lessons, Practice, Cheat sheet, Path). Lessons open full screen, one idea per screen. Light theme only: blue sky, white clouds. */
 :root{
   --bg:#f4f8fb; --sky:#d6e8f2; --sky-deep:#a8cde2; --surface:#ffffff; --ink:#0c1324; --ink-soft:#4a5870; --line:#d3dfe8;
   --cobalt:#1236d4; --cobalt-ink:#ffffff; --cobalt-soft:#e2e8ff; --zip:#ff4f1a;
   --ok:#14965a; --bad:#d63a3a; --warn:#e89a10;
   --b-blue:#2f6bff; --c-mag:#c42f8f; --g-sand:#a5873a; --fig-cloud:#d5e0ea;
   --panel:#0a0d14; --panel-2:#121826; --panel-3:#1a2131; --panel-line:#283247; --panel-ink:#eef2f9; --panel-mute:#8f9bb1;
-  --cloud-op:.9;
+  color-scheme:light;
   --f-display:"Fraunces","Iowan Old Style",Georgia,serif;
   --f-ui:"Archivo","Helvetica Neue",Helvetica,Arial,sans-serif;
   --f-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
-}
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --bg:#070b16; --sky:#081024; --sky-deep:#0e1834; --surface:#0e1629; --ink:#e9eefa; --ink-soft:#9eabc5; --line:#1f2b46;
-    --cobalt:#8199ff; --cobalt-ink:#060a1a; --cobalt-soft:#16224a; --zip:#ff6a3a;
-    --ok:#3ccf83; --bad:#ff6b6b; --b-blue:#5b8cff; --c-mag:#e157b0; --g-sand:#c9a95a; --fig-cloud:#c3cee0;
-    --cloud-op:.12; color-scheme:dark;
-  }
-}
-:root[data-theme="dark"]{
-  --bg:#070b16; --sky:#081024; --sky-deep:#0e1834; --surface:#0e1629; --ink:#e9eefa; --ink-soft:#9eabc5; --line:#1f2b46;
-  --cobalt:#8199ff; --cobalt-ink:#060a1a; --cobalt-soft:#16224a; --zip:#ff6a3a;
-  --ok:#3ccf83; --bad:#ff6b6b; --b-blue:#5b8cff; --c-mag:#e157b0; --g-sand:#c9a95a; --fig-cloud:#c3cee0;
-  --cloud-op:.12; color-scheme:dark;
 }
 *{box-sizing:border-box}
 html,body{margin:0}
@@ -57,10 +43,8 @@ button{font:inherit;color:inherit}
 .lbl{font-weight:800;font-size:11px;letter-spacing:.14em;text-transform:uppercase}
 .mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
 
-/* clouds */
-.sky{position:relative;isolation:isolate;background:radial-gradient(70% 60% at 85% 0%,var(--sky-deep),transparent 70%),radial-gradient(60% 70% at 0% 100%,var(--sky-deep),transparent 70%),var(--sky)}
-.sky::before{content:"";position:absolute;inset:0;z-index:-1;opacity:var(--cloud-op);pointer-events:none;background-size:700px 700px;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='700' height='700'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.0055' numOctaves='5' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 2.1 -0.82'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+/* sky (smooth gradient, no tiles) */
+.sky{position:relative;background:linear-gradient(180deg,#c3e1f4 0%,#e4f2fb 45%,var(--bg) 100%)}
 
 /* top bar */
 .top{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
@@ -108,7 +92,7 @@ button{font:inherit;color:inherit}
 
 /* dock */
 .dock{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:55;display:flex;gap:4px;padding:6px;border-radius:22px;background:var(--panel);border:1px solid var(--panel-line);box-shadow:0 18px 40px -16px rgba(0,0,0,.55);max-width:calc(100% - 24px)}
-.dock a{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:84px;padding:9px 10px 8px;border-radius:16px;color:var(--panel-mute);text-decoration:none;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.dock a{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:76px;padding:9px 10px 8px;border-radius:16px;color:var(--panel-mute);text-decoration:none;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
 .dock a svg{width:20px;height:20px}
 .dock a:hover{color:var(--panel-ink)}
 .dock a[aria-current="page"]{background:var(--panel-3);color:var(--panel-ink)}
@@ -258,6 +242,68 @@ input[type=range]{width:100%;accent-color:#8fc9ff;margin-top:8px}
 .miss b{display:block;color:var(--ok);font-weight:700}
 .unlock{display:inline-flex;align-items:center;gap:8px;margin:6px 8px 0 0;font-size:14px;font-weight:700;color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,transparent);border-radius:999px;padding:6px 12px}
 
+
+/* ===== landing ===== */
+.landing{position:relative;overflow:hidden;isolation:isolate;min-height:calc(100svh - 64px);display:flex;align-items:center;padding-block:clamp(36px,7vh,80px) clamp(130px,16vh,150px);
+  background:linear-gradient(180deg,#4f9ee0 0%,#7fbcec 34%,#b8dcf5 68%,#e6f3fb 100%)}
+.skycv{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;z-index:0}
+.sun{position:absolute;top:-30vmax;right:-22vmax;width:80vmax;height:80vmax;border-radius:50%;pointer-events:none;z-index:0;
+  background:radial-gradient(circle,rgba(255,252,236,.85) 0%,rgba(255,250,228,.35) 22%,rgba(255,255,255,0) 58%);animation:sunPulse 9s ease-in-out infinite alternate}
+@keyframes sunPulse{from{opacity:.85;transform:scale(1)}to{opacity:1;transform:scale(1.04)}}
+.land-grid{position:relative;z-index:2;width:100%;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,5vw,80px);align-items:center}
+@media (max-width:900px){.land-grid{grid-template-columns:1fr}}
+.land-kick{display:inline-flex;align-items:center;gap:10px;color:#fff;background:rgba(18,54,212,.9);padding:7px 12px;border-radius:999px;font-weight:800;font-size:11px;letter-spacing:.16em;text-transform:uppercase}
+.land-kick i{width:6px;height:6px;border-radius:50%;background:#ffe066;box-shadow:0 0 0 0 rgba(255,224,102,.8);animation:ping 2.2s ease-out infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(255,224,102,.7)}100%{box-shadow:0 0 0 10px rgba(255,224,102,0)}}
+.land-mark{font-family:var(--f-display);font-weight:660;font-variation-settings:"SOFT" 100,"opsz" 144;color:var(--cobalt);font-size:clamp(76px,13.5vw,180px);line-height:.86;letter-spacing:-.03em;margin:18px 0 18px;text-shadow:0 2px 30px rgba(255,255,255,.35)}
+.land-mark .wrd{display:inline-block;white-space:nowrap}
+.ch{display:inline-block;animation:chIn 1.15s cubic-bezier(.2,.75,.15,1) both;animation-delay:calc(var(--i) * 65ms + 150ms)}
+@keyframes chIn{from{opacity:0;transform:translateY(.42em) rotate(7deg);filter:blur(14px)}to{opacity:1;transform:none;filter:blur(0)}}
+.land-sub{font-size:clamp(19px,2.3vw,24px);line-height:1.45;color:#0d2147;max-width:30ch;margin:0 0 30px;font-weight:500}
+.wd{display:inline-block;animation:wdIn .9s cubic-bezier(.2,.75,.15,1) both;animation-delay:calc(var(--i) * 45ms + 750ms)}
+@keyframes wdIn{from{opacity:0;transform:translateY(16px);filter:blur(8px)}to{opacity:1;transform:none;filter:blur(0)}}
+.rise{animation:wdIn 1s cubic-bezier(.2,.75,.15,1) both;animation-delay:var(--d,1.2s)}
+.land-cta{display:flex;flex-wrap:wrap;gap:12px}
+@media (max-width:480px){.land-cta .btn{flex:1 1 100%}.land-mark{margin:14px 0 14px}.land-sub{margin-bottom:24px}}
+.btn.glass{background:rgba(255,255,255,.55);color:#0d2147;border:1px solid rgba(255,255,255,.85);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.btn.primary.big{padding:18px 30px;font-size:15px;box-shadow:0 18px 40px -18px rgba(18,54,212,.8)}
+.btn .arr{display:inline-block;transition:transform .2s ease}
+.btn:hover .arr{transform:translateX(4px)}
+
+.glass{background:rgba(255,255,255,.52);border:1px solid rgba(255,255,255,.8);backdrop-filter:blur(20px) saturate(1.5);-webkit-backdrop-filter:blur(20px) saturate(1.5);box-shadow:0 40px 80px -40px rgba(16,58,120,.45),inset 0 1px 0 rgba(255,255,255,.9)}
+.dash{border-radius:28px;padding:22px;display:grid;gap:14px;color:var(--ink)}
+.dash-top{display:flex;align-items:center;gap:16px}
+.ring{width:78px;height:78px;flex:none;position:relative}
+.ring svg{width:78px;height:78px;transform:rotate(-90deg)}
+.ring .trk{stroke:rgba(18,54,212,.14)}
+.ring .val{stroke:var(--cobalt);stroke-linecap:round;transition:stroke-dashoffset 1.2s cubic-bezier(.2,.75,.15,1) .9s}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--f-mono);font-size:17px;color:var(--cobalt)}
+.dash-top .lbl{color:var(--ink-soft)}
+.dash-top strong{display:block;font-family:var(--f-display);font-variation-settings:"SOFT" 100;font-weight:650;font-size:24px;line-height:1.15;margin-top:2px}
+.dash-top small{display:block;color:var(--ink-soft);font-size:14px;margin-top:2px}
+.next-card{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 14px;text-align:left;border:0;cursor:pointer;width:100%;padding:16px 18px;border-radius:20px;background:var(--cobalt);color:#fff;box-shadow:0 20px 40px -24px rgba(18,54,212,.9);transition:transform .2s ease}
+.next-card:hover{transform:translateY(-2px)}
+.next-card .lbl{color:rgba(255,255,255,.75);grid-column:1}
+.next-card b{grid-column:1;font-size:19px;line-height:1.25}
+.next-card small{grid-column:1;color:rgba(255,255,255,.8);font-size:13px}
+.next-card .go{grid-column:2;grid-row:1 / span 3;width:46px;height:46px;border-radius:50%;background:#fff;color:var(--cobalt);display:grid;place-items:center;font-size:20px;font-weight:800}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tile{display:flex;flex-direction:column;gap:6px;padding:14px 12px;border-radius:18px;background:rgba(255,255,255,.62);border:1px solid rgba(255,255,255,.9);text-decoration:none;color:var(--ink);transition:transform .2s ease,background .2s ease;min-width:0}
+.tile:hover{transform:translateY(-2px);background:rgba(255,255,255,.85)}
+.tile svg{width:22px;height:22px;color:var(--cobalt)}
+.tile b{font-size:14px}
+.tile small{font-size:11.5px;color:var(--ink-soft);line-height:1.3}
+.tile.locked svg{color:var(--ink-soft)}
+.dash-foot{font-size:12px;color:var(--ink-soft);text-align:center}
+@media (max-width:420px){.tiles{grid-template-columns:repeat(3,1fr);gap:8px}.tile{padding:12px 9px}.tile small{display:none}}
+.scroll-cue{position:absolute;left:50%;bottom:calc(104px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:2;width:22px;height:34px;border-radius:12px;border:2px solid rgba(13,33,71,.35);display:none}
+body[data-screen="home"] .top{background:rgba(255,255,255,.28);border-bottom-color:rgba(255,255,255,.45)}
+body[data-screen="home"]::before{background:#4f9ee0}
+@media (min-width:900px){
+  .landing{min-height:calc(100svh - 66px);padding-block:clamp(40px,8vh,90px)}
+}
+@media (prefers-reduced-motion: reduce){.ch,.wd,.rise{animation:none}.sun{animation:none}}
+
 /* ===== device tuning ===== */
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{-webkit-tap-highlight-color:transparent}
@@ -308,19 +354,44 @@ button,a,input,label{touch-action:manipulation}
 <header class="top">
   <div class="wrap">
     <a class="brand" href="#home">Air Mitch</a>
-    <span class="pill" id="topProgress">0 / 6 lessons</span>
+    <a class="pill" href="#lessons" id="topProgress" style="text-decoration:none">0 / 6 lessons</a>
   </div>
 </header>
 
 <main>
-  <section class="screen sky" data-screen="home" aria-labelledby="h-title">
-    <div class="wrap home-grid">
-      <div class="home-hero">
-        <div class="lbl kick">"Flight Training"</div>
-        <h1 class="wordmark" id="h-title">Air Mitch</h1>
-        <p class="lead">Learn U.S. airspace for the private pilot written test. One short lesson at a time.</p>
-        <button class="btn primary block" type="button" id="cta">Start Lesson 1</button>
+  <section class="landing" data-screen="home" aria-labelledby="h-title">
+    <canvas class="skycv" id="skyCanvas" aria-hidden="true"></canvas>
+    <div class="sun" aria-hidden="true"></div>
+    <div class="wrap land-grid">
+      <div>
+        <span class="land-kick rise" style="--d:.05s"><i></i>"Flight Training"</span>
+        <h1 class="land-mark" id="h-title" aria-label="Air Mitch"><span class="wrd" aria-hidden="true"><span class="ch" style="--i:0">A</span><span class="ch" style="--i:1">i</span><span class="ch" style="--i:2">r</span></span> <span class="wrd" aria-hidden="true"><span class="ch" style="--i:3">M</span><span class="ch" style="--i:4">i</span><span class="ch" style="--i:5">t</span><span class="ch" style="--i:6">c</span><span class="ch" style="--i:7">h</span></span></h1>
+        <p class="land-sub" data-split>Learn U.S. airspace for the private pilot written test, one short lesson at a time.</p>
+        <div class="land-cta rise" style="--d:1.25s">
+          <button class="btn primary big" type="button" id="heroGo"><span id="heroGoTxt">Start training</span> <span class="arr">→</span></button>
+          <a class="btn glass" href="#lessons">All lessons</a>
+        </div>
       </div>
+      <aside class="dash glass rise" style="--d:1.05s" aria-label="Your training">
+        <div class="dash-top">
+          <div class="ring" aria-hidden="true"><svg viewBox="0 0 78 78"><circle class="trk" cx="39" cy="39" r="33" fill="none" stroke-width="8"/><circle class="val" id="ringVal" cx="39" cy="39" r="33" fill="none" stroke-width="8" stroke-dasharray="207.35" stroke-dashoffset="207.35"/></svg><b id="ringTxt">0/6</b></div>
+          <div><div class="lbl">Your training</div><strong id="dashTitle">Ready for takeoff</strong><small id="dashSub">6 lessons · about 40 minutes</small></div>
+        </div>
+        <button class="next-card" type="button" id="dashNext"><span class="lbl">Up next</span><b id="dashNextTitle">Lesson 1 · What airspace is</b><small id="dashNextMeta">6 min · 11 screens + 4 questions</small><span class="go" aria-hidden="true">→</span></button>
+        <div class="tiles">
+          <a class="tile" href="#practice" id="tilePractice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg><b>Practice</b><small>After Lesson 3</small></a>
+          <a class="tile" href="#sheet" id="tileSheet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2.5h6V4M8.5 10h7M8.5 14h7M8.5 18h4"/></svg><b>Cheat sheet</b><small>After Lesson 1</small></a>
+          <a class="tile" href="#path"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 20h4v-4h4v-4h4V8h4V4"/></svg><b>Your path</b><small>Student to airline</small></a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="screen sky" data-screen="lessons" aria-labelledby="lessons-h" hidden>
+    <div class="wrap narrow">
+      <div class="lbl kick">"Lessons"</div>
+      <h2 class="h2" id="lessons-h">Six lessons, in order</h2>
+      <button class="btn primary block" type="button" id="cta">Start Lesson 1</button>
       <ol class="tl" id="timeline" aria-label="Lessons"></ol>
     </div>
   </section>
@@ -411,7 +482,8 @@ button,a,input,label{touch-action:manipulation}
 </main>
 
 <nav class="dock" aria-label="Main">
-  <a href="#home" data-tab="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 9 7l6 10 4-12"/><circle cx="5" cy="19" r="1.6" fill="currentColor"/><circle cx="19" cy="5" r="1.6" fill="currentColor"/></svg>Lessons</a>
+  <a href="#home" data-tab="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z"/></svg>Home</a>
+  <a href="#lessons" data-tab="lessons"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 9 7l6 10 4-12"/><circle cx="5" cy="19" r="1.6" fill="currentColor"/><circle cx="19" cy="5" r="1.6" fill="currentColor"/></svg>Lessons</a>
   <a href="#practice" data-tab="practice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>Practice<svg class="lk" data-lk="practice" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></a>
   <a href="#sheet" data-tab="sheet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2.5h6V4M8.5 10h7M8.5 14h7M8.5 18h4"/></svg>Cheat sheet<svg class="lk" data-lk="sheet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></a>
   <a href="#path" data-tab="path"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h4v-4h4v-4h4V8h4V4"/></svg>Path</a>
@@ -663,6 +735,23 @@ function renderHome(){
     document.querySelectorAll(`[data-tool="${t}"]`).forEach(e => e.hidden = !open);
     document.querySelectorAll(`[data-lk="${t}"]`).forEach(e => e.style.display = open ? "none" : "");
   });
+  renderDash();
+}
+function renderDash(){
+  const n = doneCount(), nx = nextLesson(), fo = finalOpen(), fd = !!prog.final;
+  const C = 207.35;
+  $("#ringVal").style.strokeDashoffset = String(C - C * n / 6);
+  $("#ringTxt").textContent = `${n}/6`;
+  $("#dashTitle").textContent = n === 0 ? "Ready for takeoff" : fd ? "Training complete" : nx ? `${n} of 6 lessons done` : "All lessons done";
+  $("#dashSub").textContent = n === 0 ? "6 lessons · about 40 minutes" : fd ? `Final quiz passed · ${prog.final.score} of ${prog.final.total}` : nx ? "Pick up where you left off" : "The final quiz is unlocked";
+  const nextBtn = $("#dashNext");
+  if (nx){ const i = idx(nx.id); $("#dashNextTitle").textContent = `Lesson ${i + 1} · ${nx.title}`; $("#dashNextMeta").textContent = `${nx.mins} min · ${nx.screens.length} screens + ${nx.quiz.length} questions`; nextBtn.dataset.go = nx.id; }
+  else if (!fd){ $("#dashNextTitle").textContent = "Final quiz"; $("#dashNextMeta").textContent = "12 questions · 70% to pass"; nextBtn.dataset.go = "final"; }
+  else { $("#dashNextTitle").textContent = "Review Lesson 1"; $("#dashNextMeta").textContent = "Go back over any lesson"; nextBtn.dataset.go = "l1"; }
+  $("#heroGoTxt").textContent = n === 0 ? "Start training" : nx ? `Continue Lesson ${idx(nx.id) + 1}` : fd ? "Review lessons" : "Take the final quiz";
+  const tp = $("#tilePractice"), ts = $("#tileSheet");
+  tp.classList.toggle("locked", !toolOpen("practice")); tp.querySelector("small").textContent = toolOpen("practice") ? "Can I fly here?" : "After Lesson 3";
+  ts.classList.toggle("locked", !toolOpen("sheet")); ts.querySelector("small").textContent = toolOpen("sheet") ? "Every class, one card" : "After Lesson 1";
 }
 
 /* ---------- full-screen player ---------- */
@@ -692,8 +781,8 @@ function openLesson(id){
 }
 function closeLesson(){
   player.hidden = true; document.body.classList.remove("locked"); P = null;
-  if (location.hash && location.hash !== "#home") history.replaceState(null, "", "#home");
-  show("home"); renderHome();
+  history.replaceState(null, "", "#" + curScreen);
+  show(curScreen); renderHome();
   if (lastFocus && lastFocus.focus) lastFocus.focus();
 }
 
@@ -931,17 +1020,140 @@ function showKb(k){
 kbTabs.addEventListener("click", e => { const b = e.target.closest("[data-kb]"); if (b) showKb(b.dataset.kb); });
 showKb("B");
 
+/* ---------- animated sky ---------- */
+const Sky = (() => {
+  const cv = $("#skyCanvas"), sec = cv.parentElement, ctx = cv.getContext("2d");
+  const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let w = 0, h = 0, dpr = 1, layers = [], plane = null, nextPlane = 0, raf = 0, last = 0, on = false, px = 0, tpx = 0, py = 0, tpy = 0;
+  function rng(seed){ return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  const R = rng(20261113);
+  function puff(c, x, y, r, a){ const g = c.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, `rgba(255,255,255,${a})`); g.addColorStop(.5, `rgba(255,255,255,${a * .85})`); g.addColorStop(1, "rgba(255,255,255,0)"); c.fillStyle = g; c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.fill(); }
+  function sprite(cw, ch){
+    const o = document.createElement("canvas"); o.width = Math.ceil(cw * dpr); o.height = Math.ceil(ch * dpr);
+    const c = o.getContext("2d"); c.scale(dpr, dpr);
+    const n = 16 + Math.floor(R() * 10);
+    for (let i = 0; i < n; i++){
+      const u = R(), x = cw * (.12 + .76 * u), edge = 1 - Math.abs(u - .5) * 1.25;
+      const r = ch * (.16 + .2 * R()) * (.55 + .45 * edge);
+      const y = ch * .64 - R() * ch * .32 * edge - r * .15;
+      puff(c, x, y, r, .95);
+    }
+    for (let i = 0; i < 7; i++) puff(c, cw * (.16 + .68 * i / 6), ch * .68, ch * .15, .8);
+    c.globalCompositeOperation = "source-atop";
+    const g = c.createLinearGradient(0, ch * .25, 0, ch * .9); g.addColorStop(0, "rgba(255,255,255,0)"); g.addColorStop(1, "rgba(140,172,208,.42)");
+    c.fillStyle = g; c.fillRect(0, 0, cw, ch);
+    return o;
+  }
+  function build(){
+    const r = sec.getBoundingClientRect(); w = Math.max(1, r.width); h = Math.max(1, r.height);
+    dpr = Math.min(2, window.devicePixelRatio || 1);
+    cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const small = w < 700;
+    const spec = [
+      { n: small ? 4 : 7, sc: small ? .42 : .55, a: .75, v: 5,  y0: .04, y1: .30, depth: .3 },
+      { n: small ? 4 : 6, sc: small ? .62 : .85, a: .92, v: 11, y0: .22, y1: .58, depth: .6 },
+      { n: small ? 3 : 4, sc: small ? .9 : 1.3,  a: 1,   v: 20, y0: .66, y1: .98, depth: 1 }
+    ];
+    layers = spec.map(L => {
+      const cw = 360 * L.sc, ch = 150 * L.sc, cl = [];
+      for (let i = 0; i < L.n; i++){
+        const sw = cw * (.75 + R() * .6), sh = ch * (.75 + R() * .5);
+        cl.push({ img: sprite(sw, sh), w: sw, h: sh, x: (i / L.n) * (w + sw) - sw * .5 + R() * 80, y: h * (L.y0 + R() * (L.y1 - L.y0)) - sh * .5 });
+      }
+      return Object.assign({ cl }, L);
+    });
+  }
+  const PL = {
+    body: new Path2D("M10 14 C10 12 13 11 18 11 L86 11 C93 11 98 13 100 15 C98 17 93 18.5 86 18.5 L16 18.5 C12 18.5 10 17 10 14 Z"),
+    tail: new Path2D("M12 11.5 L4 0.5 L11.5 0.5 L26 11.5 Z"),
+    stab: new Path2D("M11 14.5 L2.5 18.5 L8.5 18.6 L21 15.6 Z"),
+    wing: new Path2D("M43 16.4 L30 29.5 L38.5 29.5 L63 16.4 Z"),
+    eng:  new Path2D("M40 19.2 h15 a2.7 2.7 0 0 1 0 5.4 h-15 a2.7 2.7 0 0 1 0 -5.4 Z"),
+    cock: new Path2D("M91 12.6 L96 13.6 L94.6 14.8 L90 14.4 Z")
+  };
+  function spawn(t){
+    const small = w < 700;
+    plane = { x: -120, y: small ? h * (.035 + R() * .04) : h * (.12 + R() * .16), vx: w / (small ? 13 : 19), vy: -h * .006, s: small ? .48 : .7, trail: [], t0: t };
+  }
+  function drawPlane(p){
+    const tr = p.trail;
+    if (tr.length > 1){
+      ctx.lineCap = "round";
+      for (let i = 1; i < tr.length; i++){
+        const a = tr[i - 1], b = tr[i], age = (last - b.t) / 3600, al = Math.max(0, .75 - age * .75);
+        if (al <= 0) continue;
+        ctx.strokeStyle = `rgba(255,255,255,${al})`; ctx.lineWidth = 2 + age * 7;
+        ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+      }
+    }
+    ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(Math.atan2(p.vy, p.vx)); ctx.scale(p.s, p.s); ctx.translate(-50, -15);
+    ctx.fillStyle = "#c9d7e6"; ctx.fill(PL.wing); ctx.fill(PL.stab);
+    ctx.fillStyle = "#ffffff"; ctx.fill(PL.body);
+    ctx.strokeStyle = "rgba(30,64,120,.22)"; ctx.lineWidth = .8; ctx.stroke(PL.body);
+    ctx.fillStyle = "#1236d4"; ctx.fill(PL.tail);
+    ctx.fillStyle = "#b8c9db"; ctx.fill(PL.eng);
+    ctx.fillStyle = "rgba(30,64,120,.55)"; ctx.fill(PL.cock);
+    ctx.fillStyle = "rgba(30,64,120,.35)"; for (let x = 26; x < 86; x += 4.2) ctx.fillRect(x, 13, 1.7, 1.7);
+    ctx.restore();
+  }
+  function frame(t){
+    const dt = last ? Math.min(.05, (t - last) / 1000) : 0; last = t;
+    px += (tpx - px) * .04; py += (tpy - py) * .04;
+    ctx.clearRect(0, 0, w, h);
+    layers.forEach((L, li) => {
+      if (li === 2 && plane) step(dt, t);
+      const ox = px * 22 * L.depth, oy = py * 10 * L.depth;
+      L.cl.forEach(c => {
+        if (!reduce) c.x += L.v * dt;
+        if (c.x > w + 40) c.x = -c.w - 40 - R() * 120;
+        ctx.globalAlpha = L.a; ctx.drawImage(c.img, c.x + ox, c.y + oy, c.w, c.h);
+      });
+      ctx.globalAlpha = 1;
+    });
+    if (!plane && !reduce && t > nextPlane) spawn(t);
+    if (on && !reduce) raf = requestAnimationFrame(frame);
+  }
+  function step(dt, t){
+    const p = plane;
+    p.x += p.vx * dt; p.y += p.vy * dt + Math.sin(t / 900) * .05;
+    const tailX = p.x - 34 * p.s, tailY = p.y + 4 * p.s;
+    p.trail.push({ x: tailX, y: tailY, t });
+    while (p.trail.length && t - p.trail[0].t > 3600) p.trail.shift();
+    drawPlane(p);
+    if (p.x - 60 > w && !p.trail.some(q => q.x < w)) { plane = null; nextPlane = t + 5000 + R() * 4000; }
+  }
+  sec.addEventListener("pointermove", e => { if (e.pointerType !== "mouse") return; const r = sec.getBoundingClientRect(); tpx = (e.clientX - r.left) / r.width - .5; tpy = (e.clientY - r.top) / r.height - .5; });
+  let ro; if ("ResizeObserver" in window){ ro = new ResizeObserver(() => { if (!sec.hidden){ build(); if (!on || reduce) frame(performance.now()); } }); ro.observe(sec); }
+  document.addEventListener("visibilitychange", () => { if (document.hidden) stop(); else if (!sec.hidden) start(); });
+  function start(){ if (on) return; if (!layers.length) build(); on = true; last = 0; nextPlane = performance.now() + 1600; if (reduce) frame(performance.now()); else raf = requestAnimationFrame(frame); }
+  function stop(){ on = false; cancelAnimationFrame(raf); }
+  return { start, stop };
+})();
+
+/* split the landing line into words for the reveal */
+document.querySelectorAll("[data-split]").forEach(el => {
+  const words = el.textContent.trim().split(/\s+/);
+  el.setAttribute("aria-label", el.textContent.trim());
+  el.innerHTML = words.map((w, i) => `<span class="wd" aria-hidden="true" style="--i:${i}">${esc(w)}</span>`).join(" ");
+});
+$("#heroGo").addEventListener("click", () => { const nx = nextLesson(); openLesson(nx ? nx.id : (finalOpen() && !prog.final ? "final" : "l1")); });
+$("#dashNext").addEventListener("click", () => openLesson($("#dashNext").dataset.go || "l1"));
+
 /* ---------- screens ---------- */
-const SCREENS = ["home","practice","sheet","path"];
+const SCREENS = ["home","lessons","practice","sheet","path"];
+let curScreen = "home";
 function show(name){
+  curScreen = name;
   document.querySelectorAll("section[data-screen]").forEach(s => { s.hidden = s.dataset.screen !== name; });
+  document.body.dataset.screen = name;
   document.querySelectorAll(".dock a").forEach(a => { if (a.dataset.tab === name) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
   window.scrollTo(0, 0);
+  if (name === "home") Sky.start(); else Sky.stop();
   if (name === "practice" && toolOpen("practice")){ drawLab(); updateLab(); }
 }
 function route(){
   const h = (location.hash || "").slice(1);
-  if ((h === "final" && finalOpen()) || (LESSONS.some(l => l.id === h) && lessonOpen(h))){ show("home"); if (!P) openLesson(h); return; }
+  if ((h === "final" && finalOpen()) || (LESSONS.some(l => l.id === h) && lessonOpen(h))){ show("lessons"); if (!P) openLesson(h); return; }
   show(SCREENS.includes(h) ? h : "home");
 }
 window.addEventListener("hashchange", route);

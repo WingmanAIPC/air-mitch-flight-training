@@ -209,6 +209,7 @@ input[type=range]{width:100%;accent-color:#8fc9ff;margin-top:8px}
 .s-steps li::before{content:counter(s);width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--cobalt);color:var(--cobalt-ink);font-family:var(--f-mono);font-weight:700;font-size:15px}
 .s-fig{margin:0 0 18px}
 .s-fig svg{display:block;width:100%;height:auto}
+.s-fig svg.tall{max-height:min(58vh,560px);margin:0 auto}
 .s-sw{display:grid;gap:14px;margin:8px 0 16px}
 .s-sw div{display:flex;align-items:center;gap:16px;font-size:clamp(17px,2.2vw,19px)}
 .s-sw i{flex:none;width:64px;height:8px;border-radius:3px}
@@ -242,6 +243,23 @@ input[type=range]{width:100%;accent-color:#8fc9ff;margin-top:8px}
 .miss b{display:block;color:var(--ok);font-weight:700}
 .unlock{display:inline-flex;align-items:center;gap:8px;margin:6px 8px 0 0;font-size:14px;font-weight:700;color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,transparent);border-radius:999px;padding:6px 12px}
 
+.s-link{margin:2px 0 18px;text-transform:none;letter-spacing:.01em;font-size:16px}
+.new-tag{display:inline-block;vertical-align:middle;font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;background:var(--zip);color:#fff;border-radius:999px;padding:3px 8px;margin-left:6px;line-height:1.3}
+.sim{background:var(--panel);color:var(--panel-ink);border-radius:20px;padding:14px;margin:6px 0 16px}
+.sim svg{display:block;width:100%;height:auto;border-radius:10px}
+.sim-ctl{display:grid;gap:8px;margin-top:12px}
+.sim-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.sim-row > span{width:92px;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--panel-mute)}
+.sim-row .chip{font-size:13px;padding:8px 12px}
+.sim-go{margin-top:14px;width:100%;height:52px;border-radius:999px;border:0;background:#ffe066;color:#0c1324;font-weight:800;font-size:15px;letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
+.sim-go:disabled{opacity:.5;cursor:default}
+.sim-out{margin-top:12px;font-size:16px;line-height:1.5}
+.sim-out:empty{display:none}
+.sim-out b.ok{color:#6ee7a8} .sim-out b.no{color:#ff8a8a}
+.sim-out ul{margin:6px 0 0;padding-left:20px}
+.sim-out li{margin:4px 0}
+#simPlane.bust circle{fill:#ff4f4f;fill-opacity:.45}
+@media (max-width:520px){.sim{padding:12px}.sim-row > span{width:100%}}
 
 /* ===== landing ===== */
 .landing{position:relative;overflow:hidden;isolation:isolate;min-height:calc(100svh - 64px);display:flex;align-items:center;padding-block:clamp(36px,7vh,80px) clamp(130px,16vh,150px);
@@ -288,6 +306,12 @@ input[type=range]{width:100%;accent-color:#8fc9ff;margin-top:8px}
 .next-card small{grid-column:1;color:rgba(255,255,255,.8);font-size:13px}
 .next-card .go{grid-column:2;grid-row:1 / span 3;width:46px;height:46px;border-radius:50%;background:#fff;color:var(--cobalt);display:grid;place-items:center;font-size:20px;font-weight:800}
 .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.new-card{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:12px 14px;border-radius:18px;background:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.95);text-decoration:none;color:var(--ink);transition:transform .2s ease}
+.new-card:hover{transform:translateY(-2px)}
+.new-card .new-tag{margin:0}
+.new-card b{display:block;font-size:15px;line-height:1.25}
+.new-card small{display:block;font-size:12px;color:var(--ink-soft)}
+.new-card .go{width:34px;height:34px;border-radius:50%;background:var(--cobalt);color:#fff;display:grid;place-items:center;font-weight:800}
 .tile{display:flex;flex-direction:column;gap:6px;padding:14px 12px;border-radius:18px;background:rgba(255,255,255,.62);border:1px solid rgba(255,255,255,.9);text-decoration:none;color:var(--ink);transition:transform .2s ease,background .2s ease;min-width:0}
 .tile:hover{transform:translateY(-2px);background:rgba(255,255,255,.85)}
 .tile svg{width:22px;height:22px;color:var(--cobalt)}
@@ -354,7 +378,7 @@ button,a,input,label{touch-action:manipulation}
 <header class="top">
   <div class="wrap">
     <a class="brand" href="#home">Air Mitch</a>
-    <a class="pill" href="#lessons" id="topProgress" style="text-decoration:none">0 / 6 lessons</a>
+    <a class="pill" href="#lessons" id="topProgress" style="text-decoration:none">0 / 7 lessons</a>
   </div>
 </header>
 
@@ -374,10 +398,11 @@ button,a,input,label{touch-action:manipulation}
       </div>
       <aside class="dash glass rise" style="--d:1.05s" aria-label="Your training">
         <div class="dash-top">
-          <div class="ring" aria-hidden="true"><svg viewBox="0 0 78 78"><circle class="trk" cx="39" cy="39" r="33" fill="none" stroke-width="8"/><circle class="val" id="ringVal" cx="39" cy="39" r="33" fill="none" stroke-width="8" stroke-dasharray="207.35" stroke-dashoffset="207.35"/></svg><b id="ringTxt">0/6</b></div>
-          <div><div class="lbl">Your training</div><strong id="dashTitle">Ready for takeoff</strong><small id="dashSub">6 lessons · about 40 minutes</small></div>
+          <div class="ring" aria-hidden="true"><svg viewBox="0 0 78 78"><circle class="trk" cx="39" cy="39" r="33" fill="none" stroke-width="8"/><circle class="val" id="ringVal" cx="39" cy="39" r="33" fill="none" stroke-width="8" stroke-dasharray="207.35" stroke-dashoffset="207.35"/></svg><b id="ringTxt">0/7</b></div>
+          <div><div class="lbl">Your training</div><strong id="dashTitle">Ready for takeoff</strong><small id="dashSub">7 lessons · about 45 minutes</small></div>
         </div>
-        <button class="next-card" type="button" id="dashNext"><span class="lbl">Up next</span><b id="dashNextTitle">Lesson 1 · What airspace is</b><small id="dashNextMeta">6 min · 11 screens + 4 questions</small><span class="go" aria-hidden="true">→</span></button>
+        <button class="next-card" type="button" id="dashNext"><span class="lbl" id="dashNextLbl">Up next</span><b id="dashNextTitle">Lesson 1 · What airspace is</b><small id="dashNextMeta">6 min · 11 screens + 4 questions</small><span class="go" aria-hidden="true">→</span></button>
+        <a class="new-card" id="dashNew" href="#lessons" hidden><span class="new-tag">New</span><span class="nc-txt"><b id="dashNewTitle">Lesson 7 · Flying over LAX</b><small id="dashNewSub">Cross LAX on the real chart</small></span><span class="go" aria-hidden="true">→</span></a>
         <div class="tiles">
           <a class="tile" href="#practice" id="tilePractice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg><b>Practice</b><small>After Lesson 3</small></a>
           <a class="tile" href="#sheet" id="tileSheet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2.5h6V4M8.5 10h7M8.5 14h7M8.5 18h4"/></svg><b>Cheat sheet</b><small>After Lesson 1</small></a>
@@ -390,7 +415,7 @@ button,a,input,label{touch-action:manipulation}
   <section class="screen sky" data-screen="lessons" aria-labelledby="lessons-h" hidden>
     <div class="wrap narrow">
       <div class="lbl kick">"Lessons"</div>
-      <h2 class="h2" id="lessons-h">Six lessons, in order</h2>
+      <h2 class="h2" id="lessons-h">Seven lessons, in order</h2>
       <button class="btn primary block" type="button" id="cta">Start Lesson 1</button>
       <ol class="tl" id="timeline" aria-label="Lessons"></ol>
     </div>
@@ -473,6 +498,8 @@ button,a,input,label{touch-action:manipulation}
           <li><a href="https://www.law.cornell.edu/cfr/text/14/91.155" target="_blank" rel="noopener">14 CFR 91.155: VFR weather</a></li>
           <li><a href="https://www.law.cornell.edu/cfr/text/14/91.117" target="_blank" rel="noopener">14 CFR 91.117: Speed limits</a></li>
           <li><a href="https://www.faa.gov/training_testing/testing/acs" target="_blank" rel="noopener">Private Pilot ACS (FAA-S-ACS-6C)</a></li>
+          <li><a href="https://www.law.cornell.edu/cfr/text/14/part-93/subpart-G" target="_blank" rel="noopener">14 CFR 93 Subpart G: LAX Special Flight Rules Area</a></li>
+          <li><a href="https://skyvector.com/?ll=33.9424485194957,-118.40803527453001&amp;chart=301&amp;zoom=3" target="_blank" rel="noopener">SkyVector: Los Angeles VFR chart</a></li>
           <li>Mitch's Navigraph charts: Detroit and San Diego Class B</li>
         </ul>
       </details>
@@ -571,6 +598,58 @@ const FIG_BARS = `<svg viewBox="0 0 600 170" role="img" aria-label="A line under
 <g stroke="var(--cobalt)" stroke-width="3.5"><line x1="18" y1="80" x2="110" y2="80"/><line x1="218" y1="42" x2="310" y2="42"/><line x1="418" y1="42" x2="510" y2="42"/><line x1="418" y1="80" x2="510" y2="80"/></g>
 <g ${T} font-size="19" font-weight="700" fill="var(--ink)"><text x="20" y="126">At or above</text><text x="220" y="126">At or below</text><text x="420" y="126">Exactly</text></g>
 <g ${T} font-size="16" fill="var(--ink-soft)"><text x="20" y="148">line under</text><text x="220" y="148">line over</text><text x="420" y="148">lines on both</text></g>
+</svg>`;
+
+/* LA basin, top-down. Real airport positions (lat/lon), simplified airspace shapes. */
+const SKYVECTOR_LAX = "https://skyvector.com/?ll=33.9424485194957,-118.40803527453001&chart=301&zoom=3";
+const FIG_LA = (() => {
+  const S = 1100, LON0 = -118.62, LAT0 = 34.27, K = Math.cos(34 * Math.PI / 180), NM = S / 60;
+  const P = (lat, lon) => [Math.round((lon - LON0) * K * S), Math.round((LAT0 - lat) * S)];
+  const coast = [[34.04,-118.62],[34.03,-118.56],[34.01,-118.50],[33.975,-118.46],[33.93,-118.437],[33.86,-118.40],[33.80,-118.395],[33.78,-118.41]];
+  const sea = "M0 0 " + coast.map(c => "L" + P(c[0], c[1]).join(" ")).join(" ") + " L0 540 Z";
+  const lax = P(33.9425, -118.4081), smo = P(34.0158, -118.4513);
+  const apt = (lat, lon, id, kind, dx, dy) => {
+    const [x, y] = P(lat, lon);
+    const ring = kind === "C" ? `<circle cx="${x}" cy="${y}" r="${4 * NM}" fill="var(--c-mag)" fill-opacity=".08" stroke="var(--c-mag)" stroke-width="2.5"/>`
+                              : `<circle cx="${x}" cy="${y}" r="${2.2 * NM}" fill="none" stroke="var(--b-blue)" stroke-width="2" stroke-dasharray="6 5"/>`;
+    return ring + `<circle cx="${x}" cy="${y}" r="4.5" fill="var(--ink)"/><text x="${x + dx}" y="${y + dy}" ${M} font-size="15" font-weight="700" fill="var(--ink)" stroke="var(--bg)" stroke-width="5" paint-order="stroke">${id}</text>`;
+  };
+  const ux = lax[0] - smo[0], uy = lax[1] - smo[1], ul = Math.hypot(ux, uy), vx = ux / ul, vy = uy / ul;
+  const a = [smo[0] + vx * 10, smo[1] + vy * 10], b = [lax[0] + vx * 3 * NM, lax[1] + vy * 3 * NM];
+  return `<svg class="tall" viewBox="0 0 500 540" role="img" aria-label="Los Angeles from above: LAX Class B, nearby Class C and D airports, and the SFRA corridor over LAX">
+<path d="${sea}" fill="var(--b-blue)" fill-opacity=".1"/>
+<text x="24" y="470" ${T} font-size="15" font-style="italic" fill="var(--b-blue)">Pacific Ocean</text>
+<g fill="var(--b-blue)" fill-opacity=".09" stroke="var(--b-blue)" stroke-width="2.5"><circle cx="${lax[0]}" cy="${lax[1]}" r="${9.5 * NM}"/><circle cx="${lax[0]}" cy="${lax[1]}" r="${6 * NM}"/><circle cx="${lax[0]}" cy="${lax[1]}" r="${3 * NM}"/></g>
+${apt(34.2007, -118.3585, "BUR", "C", 12, -10)}
+${apt(34.2098, -118.4899, "VNY", "D", -48, -10)}
+${apt(34.0158, -118.4513, "SMO", "D", -52, -4)}
+${apt(33.9228, -118.3352, "HHR", "D", 10, -10)}
+${apt(33.8034, -118.3396, "TOA", "D", 12, -6)}
+${apt(33.8177, -118.1516, "LGB", "D", -48, -10)}
+<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="var(--zip)" stroke-width="12" stroke-linecap="round" stroke-opacity=".9"/>
+<g transform="translate(${smo[0]} ${smo[1]})"><polygon points="-9,0 -4.5,-8 4.5,-8 9,0 4.5,8 -4.5,8" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/></g>
+<g transform="translate(${lax[0]} ${lax[1]})"><circle r="9" fill="var(--bg)" stroke="var(--ink)" stroke-width="2.5"/><path d="M-6 -2 H6 M-6 2 H6" stroke="var(--ink)" stroke-width="2"/></g>
+<text x="${lax[0] - 18}" y="${lax[1] + 30}" text-anchor="end" ${T} font-size="18" font-weight="800" fill="var(--ink)" stroke="var(--bg)" stroke-width="5" paint-order="stroke">LAX</text>
+<text x="${b[0] + 10}" y="${b[1] + 18}" ${T} font-size="16" font-weight="800" fill="var(--zip)" stroke="var(--bg)" stroke-width="5" paint-order="stroke">SFRA</text>
+<text x="${lax[0] + 9.5 * NM - 6}" y="${lax[1] - 6}" text-anchor="end" ${T} font-size="14" font-weight="700" fill="var(--b-blue)" stroke="var(--bg)" stroke-width="5" paint-order="stroke">Class B</text>
+<g ${T} font-size="13" fill="var(--ink-soft)" text-anchor="end"><text x="494" y="24">Airport positions are real.</text><text x="494" y="42">Airspace shapes are simplified.</text></g>
+</svg>`;
+})();
+
+const FIG_SFRA = `<svg viewBox="0 0 640 300" role="img" aria-label="Side view over LAX: two one-way lanes, southeast at 3,500 feet and northwest at 4,500 feet, inside Class B">
+<rect x="20" y="30" width="600" height="230" fill="var(--b-blue)" fill-opacity=".14"/>
+<text x="30" y="52" ${T} font-size="15" font-weight="700" fill="var(--b-blue)">Class B all around you, up to 10,000 ft</text>
+<rect x="230" y="104" width="180" height="66" rx="6" fill="var(--zip)" fill-opacity=".1" stroke="var(--zip)" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="320" y="96" text-anchor="middle" ${T} font-size="14" font-weight="800" fill="var(--zip)">SFRA · no clearance needed</text>
+<g stroke-width="3" fill="none" stroke-linecap="round"><line x1="70" y1="120" x2="570" y2="120" stroke="var(--ink)"/><line x1="70" y1="154" x2="570" y2="154" stroke="var(--cobalt)"/></g>
+<polygon points="70,120 82,113 82,127" fill="var(--ink)"/><polygon points="570,154 558,147 558,161" fill="var(--cobalt)"/>
+<g ${M} font-size="15" font-weight="700"><text x="74" y="110" fill="var(--ink)">← NW · 4,500 ft</text><text x="566" y="180" text-anchor="end" fill="var(--cobalt)">SE · 3,500 ft →</text></g>
+<g transform="translate(230 222) rotate(-6)"><path d="M-22 0 H18 M-4 -11 L6 0 L-4 11 M-20 -5 L-16 0 L-20 5" stroke="var(--ink-soft)" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="262" y="236" ${T} font-size="14" fill="var(--ink-soft)">Airliners landing below</text>
+<line x1="20" y1="260" x2="620" y2="260" stroke="var(--ink)" stroke-width="2"/>
+<rect x="280" y="260" width="80" height="5" fill="var(--ink)"/>
+<text x="320" y="286" text-anchor="middle" ${T} font-size="15" fill="var(--ink-soft)">LAX runways</text>
+<g ${M} font-size="14" font-weight="700" fill="var(--ink-soft)"><text x="24" y="286">NW</text><text x="616" y="286" text-anchor="end">SE</text></g>
 </svg>`;
 
 /* ---------- lessons ---------- */
@@ -692,9 +771,35 @@ const LESSONS = [
   { q:"On a route chart, 11000 with a line under it means:", o:["At or above 11,000 ft","At or below 11,000 ft","Exactly 11,000 ft","Expect 11,000 ft"], a:0, why:"Line under = at or above. Line over = at or below. Both = exactly.", ref:"FAA Instrument Procedures Handbook" },
   { q:"Which departure can you fly without ATC assigning it?", o:["SID","ODP","STAR","None"], a:1, why:"An ODP exists only for obstacle clearance, so you can fly it without being assigned. A SID needs a clearance.", ref:"FAA AIM 5-2-9" },
   { q:"ATC sends you off a STAR. What happens to its altitudes?", o:["They still apply","They're canceled, and ATC gives you an altitude","They become expect altitudes","Nothing changes"], a:1, why:"Off the route, the STAR is canceled. ATC assigns your altitude.", ref:"FAA AIM 5-4-1" }
+  ]},
+
+{ id:"l7", title:"Flying over LAX", mins:8, isNew:true,
+  screens:[
+  { intro:true, h:"Flying over LAX", p:["LAX is one of the busiest airports in the world. A small plane can still fly right over the top of it, without a clearance, if it follows a few exact rules.","You'll read the real Los Angeles chart, then fly the crossing yourself."] },
+  { h:"Same skills, new city", p:["Everything from Detroit works here. Blue lines and numbers for Class B. Magenta for Class C. Dashed blue for Class D.","Open the real chart in a new tab and keep it next to this lesson."], link:{ href:SKYVECTOR_LAX, label:"Open LAX on SkyVector" }, note:"SkyVector shows the FAA's VFR chart for free. It's great for study, but plan real flights with current FAA charts." },
+  { h:"Los Angeles from above", fig:FIG_LA, p:["The orange line is a shortcut straight over LAX. By the end of this lesson you'll fly it."] },
+  { h:"Find these around LAX", rows:[["LAX","Class B. The solid blue shape in the middle."],["Burbank (BUR)","Class C. Solid magenta, to the north."],["Santa Monica, Hawthorne, Torrance, Van Nuys, Long Beach","Class D. Dashed blue circles."]] },
+  { h:"The LA shape is messier", p:["Detroit's Class B is fairly round. LAX's is not. Its layers are stretched and cut into odd shapes to fit around the ocean, the mountains and the other airports.","The reading method doesn't change: find your spot, read the bottom number."] },
+  { term:"SFRA", h:"Special Flight Rules Area", p:["A narrow corridor through the Class B, right over LAX's runways.","Follow its rules and you can cross without talking to ATC at all."] },
+  { h:"Two lanes, one each way", fig:FIG_SFRA, p:["Going southeast, fly at 3,500 ft. Going northwest, fly at 4,500 ft.","The 1,000 ft gap keeps the two directions apart."] },
+  { h:"Why those altitudes", rows:[["Course 0° to 179°","Odd thousands + 500. Like 3,500 or 5,500."],["Course 180° to 359°","Even thousands + 500. Like 4,500 or 6,500."]], p:["The lanes follow the normal VFR cruising rule, which picks your altitude from the direction you're going."], note:"Southeast is about 130°, so 3,500. Northwest is about 310°, so 4,500. The rule applies when you're more than 3,000 ft above the ground, and uses your magnetic course." },
+  { h:"The SFRA rules", rows:[["Altitude","3,500 ft southeast. 4,500 ft northwest."],["Route","Along the Santa Monica VOR's 132° radial, over the airport."],["Speed","140 knots or less."],["Transponder","Squawk 1201."],["Lights","Anti-collision and position lights on."],["Radio","Listen and report your position on 128.55."]] },
+  { h:"Your turn: cross LAX", sim:true, p:["Set up the airplane, then tap Cross LAX. Get every setting right to make it across."] },
+  { h:"Other ways past LAX", rows:[["Ask for a clearance","Call SoCal Approach. They may clear you through, for example on the published Mini Route."],["Go around","Stay outside the blue lines."],["Go under or over","Under a shelf, or above 10,000 ft."]], p:["The SFRA is the only way through without a clearance."] },
+  { h:"Try it on the real chart", link:{ href:SKYVECTOR_LAX, label:"Open LAX on SkyVector" }, steps:["Find LAX and read one blue Class B number pair near it.","Find Burbank's solid magenta Class C to the north.","Find the dashed blue Class D at Santa Monica and Hawthorne.","Find the magenta MODE C 30 NM ring."], note:"The SFRA details are printed on the Los Angeles TAC. Carry a current one if you ever fly it." }
+  ],
+  quiz:[
+  { q:"Flying southeast through the LAX SFRA, what altitude do you fly?", o:["2,500 ft","3,500 ft","4,500 ft","5,500 ft"], a:1, why:"Southeast is 3,500 ft. Northwest is 4,500 ft.", ref:"14 CFR 93 Subpart G · LA TAC" },
+  { q:"Do you need a clearance from ATC to cross LAX in the SFRA?", o:["Yes, always","No, if you follow the SFRA rules","Only at night","Only in a jet"], a:1, why:"That's the point of the SFRA: no clearance, as long as you meet every rule.", ref:"14 CFR 93 Subpart G" },
+  { q:"What's the speed limit in the SFRA?", o:["200 knots","250 knots","140 knots","100 knots"], a:2, why:"140 knots or less in the SFRA.", ref:"14 CFR 93 Subpart G" },
+  { q:"What do you squawk in the SFRA?", o:["1200","1201","7000","7600"], a:1, why:"1201 tells ATC you're a VFR plane in the SFRA. (1200 is normal VFR. 7600 means a lost radio.)", ref:"14 CFR 93 Subpart G" },
+  { q:"On the LA chart, Burbank is circled with a solid magenta line. What is it?", o:["Class B","Class C","Class D","Class E to the ground"], a:1, why:"Solid magenta = Class C. Talk to ATC before you enter.", ref:"FAA Aeronautical Chart User's Guide" },
+  { q:"Your course is 310°, cruising VFR more than 3,000 ft above the ground. Which altitude fits the cruising rule?", o:["3,500 ft","4,500 ft","5,500 ft","5,000 ft"], a:1, why:"180° to 359° uses even thousands + 500, so 4,500.", ref:"14 CFR 91.159" }
   ]}
 ];
 const UNLOCK = { sheet:"l1", practice:"l3" };
+const N = LESSONS.length;
+const TOTAL_MIN = Math.round(LESSONS.reduce((t, l) => t + l.mins, 0) / 5) * 5;
 
 /* ---------- progress ---------- */
 const KEY = "airmitch.v2";
@@ -719,16 +824,16 @@ function renderHome(){
     const cls = done ? "done" : now ? "now" : open ? "" : "lock";
     const dot = done ? ICON_CHECK : open ? (i + 1) : ICON_LOCK;
     const sub = done ? `Done · ${prog.done[l.id].score} of ${prog.done[l.id].total} right` : open ? `Lesson ${i + 1} · ${l.mins} min` : `Lesson ${i + 1} · Locked`;
-    return `<li><button type="button" class="tl-row ${cls}" data-lesson="${l.id}" ${open ? "" : "disabled"}><span class="tl-dot">${dot}</span><span class="tl-txt"><b>${esc(l.title)}</b><small>${sub}</small></span><span class="tl-go">→</span></button></li>`;
+    return `<li><button type="button" class="tl-row ${cls}" data-lesson="${l.id}" ${open ? "" : "disabled"}><span class="tl-dot">${dot}</span><span class="tl-txt"><b>${esc(l.title)}${l.isNew && !done ? ' <span class="new-tag">New</span>' : ""}</b><small>${sub}</small></span><span class="tl-go">→</span></button></li>`;
   });
   const fo = finalOpen(), fd = !!prog.final;
-  rows.push(`<li><button type="button" class="tl-row ${fd ? "done" : fo ? "now" : "lock"}" data-lesson="final" ${fo ? "" : "disabled"}><span class="tl-dot">${fd ? ICON_CHECK : fo ? "★" : ICON_LOCK}</span><span class="tl-txt"><b>Final quiz</b><small>${fd ? `Passed · ${prog.final.score} of ${prog.final.total}` : fo ? "12 questions · 70% to pass" : "Finish all 6 lessons to unlock"}</small></span><span class="tl-go">→</span></button></li>`);
+  rows.push(`<li><button type="button" class="tl-row ${fd ? "done" : fo ? "now" : "lock"}" data-lesson="final" ${fo ? "" : "disabled"}><span class="tl-dot">${fd ? ICON_CHECK : fo ? "★" : ICON_LOCK}</span><span class="tl-txt"><b>Final quiz</b><small>${fd ? `Passed · ${prog.final.score} of ${prog.final.total}` : fo ? "12 questions · 70% to pass" : `Finish all ${N} lessons to unlock`}</small></span><span class="tl-go">→</span></button></li>`);
   $("#timeline").innerHTML = rows.join("");
   const cta = $("#cta");
   if (nx){ const n = idx(nx.id) + 1; cta.textContent = n === 1 && !doneCount() ? "Start Lesson 1" : `Continue: Lesson ${n}`; cta.dataset.go = nx.id; }
   else if (!fd){ cta.textContent = "Take the final quiz"; cta.dataset.go = "final"; }
   else { cta.textContent = "Review Lesson 1"; cta.dataset.go = "l1"; }
-  $("#topProgress").textContent = `${doneCount()} / 6 lessons`;
+  $("#topProgress").textContent = `${doneCount()} / ${N} lessons`;
   ["practice","sheet"].forEach(t => {
     const open = toolOpen(t);
     document.querySelectorAll(`[data-lock="${t}"]`).forEach(e => e.hidden = open);
@@ -740,15 +845,23 @@ function renderHome(){
 function renderDash(){
   const n = doneCount(), nx = nextLesson(), fo = finalOpen(), fd = !!prog.final;
   const C = 207.35;
-  $("#ringVal").style.strokeDashoffset = String(C - C * n / 6);
-  $("#ringTxt").textContent = `${n}/6`;
-  $("#dashTitle").textContent = n === 0 ? "Ready for takeoff" : fd ? "Training complete" : nx ? `${n} of 6 lessons done` : "All lessons done";
-  $("#dashSub").textContent = n === 0 ? "6 lessons · about 40 minutes" : fd ? `Final quiz passed · ${prog.final.score} of ${prog.final.total}` : nx ? "Pick up where you left off" : "The final quiz is unlocked";
+  $("#ringVal").style.strokeDashoffset = String(C - C * n / N);
+  $("#ringTxt").textContent = `${n}/${N}`;
+  $("#dashTitle").textContent = n === 0 ? "Ready for takeoff" : fd ? "Training complete" : nx ? `${n} of ${N} lessons done` : "All lessons done";
+  $("#dashSub").textContent = n === 0 ? `${N} lessons · about ${TOTAL_MIN} minutes` : fd ? `Final quiz passed · ${prog.final.score} of ${prog.final.total}` : nx ? "Pick up where you left off" : "The final quiz is unlocked";
   const nextBtn = $("#dashNext");
   if (nx){ const i = idx(nx.id); $("#dashNextTitle").textContent = `Lesson ${i + 1} · ${nx.title}`; $("#dashNextMeta").textContent = `${nx.mins} min · ${nx.screens.length} screens + ${nx.quiz.length} questions`; nextBtn.dataset.go = nx.id; }
   else if (!fd){ $("#dashNextTitle").textContent = "Final quiz"; $("#dashNextMeta").textContent = "12 questions · 70% to pass"; nextBtn.dataset.go = "final"; }
   else { $("#dashNextTitle").textContent = "Review Lesson 1"; $("#dashNextMeta").textContent = "Go back over any lesson"; nextBtn.dataset.go = "l1"; }
   $("#heroGoTxt").textContent = n === 0 ? "Start training" : nx ? `Continue Lesson ${idx(nx.id) + 1}` : fd ? "Review lessons" : "Take the final quiz";
+  $("#dashNextLbl").textContent = nx && nx.isNew ? "Up next · New" : "Up next";
+  const nl = LESSONS.find(l => l.isNew && !isDone(l.id)), nc = $("#dashNew");
+  nc.hidden = !nl || (nx && nx.id === nl.id);
+  if (nl){
+    nc.dataset.go = lessonOpen(nl.id) ? nl.id : "";
+    $("#dashNewTitle").textContent = `Lesson ${idx(nl.id) + 1} · ${nl.title}`;
+    $("#dashNewSub").textContent = lessonOpen(nl.id) ? "Cross LAX on the real chart" : `Unlocks after Lesson ${idx(nl.id)} · uses the real LA chart`;
+  }
   const tp = $("#tilePractice"), ts = $("#tileSheet");
   tp.classList.toggle("locked", !toolOpen("practice")); tp.querySelector("small").textContent = toolOpen("practice") ? "Can I fly here?" : "After Lesson 3";
   ts.classList.toggle("locked", !toolOpen("sheet")); ts.querySelector("small").textContent = toolOpen("sheet") ? "Every class, one card" : "After Lesson 1";
@@ -764,7 +877,7 @@ function finalLesson(){
   const all = [];
   LESSONS.forEach((l, i) => l.quiz.forEach(q => all.push(Object.assign({ from:`Lesson ${i + 1}` }, q))));
   return { id:"final", title:"Final quiz", isFinal:true,
-    screens:[{ intro:true, h:"Final quiz", p:["12 questions from all six lessons. Get 9 right (70%) to pass.","That's the same passing score as the FAA written test."] }],
+    screens:[{ intro:true, h:"Final quiz", p:[`12 questions from all ${N} lessons. Get 9 right (70%) to pass.`,"That's the same passing score as the FAA written test."] }],
     quiz: shuffle(all).slice(0, 12) };
 }
 
@@ -794,6 +907,8 @@ function screenHtml(s, label){
   if (s.frac) h += `<div class="frac"><div class="f"><span>100</span><hr><span>40</span></div><div class="ann"><span>Top: <b>10,000 ft MSL</b></span><span>Bottom: <b>4,000 ft MSL</b></span></div></div>`;
   if (s.fig) h += `<figure class="s-fig">${s.fig}</figure>`;
   (s.p || []).forEach(t => { h += `<p class="s-p">${esc(t)}</p>`; });
+  if (s.link) h += `<a class="btn primary s-link" href="${esc(s.link.href)}" target="_blank" rel="noopener">${esc(s.link.label)} <span class="arr" aria-hidden="true">↗</span></a>`;
+  if (s.sim) h += simHtml();
   if (s.radio) h += `<div class="s-radio">${esc(s.radio)}</div>`;
   if (s.rows) h += `<dl class="s-rows">${s.rows.map(r => `<div><dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd></div>`).join("")}</dl>`;
   if (s.sw) h += `<div class="s-sw">${s.sw.map(r => `<div><i style="${r[0]}"></i><span>${esc(r[1])}</span></div>`).join("")}</div>`;
@@ -804,7 +919,66 @@ function screenHtml(s, label){
   return h;
 }
 
+/* ---------- SFRA crossing sim (Lesson 7) ---------- */
+const SIM = { dir:"SE", alt:4500, spd:160, sq:"1200", lt:"off" };
+const SIM_OPTS = [
+  ["dir","Direction",[["SE","Southeast →"],["NW","← Northwest"]]],
+  ["alt","Altitude",[["2500","2,500 ft"],["3500","3,500 ft"],["4500","4,500 ft"],["5500","5,500 ft"]]],
+  ["spd","Speed",[["110","110 kt"],["140","140 kt"],["160","160 kt"]]],
+  ["sq","Squawk",[["1200","1200"],["1201","1201"]]],
+  ["lt","Lights",[["on","On"],["off","Off"]]]
+];
+const simY = a => 186 - a * 0.026;
+const SIM_EDGE = { SE:[30, 196, 610], NW:[610, 444, 30] };
+let simRaf = 0;
+function simHtml(){
+  let g = `<rect x="0" y="0" width="640" height="200" fill="var(--panel)"/>`;
+  g += `<rect x="0" y="${simY(10000)}" width="640" height="${186 - simY(10000)}" fill="#3d7dff" fill-opacity=".16"/>`;
+  g += `<rect x="200" y="${simY(5000)}" width="240" height="${simY(3000) - simY(5000)}" rx="6" fill="#ff4f1a" fill-opacity=".14" stroke="#ff8a5c" stroke-width="1.5" stroke-dasharray="5 4"/>`;
+  g += `<text x="320" y="${simY(5000) - 8}" text-anchor="middle" ${T} font-size="16" font-weight="800" fill="#ff8a5c">SFRA</text>`;
+  [2500,3500,4500,5500].forEach(a => { g += `<line x1="40" x2="640" y1="${simY(a)}" y2="${simY(a)}" stroke="var(--panel-line)" stroke-dasharray="2 5"/><text x="36" y="${simY(a) + 5}" text-anchor="end" ${M} font-size="14" fill="var(--panel-mute)">${a / 1000}k</text>`; });
+  g += `<text x="48" y="24" ${T} font-size="15" fill="#cfe0ff">All of this is Class B</text>`;
+  g += `<rect x="0" y="186" width="640" height="14" fill="#5b4a2e" fill-opacity=".55"/><rect x="280" y="183" width="80" height="4" fill="var(--panel-ink)"/>`;
+  g += `<text x="320" y="177" text-anchor="middle" ${T} font-size="14" fill="var(--panel-mute)">LAX</text>`;
+  g += `<g ${M} font-size="14" font-weight="700" fill="var(--panel-mute)"><text x="44" y="177">NW</text><text x="630" y="177" text-anchor="end">SE</text></g>`;
+  g += `<g id="simPlane"><circle r="13" fill="#ffe066" fill-opacity=".18"/><path d="M-10 0 L8 0 M-2 -7 L3 0 L-2 7 M-9 -3 L-7 0 L-9 3" stroke="#ffe066" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>`;
+  const ctl = SIM_OPTS.map(([k, lab, opts]) => `<div class="sim-row" role="group" aria-label="${lab}"><span>${lab}</span>${opts.map(([v, t]) => `<button type="button" class="chip" data-sim="${k}" data-v="${v}" aria-pressed="${String(SIM[k]) === v}">${t}</button>`).join("")}</div>`).join("");
+  return `<div class="sim" id="sim"><svg viewBox="0 0 640 200" role="img" aria-label="Side view over LAX with your airplane">${g}</svg><div class="sim-ctl">${ctl}</div><button type="button" class="sim-go" id="simGo">Cross LAX</button><div class="sim-out" id="simOut" aria-live="polite"></div></div>`;
+}
+function simPlace(x){
+  const pl = $("#simPlane"); if (!pl) return;
+  const e = SIM_EDGE[SIM.dir];
+  pl.setAttribute("transform", `translate(${x === undefined ? e[0] : x} ${simY(+SIM.alt)})${SIM.dir === "NW" ? " scale(-1 1)" : ""}`);
+}
+function simFaults(){
+  const f = [], a = +SIM.alt, want = SIM.dir === "SE" ? 3500 : 4500;
+  if (a === 2500) f.push("2,500 ft is below the SFRA, inside LAX's Class B. That needs a clearance.");
+  else if (a === 5500) f.push("5,500 ft is above the SFRA, but Class B goes up to 10,000 ft. That needs a clearance.");
+  else if (a !== want) f.push(`${a.toLocaleString("en-US")} ft is the ${SIM.dir === "SE" ? "northwest" : "southeast"} lane. You'd meet traffic head-on. Going ${SIM.dir === "SE" ? "southeast" : "northwest"}, fly ${want.toLocaleString("en-US")} ft.`);
+  if (+SIM.spd > 140) f.push(`${SIM.spd} knots is too fast. The limit is 140.`);
+  if (SIM.sq !== "1201") f.push("Squawk 1201 before you enter, not 1200.");
+  if (SIM.lt !== "on") f.push("Turn your anti-collision and position lights on.");
+  return f;
+}
+function simGo(){
+  const f = simFaults(), e = SIM_EDGE[SIM.dir], go = $("#simGo"), out = $("#simOut");
+  const x0 = e[0], x1 = f.length ? e[1] : e[2];
+  cancelAnimationFrame(simRaf); out.innerHTML = ""; go.disabled = true;
+  const finish = () => {
+    go.disabled = false;
+    setTimeout(() => out.scrollIntoView({ block:"nearest", behavior:"smooth" }), 30);
+    if (f.length){ $("#simPlane").classList.add("bust"); out.innerHTML = `<b class="no">Stopped at the edge.</b><ul>${f.map(t => `<li>${esc(t)}</li>`).join("")}</ul>`; }
+    if (!f.length) out.innerHTML = `<b class="ok">Made it across.</b> ${SIM.dir === "SE" ? "Southeast at 3,500" : "Northwest at 4,500"} ft, ${SIM.spd} knots, squawking 1201, lights on. No clearance needed.`;
+  };
+  $("#simPlane").classList.remove("bust");
+  if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches){ simPlace(x1); finish(); return; }
+  const dur = Math.abs(x1 - x0) * 3.2, t0 = performance.now();
+  const step = t => { const k = Math.min(1, (t - t0) / dur), ez = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; simPlace(x0 + (x1 - x0) * ez); if (k < 1) simRaf = requestAnimationFrame(step); else finish(); };
+  simRaf = requestAnimationFrame(step);
+}
+
 function render(){
+  cancelAnimationFrame(simRaf);
   const { L, steps, i, label } = P;
   const st = steps[i];
   const nS = L.screens.length, nQ = L.quiz.length;
@@ -815,6 +989,7 @@ function render(){
 
   if (st.t === "s"){
     body.innerHTML = screenHtml(st.s, label);
+    if (st.s.sim) simPlace();
     $("#pCount").textContent = `${i + 1}/${nS}`;
     next.disabled = false;
     next.textContent = i === nS - 1 ? (L.isFinal ? "Start" : "Quick check →") : "Next";
@@ -885,6 +1060,14 @@ $("#pClose").addEventListener("click", closeLesson);
 player.addEventListener("click", e => {
   const pick = e.target.closest("[data-pick]");
   if (pick && P && P.ans[P.i] === undefined){ P.ans[P.i] = +pick.dataset.pick; render(); $("#pNext").focus(); return; }
+  const sb = e.target.closest("[data-sim]");
+  if (sb){
+    SIM[sb.dataset.sim] = sb.dataset.v;
+    document.querySelectorAll(`[data-sim="${sb.dataset.sim}"]`).forEach(b => b.setAttribute("aria-pressed", b === sb ? "true" : "false"));
+    cancelAnimationFrame(simRaf); $("#simGo").disabled = false; $("#simOut").innerHTML = ""; $("#simPlane").classList.remove("bust"); simPlace();
+    return;
+  }
+  if (e.target.closest("#simGo")){ simGo(); return; }
   const d = e.target.closest("#decoder button");
   if (d){
     document.querySelectorAll("#decoder button").forEach(b => b.setAttribute("aria-pressed", b === d ? "true" : "false"));
@@ -899,7 +1082,7 @@ document.addEventListener("keydown", e => {
   if (!P) return;
   if (e.key === "Escape"){ closeLesson(); return; }
   const st = P.steps[P.i];
-  if ((e.key === "ArrowRight" || e.key === "Enter") && !$("#pNext").disabled && document.activeElement && !document.activeElement.closest("#decoder, .q-opts")){ if (e.key === "Enter" && document.activeElement.tagName === "BUTTON" && document.activeElement !== $("#pNext")) return; e.preventDefault(); $("#pNext").click(); return; }
+  if ((e.key === "ArrowRight" || e.key === "Enter") && !$("#pNext").disabled && document.activeElement && !document.activeElement.closest("#decoder, .q-opts, #sim")){ if (e.key === "Enter" && document.activeElement.tagName === "BUTTON" && document.activeElement !== $("#pNext")) return; e.preventDefault(); $("#pNext").click(); return; }
   if (e.key === "ArrowLeft" && !$("#pBack").disabled){ $("#pBack").click(); return; }
   if (st.t === "q" && P.ans[P.i] === undefined && /^[a-dA-D1-4]$/.test(e.key)){
     const k = /[1-4]/.test(e.key) ? +e.key - 1 : "abcd".indexOf(e.key.toLowerCase());
@@ -1138,6 +1321,7 @@ document.querySelectorAll("[data-split]").forEach(el => {
 });
 $("#heroGo").addEventListener("click", () => { const nx = nextLesson(); openLesson(nx ? nx.id : (finalOpen() && !prog.final ? "final" : "l1")); });
 $("#dashNext").addEventListener("click", () => openLesson($("#dashNext").dataset.go || "l1"));
+$("#dashNew").addEventListener("click", e => { const go = $("#dashNew").dataset.go; if (go){ e.preventDefault(); openLesson(go); } });
 
 /* ---------- screens ---------- */
 const SCREENS = ["home","lessons","practice","sheet","path"];
